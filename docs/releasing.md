@@ -38,7 +38,7 @@ Apps on the nightly update channel, the default for nightly builds and a switch 
 
 `release.yml` runs on `v*.*.*` tags. The tag must be exactly `vMAJOR.MINOR.PATCH` and equal the suffix-free `appVersion`.
 
-Android 14.0.0 uses `versionCode = 154` in `androidApp/build.gradle.kts`, one above legacy 13.7.0's 153. Raise it above the previous stable release before later tags. Legacy v13 apps read the release title as a dotted version and downloaded `Metrolist.apk` or `Metrolist-with-Google-Cast.apk`; the rebranded release publishes `NyawitMusic.apk` and `NyawitMusic-with-Google-Cast.apk` instead, so legacy clients no longer receive updates from this repository. Keep the release title as the bare version.
+Android 14.1.1 uses `versionCode = 157` in `androidApp/build.gradle.kts`. Raise it above the previous stable release before later tags. Legacy v13 apps read the release title as a dotted version and downloaded `Metrolist.apk` or `Metrolist-with-Google-Cast.apk`; the rebranded release publishes `NyawitMusic.apk` and `NyawitMusic-with-Google-Cast.apk` instead, so legacy clients no longer receive updates from this repository. Keep the release title as the bare version.
 
 IzzyOnDroid takes `NyawitMusic-izzy.apk`, built from the `izzy` build type in its own Gradle invocation. It has no Sentry, no in-app updater or install permission, and receives no Lyprio credentials; shared `BuildConfig` leaves Lyprio empty whenever an Izzy task is requested.
 

@@ -1,3 +1,15 @@
+---v14.1.1
+# Upstream sync and release branding
+Nyawit Music 14.1.1 folds in upstream changes through c2c2d5cf7, including playback, lyrics, desktop and library fixes, and aligns CI/CD with the upstream workflows.
+
+## Changes
+- Synced upstream main while keeping Nyawit branding and streaming dependencies intact
+- Rebranded CI/CD workflow names and release assets to Nyawit Music
+- Removed iOS builds from CI/CD; the iOS source remains in the repository
+- Fixed Windows portable ZIP verification to look for the rebranded launcher
+
+Full changelog: https://github.com/nyawit-dev/nyawit-music/commits/v14.1.1
+
 ---v14.1.0
 # Login helper build fix
 Metrolist 14.1.0 fixes the Windows sign-in helper deployment path so the helper built for `net10.0-windows` is copied into desktop resources.
