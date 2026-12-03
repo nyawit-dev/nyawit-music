@@ -44,13 +44,13 @@ on:
       SENTRY_AUTH_TOKEN:
         required: false
       LASTFM_API_KEY:
-        required: true
+        required: false
       LASTFM_SECRET:
-        required: true
+        required: false
       LYPRIO_BASE_URL:
-        required: true
+        required: false
       LYPRIO_HMAC_KEY:
-        required: true
+        required: false
 
 jobs:
   package:
@@ -84,8 +84,6 @@ jobs:
           if [[ "$UPLOAD_SENTRY" == "true" ]]; then
             test -n "$SENTRY_AUTH_TOKEN" || { echo "SENTRY_AUTH_TOKEN is required when Sentry upload is enabled" >&2; exit 1; }
           fi
-          test -n "$LYPRIO_BASE_URL" || { echo "LYPRIO_BASE_URL is required" >&2; exit 1; }
-          test -n "$LYPRIO_HMAC_KEY" || { echo "LYPRIO_HMAC_KEY is required" >&2; exit 1; }
 
       - name: Prepare desktop FFmpeg
         uses: ./.github/actions/desktop-ffmpeg

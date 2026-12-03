@@ -8,6 +8,15 @@ outputs:
   keystore_path:
     description: Path to the keystore file on the runner
     value: ${{ steps.prepare.outputs.keystore_path }}
+  keystore_password:
+    description: Password for the keystore used by the build
+    value: ${{ steps.prepare.outputs.keystore_password }}
+  key_alias:
+    description: Alias of the signing key
+    value: ${{ steps.prepare.outputs.key_alias }}
+  key_password:
+    description: Password for the signing key
+    value: ${{ steps.prepare.outputs.key_password }}
 
 runs:
   using: composite
@@ -22,8 +31,18 @@ runs:
         KEY_PASSWORD: ${{ env.KEY_PASSWORD }}
       run: |
         if [ -z "$KEYSTORE_PATH" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-          echo "Signing secrets not fully configured; release builds will be unsigned"
-          echo "signing_available=false" >> "$GITHUB_OUTPUT"
+          KEYSTORE_FILE="${RUNNER_TEMP}/nyawit-release.jks"
+          STORE_PASS="$(openssl rand -base64 24)"
+          umask 077
+          keytool -genkeypair -v -keystore "$KEYSTORE_FILE" \
+            -storepass "$STORE_PASS" -keypass "$STORE_PASS" -alias nyawit \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Nyawit Music, OU=Nyawit, O=Nyawit, L=Indonesia, C=ID" >/dev/null 2>&1
+          echo "signing_available=true" >> "$GITHUB_OUTPUT"
+          echo "keystore_path=$KEYSTORE_FILE" >> "$GITHUB_OUTPUT"
+          echo "keystore_password=$STORE_PASS" >> "$GITHUB_OUTPUT"
+          echo "key_alias=nyawit" >> "$GITHUB_OUTPUT"
+          echo "key_password=$STORE_PASS" >> "$GITHUB_OUTPUT"
           exit 0
         fi
 
@@ -60,3 +79,6 @@ runs:
 
         echo "signing_available=true" >> "$GITHUB_OUTPUT"
         echo "keystore_path=$KEYSTORE_FILE" >> "$GITHUB_OUTPUT"
+        echo "keystore_password=$KEYSTORE_PASSWORD" >> "$GITHUB_OUTPUT"
+        echo "key_alias=$KEY_ALIAS" >> "$GITHUB_OUTPUT"
+        echo "key_password=$KEY_PASSWORD" >> "$GITHUB_OUTPUT"

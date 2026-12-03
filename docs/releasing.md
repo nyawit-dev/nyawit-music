@@ -16,13 +16,13 @@ The gate first tries the release revision, then each metadata-equivalent ancesto
 gh workflow run ci.yml --ref main
 ```
 
-Once the gate passes, release jobs build, sign and upload. They skip unit tests, lint, JVM launch smoke tests, verification-only Gradle dependencies and the duplicate iOS simulator job. They still inspect archive versions and native architectures and verify APK signatures. `metrolist.verifyPackaging=false` removes the Gradle verification dependencies only in these gated jobs; normal builds keep them. Manual package dispatches keep final distributable inspection. `build-desktop.yml` with `windows-manager=true` builds and tests the pinned Windows installer against the native portable ZIP, including install, repair and uninstall. Run it when changing installer or payload behavior. Stable releases run the same installer test against the native Windows x64 ZIP before publishing, and the native Linux x64 and Windows x64 jobs run the strict launch smoke. See [release verification gate](build-performance.md#release-verification-gate) for where skipped checks run.
+Once the gate passes, release jobs build, sign and upload. They skip unit tests, lint, JVM launch smoke tests and verification-only Gradle dependencies. They still inspect archive versions and native architectures and verify APK signatures. `metrolist.verifyPackaging=false` removes the Gradle verification dependencies only in these gated jobs; normal builds keep them. Manual package dispatches keep final distributable inspection. `build-desktop.yml` with `windows-manager=true` builds and tests the pinned Windows installer against the native portable ZIP, including install, repair and uninstall. Run it when changing installer or payload behavior. See [release verification gate](build-performance.md#release-verification-gate) for where skipped checks run.
 
 The prepare jobs have read-only Actions and checks permissions for this gate. Release credentials stay in the platform and publication jobs. Credential-bearing Gradle configuration caches are never persisted.
 
 ## Native desktop builds
 
-Stable releases and nightly prereleases ship Linux x64 and Windows x64 as native images. Linux ARM64, Windows ARM64 and both macOS packages stay on the JVM. The release renames the native packages to the existing stable asset names, `NyawitMusic-Desktop-windows.zip` and `nyawitmusic-desktop-linux-x64-<version>.AppImage`, so the in-app updater, the Windows installer, WinGet, Homebrew, AUR and Nix recipes keep their downloads. Native release jobs upload Sentry source context under the same bundle ID as the JVM build for that OS. Dispatch `build-desktop-native.yml` to build one target as a workflow artifact. See [Native Image](desktop-native-image.md#native-builds) for pinned builders, strict smoke coverage and rollback criteria.
+Nightly prereleases ship Linux x64 and Windows x64 as native images. Linux ARM64, Windows ARM64 and both macOS packages stay on the JVM. The release renames the native packages to the existing stable asset names, `NyawitMusic-Desktop-windows.zip` and `nyawitmusic-desktop-linux-x64-<version>.AppImage`, so the in-app updater keeps its downloads. Dispatch `build-desktop-native.yml` to build one target as a workflow artifact. See [Native Image](desktop-native-image.md#native-builds) for pinned builders, strict smoke coverage and rollback criteria.
 
 ## Nightly prereleases
 
@@ -38,19 +38,19 @@ Apps on the nightly update channel, the default for nightly builds and a switch 
 
 `release.yml` runs on `v*.*.*` tags. The tag must be exactly `vMAJOR.MINOR.PATCH` and equal the suffix-free `appVersion`.
 
-Android 14.1.1 uses `versionCode = 157` in `androidApp/build.gradle.kts`. Raise it above the previous stable release before later tags. Legacy v13 apps read the release title as a dotted version and downloaded `Metrolist.apk` or `Metrolist-with-Google-Cast.apk`; the rebranded release publishes `NyawitMusic.apk` and `NyawitMusic-with-Google-Cast.apk` instead, so legacy clients no longer receive updates from this repository. Keep the release title as the bare version.
+Android 14.1.1 uses `versionCode = 157` in `androidApp/build.gradle.kts`. Raise it above the previous stable release before later tags. The stable release publishes `NyawitMusic.apk`, Android R8 mapping, JVM Windows x64 ZIP, Linux x64 JVM AppImage and macOS arm64/x64 DMGs, plus `SHA256SUMS`. Keep the release title as the bare version.
 
-IzzyOnDroid takes `NyawitMusic-izzy.apk`, built from the `izzy` build type in its own Gradle invocation. It has no Sentry, no in-app updater or install permission, and receives no Lyprio credentials; shared `BuildConfig` leaves Lyprio empty whenever an Izzy task is requested.
+
 
 1. Run the affected [checks](checks.md) before tagging.
-2. Supply Android signing, Last.fm and Lyprio credentials. The workflow checks the APK with `apksigner`.
-3. Let platform jobs produce Android, desktop, the pinned Windows manager installer and unsigned iOS packages.
+2. Optionally supply Android keystore secrets (`KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`). Without them the workflow generates an ephemeral keystore for that build; signing-key continuity across releases is not guaranteed. The workflow checks the APK with `apksigner`. No third-party secrets are required.
+3. Let the Android, Windows JVM, Linux JVM and macOS jobs produce artifacts.
 4. Publication validates expected assets and checksums in a draft, then publishes. A rerun cannot modify a published release; it succeeds only when all expected assets already exist.
-5. Sentry finalization and intermediate-artifact cleanup run after successful publication. Failures keep artifacts for retry within their retention period.
+5. Intermediate-artifact cleanup runs after successful publication. Failures keep artifacts for retry within their retention period. No third-party service is notified.
 
 Android release builds preserve class/method names but optimize line numbers. Use the published `NyawitMusic-KMP-mapping.txt` with `retrace` to restore source lines. The redacted crash trace keeps its R8 map identifier.
 
-Stable releases publish GitHub assets only unless the repository variable `EXTERNAL_DISTRIBUTION` is `true`. With that variable set, the workflow generates the `distribution-recipes` artifact and submits the WinGet, Homebrew and Flatpak updates. Releases ship Android and desktop assets only; iOS is not built in CI. External draft PRs require separate configuration; see [distribution](distribution.md#optional-external-proposals).
+Stable releases are GitHub-only. No WinGet, Homebrew, Scoop, Flatpak, Sentry or other third-party distribution or notification runs; assets are uploaded solely to the GitHub release.
 
 ## macOS runners
 

@@ -86,18 +86,9 @@ class ReleaseWorkflowsTest(unittest.TestCase):
         script = step_script('release.yml', 'Validate and checksum release assets')
         assets = [
             'NyawitMusic.apk',
-            'NyawitMusic-izzy.apk',
             'NyawitMusic-KMP-mapping.txt',
-            'nyawitmusic-desktop-native-windows-x64-14.0.0.zip',
-            'NyawitMusic-Desktop-Windows.zip',
-            'NyawitMusic-Desktop-Windows-arm64.zip',
-            'nyawitmusic-installer-windows-x64-14.0.0.exe',
-            'nyawitmusic-desktop-native-linux-x64-14.0.0.AppImage',
+            'nyawitmusic-desktop-windows-x64-14.0.0.zip',
             'nyawitmusic-desktop-linux-x64-jvm-14.0.0.AppImage',
-            'nyawitmusic-desktop-linux-arm64-14.0.0.AppImage',
-            'nyawitmusic-desktop-linux-x64-14.0.0.deb',
-            'nyawitmusic-desktop-linux-x64-14.0.0.rpm',
-            'nyawitmusic-desktop-linux-x64-14.0.0.tar.gz',
             'nyawitmusic-desktop-macos-arm64-14.0.0.dmg',
             'nyawitmusic-desktop-macos-x64-14.0.0.dmg',
         ]
@@ -114,7 +105,7 @@ class ReleaseWorkflowsTest(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             sums = (output / 'SHA256SUMS').read_text()
-            self.assertIn('NyawitMusic-with-Google-Cast.apk', sums)
+            self.assertIn('NyawitMusic.apk', sums)
 
 if __name__ == '__main__':
     unittest.main()
