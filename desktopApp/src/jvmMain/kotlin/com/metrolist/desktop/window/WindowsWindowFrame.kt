@@ -69,6 +69,7 @@ import com.metrolist.desktop.state.app.UiState
 import com.metrolist.desktop.state.playback.PlayerState
 import com.metrolist.desktop.ui.components.DesktopTitleBarHeight
 import com.metrolist.desktop.utils.AppLogger
+import com.metrolist.desktop.utils.TaskbarProgressManager
 import com.metrolist.desktop.window.jna.ComposeWindowProcedure
 import com.metrolist.desktop.window.jna.User32Extend
 import com.metrolist.desktop.window.jna.structure.WinUserConst.HTCLIENT
@@ -438,13 +439,15 @@ fun FrameWindowScope.WindowsWindowFrame(
                 update = { buttons -> nativeCall("Update") { WindowsThumbnailToolbar.updateButtons(hwnd, buttons) } },
                 unregister = {
                     nativeCall("Unregister") { WindowsThumbnailToolbar.unregister(hwnd) }
-                    Unit
                 },
             )
         }
 
     LaunchedEffect(procedure.taskbarGeneration) {
-        if (procedure.taskbarGeneration > 0) taskbar.taskbarCreated()
+        if (procedure.taskbarGeneration > 0) {
+            taskbar.taskbarCreated()
+            TaskbarProgressManager.refresh()
+        }
     }
 
     // TaskbarButtonCreated can arrive before the procedure is installed; register anyway once the window has settled.

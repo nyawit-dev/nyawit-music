@@ -51,7 +51,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.sp
 import com.metrolist.shared.model.WordTimestamp
-import kotlinx.coroutines.withContext
 import kotlin.math.abs
 import kotlin.math.round
 
@@ -872,7 +871,10 @@ internal class RomanLineStatics(
     val lastRomEnd: Float,
     val y: Float,
     val hasWordIndex: BooleanArray,
-)
+    val maskCache: ClusterMaskCache,
+) {
+    val wipe = WipeResult()
+}
 
 internal class RomanStatics(
     val lines: Array<RomanLineStatics?>,
@@ -997,6 +999,7 @@ internal fun buildRomanStatics(
                 lastRomEnd = localEnd[n - 1],
                 y = baseLineBottom + li * lineExtraHeight + fontSizePx * 0.08f,
                 hasWordIndex = hasWordIndex,
+                maskCache = ClusterMaskCache(n, extraPaddingPx),
             )
         }
     return RomanStatics(lines, extraPaddingPx)
@@ -1122,16 +1125,21 @@ internal fun DrawScope.drawRomanizedWordClusters(
                     bandStartRel = relWiperX - halfGradientWidth
                     bandEndRel = relWiperX + halfGradientWidth
                 }
-                val brush =
-                    Brush.linearGradient(
-                        0.0f to litColor,
-                        0.1f to litColor,
-                        0.9f to unlitColor,
-                        1.0f to unlitColor,
-                        start = Offset(bandStartRel, 0f),
-                        end = Offset(bandEndRel, 0f),
+                val maskCache = line.maskCache
+                val mask = maskCache.obtain(i, cs[i].subLayout, this)
+                val maskScale = maskCache.scaleOf(i)
+                line.wipe.bandStart = bandStartRel
+                line.wipe.bandEnd = bandEndRel
+                translate(topLeft.x, topLeft.y) {
+                    drawMaskBand(
+                        mask = mask,
+                        maskScale = maskScale,
+                        padPx = maskCache.padPx,
+                        wipe = line.wipe,
+                        brush = maskCache.bandBrush(litColor, unlitColor, (bandEndRel - bandStartRel) * maskScale),
+                        layerPaint = maskCache.layerPaint,
                     )
-                drawText(textLayoutResult = cs[i].subLayout, topLeft = topLeft, brush = brush, shadow = clearShadow)
+                }
             }
         }
     }
@@ -1935,7 +1943,7 @@ internal fun rememberWiperPosition(
         if (reachedLineEnd && x in 1f..(lineEndX - 0.5f)) {
             animState.globalX.snapTo(x)
             syncedGen = activeGen[0]
-            withContext(FixedMotionDurationScale) {
+            withLyricsMotion {
                 animState.globalX.animateTo(lineEndX, tween(durationMillis = 250, easing = LinearEasing))
             }
         } else {
@@ -1970,7 +1978,7 @@ internal fun LaunchLineColorAnimations(
         if (animState.isFirstRun) {
             animState.colorState.snapTo(targetCS)
         } else {
-            withContext(FixedMotionDurationScale) {
+            withLyricsMotion {
                 animState.colorState.animateTo(
                     targetCS,
                     spring(stiffness = 400f, dampingRatio = Spring.DampingRatioNoBouncy),
@@ -1984,7 +1992,7 @@ internal fun LaunchLineColorAnimations(
             animState.simpleState.snapTo(targetSS)
             animState.isFirstRun = false
         } else {
-            withContext(FixedMotionDurationScale) {
+            withLyricsMotion {
                 animState.simpleState.animateTo(
                     targetSS,
                     spring(stiffness = 200f, dampingRatio = Spring.DampingRatioNoBouncy),

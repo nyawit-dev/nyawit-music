@@ -31,8 +31,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.byValue
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -48,16 +52,20 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -73,6 +81,7 @@ import com.metrolist.shared.api.artwork.CanvasContentSource
 import com.metrolist.shared.api.artwork.isEnabled
 import com.metrolist.shared.generated.resources.*
 import com.metrolist.shared.model.LyricsProvider
+import com.metrolist.shared.settings.PlayerBottomButton
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.SliderStyle
 import com.metrolist.shared.settings.ThemeMode
@@ -183,6 +192,182 @@ private fun canvasContentSourceLabel(source: CanvasContentSource): String =
         CanvasContentSource.SPOTIFY_CANVAS -> stringResource(Res.string.canvas_source_spotify)
         CanvasContentSource.YOUTUBE_MUSIC_VIDEO -> stringResource(Res.string.canvas_source_youtube_music_video)
         CanvasContentSource.APPLE_MUSIC -> stringResource(Res.string.canvas_source_apple_music)
+    }
+
+@Composable
+internal fun PlayerBottomButtonsSetting(
+    platform: SettingsPlatform,
+    onChanged: () -> Unit,
+) {
+    val settings = Settings.shared
+    val configuration = settings.playerBottomButtons
+    val haptics = rememberMetrolistHaptics()
+    val order =
+        configuration.order.filter { button ->
+            when (button) {
+                // Cast and Video join the bottom row only with the player actions at the bottom.
+                PlayerBottomButton.CAST -> platform == SettingsPlatform.ANDROID && settings.playerActionsAtBottom
+
+                PlayerBottomButton.VIDEO -> settings.playerActionsAtBottom
+
+                else -> true
+            }
+        }
+    val previewOrder =
+        order.filter { button ->
+            when (button) {
+                PlayerBottomButton.CAST -> settings.isPlayerCastButtonVisible
+
+                PlayerBottomButton.VIDEO -> settings.showPlayerVideoButton && settings.musicVideoPlaybackEnabled
+
+                // The portrait player opens the sleep timer from its menu with the actions at the bottom.
+                PlayerBottomButton.SLEEP_TIMER -> !settings.playerActionsAtBottom && button !in configuration.hidden
+
+                else -> button !in configuration.hidden
+            }
+        }
+
+    fun move(
+        from: Int,
+        to: Int,
+        feedback: Boolean = true,
+    ) {
+        if (from == to) return
+        if (feedback) haptics.perform(HapticEvent.DRAG_SNAP)
+        val reordered = order.toMutableList().apply { add(to, removeAt(from)) }.iterator()
+        settings.playerBottomButtons =
+            configuration.copy(order = configuration.order.map { if (it in order) reordered.next() else it })
+        onChanged()
+    }
+
+    Column(Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(stringResource(Res.string.preview), style = MaterialTheme.typography.bodyLarge)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                previewOrder.forEach { button ->
+                    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
+                        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                            Icon(
+                                playerBottomButtonIcon(button),
+                                playerBottomButtonLabel(button),
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    }
+                }
+            }
+            Text(
+                stringResource(Res.string.player_bottom_buttons_preview_description),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+        ReorderableColumn(
+            list = order,
+            onSettle = { from, to -> move(from, to, feedback = false) },
+            onMove = { haptics.perform(HapticEvent.DRAG_SNAP) },
+            modifier = Modifier.fillMaxWidth(),
+        ) { index, button, _ ->
+            key(button) {
+                val label = playerBottomButtonLabel(button)
+                ReorderableItem {
+                    Column(Modifier.background(MaterialTheme.colorScheme.settingsRowContainerColor())) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            ReorderMenu(
+                                onMoveUp = if (index > 0) ({ move(index, index - 1) }) else null,
+                                onMoveDown = if (index < order.lastIndex) ({ move(index, index + 1) }) else null,
+                                onMoveToTop = if (index > 0) ({ move(index, 0) }) else null,
+                                onMoveToBottom = if (index < order.lastIndex) ({ move(index, order.lastIndex) }) else null,
+                                dragHandleModifier = Modifier.draggableHandle(onDragStarted = { haptics.perform(HapticEvent.DRAG_START) }),
+                                contentDescription = stringResource(Res.string.player_bottom_button_reorder, label),
+                            )
+                            Icon(playerBottomButtonIcon(button), contentDescription = null)
+                            Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                            when (button) {
+                                PlayerBottomButton.CAST -> {
+                                    ExpressiveSwitch(
+                                        checked = settings.showPlayerCastButton,
+                                        enabled = settings.castEnabled,
+                                        modifier = Modifier.semantics { contentDescription = label },
+                                        onCheckedChange = {
+                                            settings.showPlayerCastButton = it
+                                            onChanged()
+                                        },
+                                    )
+                                }
+
+                                PlayerBottomButton.VIDEO -> {
+                                    ExpressiveSwitch(
+                                        checked = settings.showPlayerVideoButton,
+                                        enabled = settings.musicVideoPlaybackEnabled,
+                                        modifier = Modifier.semantics { contentDescription = label },
+                                        onCheckedChange = {
+                                            settings.showPlayerVideoButton = it
+                                            onChanged()
+                                        },
+                                    )
+                                }
+
+                                else -> {
+                                    if (button.hideable) {
+                                        ExpressiveSwitch(
+                                            checked = button !in configuration.hidden,
+                                            modifier = Modifier.semantics { contentDescription = label },
+                                            onCheckedChange = { enabled ->
+                                                val hidden =
+                                                    if (enabled) configuration.hidden - button else configuration.hidden + button
+                                                settings.playerBottomButtons = configuration.copy(hidden = hidden)
+                                                onChanged()
+                                            },
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        if (index < order.lastIndex) {
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun playerBottomButtonLabel(button: PlayerBottomButton): String =
+    stringResource(
+        when (button) {
+            PlayerBottomButton.QUEUE -> Res.string.queue
+            PlayerBottomButton.SLEEP_TIMER -> Res.string.sleep_timer
+            PlayerBottomButton.SHUFFLE -> Res.string.shuffle
+            PlayerBottomButton.LYRICS -> Res.string.lyrics
+            PlayerBottomButton.REPEAT -> Res.string.repeat
+            PlayerBottomButton.CAST -> Res.string.cast
+            PlayerBottomButton.VIDEO -> Res.string.video_viewer
+        },
+    )
+
+private fun playerBottomButtonIcon(button: PlayerBottomButton): ImageVector =
+    when (button) {
+        PlayerBottomButton.QUEUE -> MetrolistIcons.AutoMirrored.Rounded.QueueMusic
+        PlayerBottomButton.SLEEP_TIMER -> MetrolistIcons.Default.Bedtime
+        PlayerBottomButton.SHUFFLE -> MetrolistIcons.Rounded.Shuffle
+        PlayerBottomButton.LYRICS -> MetrolistIcons.Default.Lyrics
+        PlayerBottomButton.REPEAT -> MetrolistIcons.Rounded.Repeat
+        PlayerBottomButton.CAST -> MetrolistIcons.Outlined.Cast
+        PlayerBottomButton.VIDEO -> MetrolistIcons.Filled.Movie
     }
 
 @Composable
@@ -461,7 +646,20 @@ internal fun ThemeSeedColorSetting(
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val selectedColor = parseThemeSeedColor(selectedValue)
-    var hex by remember(selectedValue) { mutableStateOf(selectedColor.toHexRgb()) }
+    val hex = remember { TextFieldState(selectedColor.toHexRgb()) }
+    val latestSelectedColor by rememberUpdatedState(selectedColor)
+    val latestOnColorSelected by rememberUpdatedState(onColorSelected)
+    LaunchedEffect(selectedValue) {
+        val selectedHex = selectedColor.toHexRgb()
+        if (hex.text.toString() != selectedHex) hex.setTextAndPlaceCursorAtEnd(selectedHex)
+    }
+    LaunchedEffect(hex) {
+        snapshotFlow { hex.text.toString() }.collect { text ->
+            val rgb = text.toLongOrNull(16)?.takeIf { text.length == 6 } ?: return@collect
+            val color = Color(color = 0xFF000000L or rgb)
+            if (color != latestSelectedColor) latestOnColorSelected(color.value.toLong())
+        }
+    }
     val presets =
         remember {
             listOf(
@@ -501,7 +699,7 @@ internal fun ThemeSeedColorSetting(
                     shape = CircleShape,
                     color = scheme.surfaceContainerHighest,
                     onClick = {
-                        hex = color.toHexRgb()
+                        hex.setTextAndPlaceCursorAtEnd(color.toHexRgb())
                         onColorSelected(color.value.toLong())
                         focusManager.clearFocus()
                         keyboardController?.hide()
@@ -515,22 +713,19 @@ internal fun ThemeSeedColorSetting(
                 }
             }
         }
-        val isFullValidHex = hex.length == 6 && hex.toLongOrNull(16) != null
+        val hexText = hex.text.toString()
+        val isFullValidHex = hexText.length == 6 && hexText.toLongOrNull(16) != null
 
         OutlinedTextField(
-            value = hex,
-            onValueChange = { input ->
-                val normalized =
-                    input
+            state = hex,
+            inputTransformation =
+                InputTransformation.byValue { _, proposed ->
+                    proposed
+                        .toString()
                         .filter { character -> character in '0'..'9' || character.lowercaseChar() in 'a'..'f' }
                         .take(6)
                         .uppercase()
-                hex = normalized
-                normalized.toLongOrNull(16)?.takeIf { normalized.length == 6 }?.let { rgb ->
-                    val color = Color(color = 0xFF000000L or rgb)
-                    onColorSelected(color.value.toLong())
-                }
-            },
+                },
             modifier = Modifier.fillMaxWidth(),
             label = { Text(stringResource(Res.string.settings_color_hex)) },
             prefix = { Text("#") },
@@ -538,7 +733,7 @@ internal fun ThemeSeedColorSetting(
                 if (isFullValidHex) {
                     IconButton(
                         onClick = {
-                            hex.toLongOrNull(16)?.let { rgb ->
+                            hex.text.toString().toLongOrNull(16)?.let { rgb ->
                                 val color = Color(color = 0xFF000000L or rgb)
                                 onColorSelected(color.value.toLong())
                             }
@@ -555,19 +750,17 @@ internal fun ThemeSeedColorSetting(
                     }
                 }
             },
-            singleLine = true,
+            lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            keyboardActions =
-                KeyboardActions(
-                    onDone = {
-                        hex.toLongOrNull(16)?.takeIf { hex.length == 6 }?.let { rgb ->
-                            val color = Color(color = 0xFF000000L or rgb)
-                            onColorSelected(color.value.toLong())
-                        }
-                        focusManager.clearFocus()
-                        keyboardController?.hide()
-                    },
-                ),
+            onKeyboardAction = {
+                val text = hex.text.toString()
+                text.toLongOrNull(16)?.takeIf { text.length == 6 }?.let { rgb ->
+                    val color = Color(color = 0xFF000000L or rgb)
+                    onColorSelected(color.value.toLong())
+                }
+                focusManager.clearFocus()
+                keyboardController?.hide()
+            },
         )
     }
 }
