@@ -1,4 +1,4 @@
-name: Native Release macOS only
+name: Nyawit Music Native Release macOS only
 
 on:
   workflow_dispatch:

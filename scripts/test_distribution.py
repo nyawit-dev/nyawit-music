@@ -47,8 +47,8 @@ class DistributionTest(unittest.TestCase):
         installer = next((self.output / 'winget').rglob('*.installer.yaml')).read_text()
         self.assertIn('Silent: --silent\n', installer)
         self.assertIn('Custom: --launch=false', installer)
-        self.assertIn('metrolist-installer-windows-x64-14.0.0.exe', installer)
-        self.assertNotIn('Metrolist-Desktop-windows.zip', installer)
+        self.assertIn('nyawitmusic-installer-windows-x64-14.0.0.exe', installer)
+        self.assertNotIn('NyawitMusic-Desktop-windows.zip', installer)
         data = json.loads((self.output / 'nix/packaging/release.json').read_text())
         self.assertEqual(set(data['linux']), {'x86_64-linux', 'aarch64-linux'})
         nix_recipe = (self.output / 'nix/packaging/nix/package.nix').read_text()
@@ -135,7 +135,7 @@ class DistributionTest(unittest.TestCase):
                 if "symbolic-ref" in args:
                     return "origin/main"
                 if "ls-remote" in args:
-                    return "abc refs/heads/build/metrolist-14.0.0" if state == "OPEN" else ""
+                    return "abc refs/heads/build/nyawitmusic-14.0.0" if state == "OPEN" else ""
                 if "diff" in args:
                     return "Casks/metrolist.rb"
                 if args[:3] == ("gh", "pr", "create"):
@@ -152,7 +152,7 @@ class DistributionTest(unittest.TestCase):
             self.assertEqual(len(pushes), int(state in ('', 'OPEN')))
             self.assertEqual(len(creations), int(state == ''))
             for args in pushes:
-                self.assertEqual(args[-2:], ('origin', 'build/metrolist-14.0.0'))
+                self.assertEqual(args[-2:], ('origin', 'build/nyawitmusic-14.0.0'))
                 self.assertFalse(any(arg.startswith('--force') for arg in args))
 
     def test_sparse_checkout_can_create_and_update_a_review_branch(self):
@@ -191,7 +191,7 @@ class DistributionTest(unittest.TestCase):
             cask.write_text(cask.read_text() + "# Updated recipe\n")
             propose('homebrew', self.output, 'owner/tap', self.version)
         self.assertEqual(len(created), 1)
-        branch = "build/metrolist-14.0.0"
+        branch = "build/nyawitmusic-14.0.0"
         self.assertIn("# Updated recipe", run("git", "show", f"{branch}:Casks/metrolist.rb", cwd=remote))
         self.assertEqual(run("git", "show", f"{branch}:unrelated", cwd=remote), "keep this file")
         self.assertEqual(run("git", "rev-list", "--count", f"main..{branch}", cwd=remote), "2")

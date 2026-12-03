@@ -14,9 +14,9 @@ gh release view "$tag" --repo MetrolistGroup/Metrolist \
   --json tagName,isDraft,isPrerelease,url,publishedAt,body,assets > build/release.json
 gh release download "$tag" --repo MetrolistGroup/Metrolist \
   --dir build/distribution-assets --pattern SHA256SUMS \
-  --pattern 'metrolist-installer-windows-*.exe' \
-  --pattern 'metrolist-desktop-linux-*.AppImage' \
-  --pattern 'metrolist-desktop-macos-*.dmg'
+  --pattern 'nyawitmusic-installer-windows-*.exe' \
+  --pattern 'nyawitmusic-desktop-linux-*.AppImage' \
+  --pattern 'nyawitmusic-desktop-macos-*.dmg'
 python3 scripts/generate_distribution.py \
   --assets build/distribution-assets --release build/release.json \
   --output build/distribution
@@ -42,7 +42,7 @@ Run `brew style --cask PATH` and `brew audit --cask --online TOKEN` in the tap. 
 
 ## Scoop
 
-[MetrolistGroup/scoop-bucket](https://github.com/MetrolistGroup/scoop-bucket) publishes `bucket/metrolist.json` for Windows x64 and ARM64. It installs the portable ZIPs, `Metrolist-Desktop-windows.zip` and `metrolist-desktop-windows-arm64-VERSION.zip`, from the release tag and adds a Start Menu shortcut. Keep those asset names and `SHA256SUMS` entries stable.
+[MetrolistGroup/scoop-bucket](https://github.com/MetrolistGroup/scoop-bucket) publishes `bucket/metrolist.json` for Windows x64 and ARM64. It installs the portable ZIPs, `NyawitMusic-Desktop-windows.zip` and `nyawitmusic-desktop-windows-arm64-VERSION.zip`, from the release tag and adds a Start Menu shortcut. Keep those asset names and `SHA256SUMS` entries stable.
 
 After publication, the `scoop` job in `release.yml` calls the bucket's reusable `update.yml`. It runs Scoop's `checkver` against the new release, reads hashes from `SHA256SUMS`, installs the manifest on a Windows runner and pushes only after the install works, using the write deploy key passed in as `SCOOP_BUCKET_DEPLOY_KEY`. The bucket stores the same key as `DEPLOY_KEY` for manual reruns.
 
@@ -85,7 +85,7 @@ Generation needs no extra secret. External proposals need `PACKAGING_PR_TOKEN` p
 
 The token needs Contents/Pull requests write permission and source visibility access. The script refuses writes while the source repository is private. No AUR publishing token is consumed.
 
-`scripts/propose_distribution.py` creates or updates `build/metrolist-VERSION` and opens a draft PR against the destination's default branch. It never force-pushes or merges.
+`scripts/propose_distribution.py` creates or updates `build/nyawitmusic-VERSION` and opens a draft PR against the destination's default branch. It never force-pushes or merges.
 
 ## Verification
 

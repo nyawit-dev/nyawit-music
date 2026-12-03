@@ -1,4 +1,4 @@
-name: Sync upstream main
+name: Nyawit Music Sync upstream main
 
 # Periodically fold MetrolistGroup/Metrolist main into our main.
 # Local branding wins any conflicting hunks; non-conflicting upstream

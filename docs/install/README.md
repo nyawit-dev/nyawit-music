@@ -10,12 +10,12 @@ The [release workflow](../../.github/workflows/release.yml) defines these packag
 
 | Platform | Release asset |
 | --- | --- |
-| Android | `Metrolist.apk` |
-| iOS | `Metrolist.ipa` |
-| Windows x64 | `Metrolist-Desktop-windows.zip`, `metrolist-installer-windows-x64-VERSION.exe` |
-| Windows ARM64 | `metrolist-desktop-windows-arm64-VERSION.zip` |
-| macOS | `metrolist-desktop-macos-arm64-VERSION.dmg`, `metrolist-desktop-macos-x64-VERSION.dmg` |
-| Linux | `metrolist-desktop-linux-x64-VERSION.AppImage`, `metrolist-desktop-linux-arm64-VERSION.AppImage` |
+| Android | `NyawitMusic.apk` |
+| iOS | `NyawitMusic.ipa` |
+| Windows x64 | `NyawitMusic-Desktop-windows.zip`, `nyawitmusic-installer-windows-x64-VERSION.exe` |
+| Windows ARM64 | `nyawitmusic-desktop-windows-arm64-VERSION.zip` |
+| macOS | `nyawitmusic-desktop-macos-arm64-VERSION.dmg`, `nyawitmusic-desktop-macos-x64-VERSION.dmg` |
+| Linux | `nyawitmusic-desktop-linux-x64-VERSION.AppImage`, `nyawitmusic-desktop-linux-arm64-VERSION.AppImage` |
 
 The workflows do not publish MSI, DEB, RPM or Flatpak files. DEB/RPM Gradle targets and a local Flatpak build exist, but they are not release downloads; the Flatpak comes from [flatpark](linux.md#flatpak). See the [desktop reference](../desktop.md#native-packages) for local packaging.
 

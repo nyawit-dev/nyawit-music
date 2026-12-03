@@ -82,46 +82,39 @@ class ReleaseWorkflowsTest(unittest.TestCase):
                         if package.exists():
                             self.assertEqual(b'successful build output', package.read_bytes())
 
-    def test_stable_release_checksums_optional_ipa(self):
+    def test_stable_release_checksums(self):
         script = step_script('release.yml', 'Validate and checksum release assets')
         assets = [
-            'Metrolist.apk',
-            'Metrolist-izzy.apk',
-            'Metrolist-KMP-mapping.txt',
-            'metrolist-desktop-native-windows-x64-14.0.0.zip',
-            'Metrolist-Desktop-Windows.zip',
-            'Metrolist-Desktop-Windows-arm64.zip',
-            'metrolist-installer-windows-x64-14.0.0.exe',
-            'metrolist-desktop-native-linux-x64-14.0.0.AppImage',
-            'metrolist-desktop-linux-x64-jvm-14.0.0.AppImage',
-            'metrolist-desktop-linux-arm64-14.0.0.AppImage',
-            'metrolist-desktop-linux-x64-14.0.0.deb',
-            'metrolist-desktop-linux-x64-14.0.0.rpm',
-            'metrolist-desktop-linux-x64-14.0.0.tar.gz',
-            'metrolist-desktop-macos-arm64-14.0.0.dmg',
-            'metrolist-desktop-macos-x64-14.0.0.dmg',
+            'NyawitMusic.apk',
+            'NyawitMusic-izzy.apk',
+            'NyawitMusic-KMP-mapping.txt',
+            'nyawitmusic-desktop-native-windows-x64-14.0.0.zip',
+            'NyawitMusic-Desktop-Windows.zip',
+            'NyawitMusic-Desktop-Windows-arm64.zip',
+            'nyawitmusic-installer-windows-x64-14.0.0.exe',
+            'nyawitmusic-desktop-native-linux-x64-14.0.0.AppImage',
+            'nyawitmusic-desktop-linux-x64-jvm-14.0.0.AppImage',
+            'nyawitmusic-desktop-linux-arm64-14.0.0.AppImage',
+            'nyawitmusic-desktop-linux-x64-14.0.0.deb',
+            'nyawitmusic-desktop-linux-x64-14.0.0.rpm',
+            'nyawitmusic-desktop-linux-x64-14.0.0.tar.gz',
+            'nyawitmusic-desktop-macos-arm64-14.0.0.dmg',
+            'nyawitmusic-desktop-macos-x64-14.0.0.dmg',
         ]
-        for include_ipa in (False, True):
-            with self.subTest(include_ipa=include_ipa), tempfile.TemporaryDirectory() as directory:
-                output = Path(directory) / 'release-assets'
-                output.mkdir()
-                (Path(directory) / 'scripts').symlink_to(ROOT / 'scripts')
-                for name in assets + (['Metrolist.ipa'] if include_ipa else []):
-                    (output / name).write_bytes(b'package')
-                result = subprocess.run(
-                    ['bash', '-c', script], cwd=directory,
-                    env={**os.environ, 'APP_VERSION': '14.0.0', 'GITHUB_REPOSITORY': 'MetrolistGroup/Metrolist'},
-                    capture_output=True, text=True,
-                )
-                self.assertEqual(result.returncode, 0, result.stderr)
-                sums = (output / 'SHA256SUMS').read_text()
-                self.assertIn('Metrolist-with-Google-Cast.apk', sums)
-                if include_ipa:
-                    self.assertIn('Metrolist.ipa', sums)
-                    self.assertIn('metrolist-altstore.json', sums)
-                else:
-                    self.assertNotIn('Metrolist.ipa', sums)
-                    self.assertNotIn('metrolist-altstore.json', sums)
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'release-assets'
+            output.mkdir()
+            (Path(directory) / 'scripts').symlink_to(ROOT / 'scripts')
+            for name in assets:
+                (output / name).write_bytes(b'package')
+            result = subprocess.run(
+                ['bash', '-c', script], cwd=directory,
+                env={**os.environ, 'APP_VERSION': '14.0.0', 'GITHUB_REPOSITORY': 'MetrolistGroup/Metrolist'},
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            sums = (output / 'SHA256SUMS').read_text()
+            self.assertIn('NyawitMusic-with-Google-Cast.apk', sums)
 
 if __name__ == '__main__':
     unittest.main()

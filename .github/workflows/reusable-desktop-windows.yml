@@ -1,4 +1,4 @@
-name: Desktop Windows
+name: Nyawit Music Desktop Windows
 
 on:
   workflow_call:
@@ -64,7 +64,7 @@ jobs:
       matrix:
         arch: ${{ fromJSON(inputs.architectures) }}
     env:
-      PACKAGE_ZIP: dist/${{ matrix.arch == 'arm64' && 'Metrolist-Desktop-Windows-arm64.zip' || 'Metrolist-Desktop-Windows.zip' }}
+      PACKAGE_ZIP: dist/${{ matrix.arch == 'arm64' && 'NyawitMusic-Desktop-Windows-arm64.zip' || 'NyawitMusic-Desktop-Windows.zip' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -170,7 +170,7 @@ jobs:
           LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
         run: |
           set -euo pipefail
-          rm -f "$PACKAGE_ZIP" dist/Metrolist-Desktop-Windows.zip
+          rm -f "$PACKAGE_ZIP" dist/NyawitMusic-Desktop-Windows.zip
           verification=()
           if [[ '${{ inputs.run-verification }}' == 'true' ]]; then
             verification+=(:desktopApp:jvmTest)
@@ -182,8 +182,8 @@ jobs:
             -Pmetrolist.desktop.arch=${{ matrix.arch == 'arm64' && 'aarch64' || 'x86_64' }} \
             --no-daemon \
             --no-configuration-cache
-          if [[ "dist/Metrolist-Desktop-Windows.zip" != "$PACKAGE_ZIP" ]]; then
-            mv dist/Metrolist-Desktop-Windows.zip "$PACKAGE_ZIP"
+          if [[ "dist/NyawitMusic-Desktop-Windows.zip" != "$PACKAGE_ZIP" ]]; then
+            mv dist/NyawitMusic-Desktop-Windows.zip "$PACKAGE_ZIP"
           fi
 
       # The artifact quota can be full, so failed test details go to the log.

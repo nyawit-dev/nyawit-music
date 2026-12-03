@@ -1,4 +1,4 @@
-name: Build desktop native tester
+name: Nyawit Music Build desktop native tester
 
 on:
   workflow_dispatch:

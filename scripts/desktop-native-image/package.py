@@ -125,7 +125,7 @@ def macos_rpath(launcher):
 
 
 def package(image, target, destination, version, graal=None):
-    name = f'metrolist-desktop-native-{target}-{version}'
+    name = f'nyawitmusic-desktop-native-{target}-{version}'
     destination.mkdir(parents=True, exist_ok=True)
     if target.startswith('linux-'):
         if target not in ('linux-x64', 'linux-arm64'):

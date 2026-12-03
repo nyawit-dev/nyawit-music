@@ -1,4 +1,4 @@
-name: Verify Flatpak
+name: Nyawit Music Verify Flatpak
 
 on:
   workflow_dispatch:

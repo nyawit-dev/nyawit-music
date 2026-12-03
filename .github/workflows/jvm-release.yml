@@ -1,4 +1,4 @@
-name: JVM Release
+name: Nyawit Music JVM Release
 
 on:
   workflow_dispatch:

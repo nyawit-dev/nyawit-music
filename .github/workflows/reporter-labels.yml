@@ -1,4 +1,4 @@
-name: Reporter labels
+name: Nyawit Music Reporter labels
 on:
   issue_comment:
     types: [created]

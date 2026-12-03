@@ -1,4 +1,4 @@
-name: Verify Arch package
+name: Nyawit Music Verify Arch package
 
 on:
   workflow_dispatch:

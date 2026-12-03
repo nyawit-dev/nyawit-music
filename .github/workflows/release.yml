@@ -1,4 +1,4 @@
-name: Release
+name: Nyawit Music Release
 
 on:
   push:
@@ -313,7 +313,7 @@ jobs:
           for extension in deb rpm tar.gz; do
             source="$(find . -maxdepth 1 -type f -name "*.$extension" -print -quit)"
             test -n "$source" || { echo "Missing .$extension package" >&2; exit 1; }
-            mv "$source" "metrolist-desktop-linux-x64-${version}.$extension"
+            mv "$source" "nyawitmusic-desktop-linux-x64-${version}.$extension"
           done
           ls -lh
 
@@ -324,28 +324,6 @@ jobs:
           path: dist/packages/*
           if-no-files-found: error
           retention-days: 4
-
-  ios:
-    name: iOS
-    # Opt-in: this release ships Android and desktop only.
-    if: vars.INCLUDE_IOS == 'true'
-    needs: prepare
-    uses: ./.github/workflows/reusable-ios-build.yml
-    permissions:
-      contents: read
-    with:
-      run-verification: false
-      upload-sentry: true
-      build-ipa: true
-      upload-artifact: true
-      artifact-name: release-ios
-    secrets:
-      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
-      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
 
   windows-manager:
     name: Windows manager
@@ -385,7 +363,6 @@ jobs:
           sparse-checkout: |
             .github/scripts/parse_changelog.sh
             docs/changelog.md
-            scripts/generate_altstore_source.py
           sparse-checkout-cone-mode: false
 
       - name: Download release artifacts
@@ -403,40 +380,36 @@ jobs:
           set -euo pipefail
           # Native packages keep the stable names the updater, manager and package recipes download.
           mv \
-            "release-assets/metrolist-desktop-native-windows-x64-${APP_VERSION}.zip" \
-            release-assets/Metrolist-Desktop-windows.zip
+            "release-assets/nyawitmusic-desktop-native-windows-x64-${APP_VERSION}.zip" \
+            release-assets/NyawitMusic-Desktop-windows.zip
           mv \
-            "release-assets/metrolist-desktop-native-linux-x64-${APP_VERSION}.AppImage" \
-            "release-assets/metrolist-desktop-linux-x64-${APP_VERSION}.AppImage"
+            "release-assets/nyawitmusic-desktop-native-linux-x64-${APP_VERSION}.AppImage" \
+            "release-assets/nyawitmusic-desktop-linux-x64-${APP_VERSION}.AppImage"
           mv \
-            release-assets/Metrolist-Desktop-Windows-arm64.zip \
-            "release-assets/metrolist-desktop-windows-arm64-${APP_VERSION}.zip"
+            release-assets/NyawitMusic-Desktop-Windows-arm64.zip \
+            "release-assets/nyawitmusic-desktop-windows-arm64-${APP_VERSION}.zip"
           mv \
-            release-assets/Metrolist-Desktop-Windows.zip \
-            "release-assets/metrolist-desktop-windows-x64-${APP_VERSION}.zip"
+            release-assets/NyawitMusic-Desktop-Windows.zip \
+            "release-assets/nyawitmusic-desktop-windows-x64-${APP_VERSION}.zip"
           # Legacy v13 GMS builds only update from this asset name; the app has one variant.
-          cp release-assets/Metrolist.apk release-assets/Metrolist-with-Google-Cast.apk
-          if [[ -f release-assets/Metrolist.ipa ]]; then
-            python3 scripts/generate_altstore_source.py \
-              "$GITHUB_REPOSITORY" "$APP_VERSION" release-assets/Metrolist.ipa release-assets/metrolist-altstore.json
-          fi
+          cp release-assets/NyawitMusic.apk release-assets/NyawitMusic-with-Google-Cast.apk
           expected=(
-            "release-assets/Metrolist.apk"
-            "release-assets/Metrolist-with-Google-Cast.apk"
-            "release-assets/Metrolist-izzy.apk"
-            "release-assets/Metrolist-KMP-mapping.txt"
-            "release-assets/Metrolist-Desktop-windows.zip"
-            "release-assets/metrolist-installer-windows-x64-${APP_VERSION}.exe"
-            "release-assets/metrolist-desktop-windows-x64-${APP_VERSION}.zip"
-            "release-assets/metrolist-desktop-windows-arm64-${APP_VERSION}.zip"
-            "release-assets/metrolist-desktop-linux-x64-${APP_VERSION}.AppImage"
-            "release-assets/metrolist-desktop-linux-x64-jvm-${APP_VERSION}.AppImage"
-            "release-assets/metrolist-desktop-linux-arm64-${APP_VERSION}.AppImage"
-            "release-assets/metrolist-desktop-linux-x64-${APP_VERSION}.deb"
-            "release-assets/metrolist-desktop-linux-x64-${APP_VERSION}.rpm"
-            "release-assets/metrolist-desktop-linux-x64-${APP_VERSION}.tar.gz"
-            "release-assets/metrolist-desktop-macos-arm64-${APP_VERSION}.dmg"
-            "release-assets/metrolist-desktop-macos-x64-${APP_VERSION}.dmg"
+            "release-assets/NyawitMusic.apk"
+            "release-assets/NyawitMusic-with-Google-Cast.apk"
+            "release-assets/NyawitMusic-izzy.apk"
+            "release-assets/NyawitMusic-KMP-mapping.txt"
+            "release-assets/NyawitMusic-Desktop-windows.zip"
+            "release-assets/nyawitmusic-installer-windows-x64-${APP_VERSION}.exe"
+            "release-assets/nyawitmusic-desktop-windows-x64-${APP_VERSION}.zip"
+            "release-assets/nyawitmusic-desktop-windows-arm64-${APP_VERSION}.zip"
+            "release-assets/nyawitmusic-desktop-linux-x64-${APP_VERSION}.AppImage"
+            "release-assets/nyawitmusic-desktop-linux-x64-jvm-${APP_VERSION}.AppImage"
+            "release-assets/nyawitmusic-desktop-linux-arm64-${APP_VERSION}.AppImage"
+            "release-assets/nyawitmusic-desktop-linux-x64-${APP_VERSION}.deb"
+            "release-assets/nyawitmusic-desktop-linux-x64-${APP_VERSION}.rpm"
+            "release-assets/nyawitmusic-desktop-linux-x64-${APP_VERSION}.tar.gz"
+            "release-assets/nyawitmusic-desktop-macos-arm64-${APP_VERSION}.dmg"
+            "release-assets/nyawitmusic-desktop-macos-x64-${APP_VERSION}.dmg"
           )
           for file in "${expected[@]}"; do
             test -f "$file" || { echo "Missing release asset: $file" >&2; exit 1; }
@@ -533,9 +506,9 @@ jobs:
             --json tagName,isDraft,isPrerelease,url,publishedAt,body,assets > release.json
           gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             --dir distribution-assets --pattern SHA256SUMS \
-            --pattern 'metrolist-installer-windows-*.exe' \
-            --pattern 'metrolist-desktop-linux-*.AppImage' \
-            --pattern 'metrolist-desktop-macos-*.dmg'
+            --pattern 'nyawitmusic-installer-windows-*.exe' \
+            --pattern 'nyawitmusic-desktop-linux-*.AppImage' \
+            --pattern 'nyawitmusic-desktop-macos-*.dmg'
 
       - name: Generate recipes from verified assets
         run: >-
@@ -649,7 +622,7 @@ jobs:
           identifier: MetrolistGroup.Metrolist
           version: ${{ needs.prepare.outputs.version }}
           release-tag: ${{ github.ref_name }}
-          installers-regex: 'metrolist-installer-windows-x64-.*\.exe$'
+          installers-regex: 'nyawitmusic-installer-windows-x64-.*\.exe$'
           token: ${{ secrets.WINGET_TOKEN }}
           fork-user: MetrolistGroup
 

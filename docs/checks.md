@@ -263,13 +263,11 @@ python3 scripts/test_compose_resource_escapes.py
 python3 scripts/check_translation_mechanics.py
 python3 scripts/test_translation_mechanics.py
 python3 scripts/test_hooks.py
-python3 scripts/test_build_ios.py
 python3 scripts/test_build_appimage.py
 python3 scripts/test_linux_appimage_apprun.py
 python3 scripts/test_desktop_smoke.py
 python3 scripts/test_dmg_packaging.py
 python3 scripts/test_distribution.py
-python3 scripts/test_generate_altstore_source.py
 python3 scripts/test_tester_release_version.py
 python3 .github/actions/upload-desktop-sentry/test_verify_metadata.py
 python3 -m unittest discover -s .github/tests

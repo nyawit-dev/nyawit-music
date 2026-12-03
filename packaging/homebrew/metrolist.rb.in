@@ -21,10 +21,10 @@ cask "metrolist" do
     EOS
   end
   on_linux do
-    app_image "metrolist-desktop-linux-#{arch}-#{version}.AppImage", target: "Metrolist.AppImage"
+    app_image "nyawitmusic-desktop-linux-#{arch}-#{version}.AppImage", target: "NyawitMusic.AppImage"
   end
 
-  url "https://github.com/MetrolistGroup/Metrolist/releases/download/v#{version}/metrolist-desktop-#{os}-#{arch}-#{version}.#{url_end}"
+  url "https://github.com/MetrolistGroup/Metrolist/releases/download/v#{version}/nyawitmusic-desktop-#{os}-#{arch}-#{version}.#{url_end}"
   name "Metrolist"
   desc "YouTube Music client"
   homepage "https://github.com/MetrolistGroup/Metrolist"

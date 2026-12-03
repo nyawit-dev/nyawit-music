@@ -1,4 +1,4 @@
-name: Warm minimal FFmpeg cache
+name: Nyawit Music Warm minimal FFmpeg cache
 
 on:
   workflow_dispatch:

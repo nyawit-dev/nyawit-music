@@ -1,4 +1,4 @@
-name: CI
+name: Nyawit Music CI
 
 on:
   push:
@@ -22,7 +22,6 @@ jobs:
     outputs:
       android: ${{ steps.paths.outputs.android }}
       desktop: ${{ steps.paths.outputs.desktop }}
-      ios: ${{ steps.paths.outputs.ios }}
       shared-only: ${{ steps.paths.outputs.shared-only }}
     steps:
       - name: Check out repository history
@@ -37,20 +36,17 @@ jobs:
         run: |
           node --test .github/scripts/*.test.cjs
           python3 scripts/ffmpeg/build.py check
-          bash -n scripts/build_ios.sh
           python3 scripts/check_compose_resource_escapes.py
           python3 scripts/test_compose_resource_escapes.py
           python3 scripts/check_translation_mechanics.py
           python3 scripts/test_translation_mechanics.py
           python3 scripts/test_hooks.py
-          python3 scripts/test_build_ios.py
           python3 scripts/test_metromem.py
           python3 -m unittest discover -s .github/tests
           python3 -m unittest discover -s scripts/desktop-native-image -p test_native_pipeline.py
           python3 scripts/test_build_appimage.py
           python3 scripts/test_linux_appimage_apprun.py
           python3 scripts/test_distribution.py
-          python3 scripts/test_generate_altstore_source.py
           python3 .github/actions/upload-desktop-sentry/test_verify_metadata.py
 
   android:
@@ -88,17 +84,3 @@ jobs:
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
       LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
       LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
-
-  ios:
-    name: iOS
-    needs: changes
-    if: needs.changes.outputs.ios == 'true'
-    uses: ./.github/workflows/reusable-ios-build.yml
-    with:
-      cache-read-only: ${{ github.event_name == 'pull_request' }}
-    secrets:
-      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
-      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
-      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}

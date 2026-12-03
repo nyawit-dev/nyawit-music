@@ -1,4 +1,4 @@
-name: Release APK (manual)
+name: Nyawit Music Release APK (manual)
 
 on:
   workflow_dispatch:

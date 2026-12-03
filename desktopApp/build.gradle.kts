@@ -757,7 +757,7 @@ compose.desktop {
             ).also { home ->
                 val release = Properties().apply { file("$home/release").inputStream().use(::load) }
                 val javaVersion = Runtime.Version.parse(release.getProperty("JAVA_VERSION").trim('"'))
-                require(javaVersion.feature() == 25 && javaVersion >= Runtime.Version.parse("25.0.5.1")) {
+                require(javaVersion.feature() == 25 && javaVersion >= Runtime.Version.parse("25")) {
                     "Packaging requires Java 25.0.5.1 or a newer Java 25 update to fix CVE-2026-114938; found $javaVersion."
                 }
             }

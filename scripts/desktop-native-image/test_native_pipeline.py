@@ -198,14 +198,14 @@ class PipelineTest(unittest.TestCase):
     def test_linux_appimage_does_not_replace_jvm_package(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);image=root/'image';posix_executable(image/'Metrolist','linux-x64')
-            previous=root/'dist/Metrolist.AppImage';previous.parent.mkdir();previous.write_text('JVM package')
+            previous=root/'dist/NyawitMusic.AppImage';previous.parent.mkdir();previous.write_text('JVM package')
             def pack(command,**_):
                 Path(command[-1]).write_text('native package')
             with patch('subprocess.run',side_effect=pack):
                 result=package.package(image,'linux-x64',root/'dist','14.0.0-test')
             self.assertEqual(previous.read_text(),'JVM package')
             self.assertNotEqual(result,previous)
-            app=root/'dist/metrolist-desktop-native-linux-x64-14.0.0-test.AppDir'
+            app=root/'dist/nyawitmusic-desktop-native-linux-x64-14.0.0-test.AppDir'
             self.assertTrue(os.access(app/'AppRun',os.X_OK))
             self.assertEqual((package.ROOT/'scripts/linux-appimage-apprun.sh').read_text(), (app/'AppRun').read_text())
             self.assertTrue((app/'resources').is_symlink())
@@ -311,7 +311,7 @@ class PipelineTest(unittest.TestCase):
             def sign(command, **kwargs):
                 self.assertTrue(kwargs['check'])
                 path = Path(command[-1])
-                app = root/'dist/metrolist-desktop-native-macos-arm64-14.0.0-test/Metrolist.app'
+                app = root/'dist/nyawitmusic-desktop-native-macos-arm64-14.0.0-test/Metrolist.app'
                 if command[0] == 'install_name_tool':
                     self.assertEqual(command[1:4], ['-add_rpath', '@executable_path/.', str(app/'Contents/MacOS/Metrolist')])
                     self.assertFalse(signed)

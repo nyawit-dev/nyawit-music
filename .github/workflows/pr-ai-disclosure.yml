@@ -1,4 +1,4 @@
-name: PR AI disclosure
+name: Nyawit Music PR AI disclosure
 
 on:
   pull_request_target:

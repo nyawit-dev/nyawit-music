@@ -15,8 +15,8 @@ Use X11 or XWayland. Login needs GTK3/WebKitGTK 4.1. Saved credentials need Secr
 3. Mark it executable and run it:
 
 ```sh
-chmod u+x -- ./Metrolist.AppImage
-./Metrolist.AppImage
+chmod u+x -- ./NyawitMusic.AppImage
+./NyawitMusic.AppImage
 ```
 
 Substitute the downloaded filename. Check playback, sign-in and retained credentials after restart.
@@ -24,12 +24,12 @@ Substitute the downloaded filename. Check playback, sign-in and retained credent
 If a tool such as Gear Lever already manages the launcher, Metrolist skips its own app-menu registration when launched with a nonempty `DESKTOPINTEGRATION` setting. To skip registration when launching manually, run:
 
 ```sh
-DESKTOPINTEGRATION=1 ./Metrolist.AppImage
+DESKTOPINTEGRATION=1 ./NyawitMusic.AppImage
 ```
 
 This does not remove launchers already present.
 
-On Arch Linux, install the community-maintained [`metrolist-desktop-bin`](https://aur.archlinux.org/packages/metrolist-desktop-bin) package, which wraps the x86_64 release AppImage, for example with `yay -S metrolist-desktop-bin`. Update it through your AUR helper instead of replacing the AppImage.
+On Arch Linux, install the community-maintained [`nyawitmusic-desktop-bin`](https://aur.archlinux.org/packages/nyawitmusic-desktop-bin) package, which wraps the x86_64 release AppImage, for example with `yay -S nyawitmusic-desktop-bin`. Update it through your AUR helper instead of replacing the AppImage.
 
 ## Homebrew
 

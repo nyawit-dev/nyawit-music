@@ -1,4 +1,4 @@
-name: Verify Build (ubuntu)
+name: Nyawit Music Verify Build (ubuntu)
 
 on:
   workflow_dispatch:

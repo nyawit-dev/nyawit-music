@@ -1,4 +1,4 @@
-name: Desktop Native Image
+name: Nyawit Music Desktop Native Image
 
 on:
   workflow_call:

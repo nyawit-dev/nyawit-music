@@ -1,4 +1,4 @@
-name: Build Desktop
+name: Nyawit Music Build Desktop
 
 on:
   workflow_dispatch:
