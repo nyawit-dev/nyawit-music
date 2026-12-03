@@ -19,7 +19,7 @@ jobs:
       actions: read
       checks: read
     name: Validate stable release
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -260,7 +260,7 @@ jobs:
   linux-packages:
     name: Linux x64 JVM packages
     needs: prepare
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       contents: read
@@ -351,7 +351,7 @@ jobs:
       - linux-jvm
       - linux-packages
       - macos
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
@@ -487,7 +487,7 @@ jobs:
     # External distribution is opt-in; stable releases publish GitHub assets only by default.
     if: vars.EXTERNAL_DISTRIBUTION == 'true'
     needs: [prepare, publish]
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
@@ -528,7 +528,7 @@ jobs:
     name: Propose ${{ matrix.kind }} update
     if: vars.EXTERNAL_DISTRIBUTION == 'true'
     needs: [prepare, distribution]
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
@@ -568,7 +568,7 @@ jobs:
   nix:
     name: Pin the Nix flake
     needs: [prepare, distribution]
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     continue-on-error: true
     permissions:
@@ -606,7 +606,7 @@ jobs:
     name: Submit to WinGet
     if: vars.EXTERNAL_DISTRIBUTION == 'true'
     needs: [prepare, publish]
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     # A WinGet hiccup must not fail a published release.
     continue-on-error: true
@@ -630,7 +630,7 @@ jobs:
     name: Notify flatpark
     if: vars.EXTERNAL_DISTRIBUTION == 'true'
     needs: publish
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     continue-on-error: true
     permissions: {}
@@ -692,7 +692,7 @@ jobs:
       - macos
       - publish
       - finalize-sentry
-    runs-on: blacksmith-2vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       actions: write
