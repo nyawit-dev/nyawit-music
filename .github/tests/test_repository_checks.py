@@ -2,7 +2,12 @@
 
 from pathlib import Path
 import re
+import sys
 import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".github/scripts"))
+
+from ci_paths import classify
 
 WORKFLOW = Path(__file__).resolve().parents[1] / 'workflows/ci.yml'
 
