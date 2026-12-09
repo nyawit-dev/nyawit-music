@@ -24,7 +24,7 @@ class PathSelectionTest(unittest.TestCase):
             "shared/src/commonMain/kotlin/Player.kt", "shared/src/commonTest/kotlin/Test.kt",
             "shared/src/commonMain/composeResources/values-pl/strings.xml", "docs/checks.md",
         ])
-        self.assertEqual(result, {"android": True, "desktop": True, "repository": True, "shared-only": True})
+        self.assertEqual(result, {"android": True, "desktop": True, "repository": True, "ios": True, "ios-specific": False, "shared-only": True})
 
     def test_platform_sources_and_workflows_select_only_their_platform(self):
         for key, paths in {
