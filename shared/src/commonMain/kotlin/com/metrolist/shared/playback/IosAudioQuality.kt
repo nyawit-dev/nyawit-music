@@ -23,7 +23,6 @@ internal fun ContentHints.withIosAudioCapabilities(
     allowHls = allowHls,
     allowSabr = allowSabr,
     allowBoundedRange = allowBoundedRange,
-    allowWebmVideo = false,
 )
 
 internal suspend fun resolveIosAudioResource(
