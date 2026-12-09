@@ -111,6 +111,17 @@ jobs:
     secrets:
       GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
+  windows-installer:
+    name: Windows installer x64
+    needs: [prepare, windows-jvm]
+    uses: ./.github/workflows/reusable-windows-manager.yml
+    permissions:
+      contents: read
+    with:
+      version: ${{ needs.prepare.outputs.version }}
+      portable-artifact: release-jvm-desktop-windows
+      run-verification: true
+
   linux-jvm:
     name: Linux x64 JVM AppImage
     needs: prepare
@@ -148,6 +159,7 @@ jobs:
       - prepare
       - android
       - windows-jvm
+      - windows-installer
       - linux-jvm
       - macos
     runs-on: ubuntu-latest
@@ -171,6 +183,19 @@ jobs:
           path: release-assets
           merge-multiple: true
 
+      - name: Brand Windows installer asset
+        shell: bash
+        env:
+          APP_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          src="release-assets/nyawitmusic-installer-windows-x64-${APP_VERSION}.exe"
+          if [ ! -f "$src" ]; then
+            echo "Missing Windows installer exe; assets:"; ls -l release-assets || true
+            exit 1
+          fi
+          mv "$src" "release-assets/NyawitMusic-${APP_VERSION}-windows-x64-installer.exe"
+
       - name: Validate and checksum release assets
         shell: bash
         env:
@@ -184,6 +209,7 @@ jobs:
             "release-assets/nyawitmusic-desktop-linux-x64-jvm-${APP_VERSION}.AppImage"
             "release-assets/nyawitmusic-desktop-macos-arm64-${APP_VERSION}.dmg"
             "release-assets/nyawitmusic-desktop-macos-x64-${APP_VERSION}.dmg"
+            "release-assets/NyawitMusic-${APP_VERSION}-windows-x64-installer.exe"
           )
           for file in "${expected[@]}"; do
             test -f "$file" || { echo "Missing release asset: $file" >&2; exit 1; }
@@ -263,6 +289,7 @@ jobs:
       - prepare
       - android
       - windows-jvm
+      - windows-installer
       - linux-jvm
       - macos
       - publish
