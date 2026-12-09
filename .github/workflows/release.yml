@@ -114,13 +114,118 @@ jobs:
   windows-installer:
     name: Windows installer x64
     needs: [prepare, windows-jvm]
-    uses: ./.github/workflows/reusable-windows-manager.yml
+    runs-on: windows-latest
+    timeout-minutes: 20
     permissions:
       contents: read
-    with:
-      version: ${{ needs.prepare.outputs.version }}
-      portable-artifact: release-jvm-desktop-windows
-      run-verification: true
+      steps:
+        - name: Check out Nyawit Music
+          uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+          with:
+            persist-credentials: false
+
+        - name: Check out pinned MetrolistManager
+          uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+          with:
+            repository: MetrolistGroup/MetrolistManager
+            ref: 18d2846bcc95847f08ea969d707222c1566d9f65
+            path: manager-source
+            persist-credentials: false
+
+        - name: Download portable artifact
+          if: true
+          uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+          with:
+            name: release-jvm-desktop-windows
+            path: release-input
+
+        - name: Locate portable payload
+          if: true
+          shell: pwsh
+          run: |
+            # JVM and native packages name their ZIPs differently.
+            $zips = @(Get-ChildItem release-input -Filter *.zip)
+            if ($zips.Count -ne 1) { throw "Expected one portable ZIP, found $($zips.Count)" }
+            "PORTABLE_PAYLOAD=$($zips[0].FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+        - name: Set up Go
+          uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+          with:
+            go-version-file: manager-source/go.mod
+            cache-dependency-path: manager-source/go.sum
+
+        - name: Generate release-bound manager config
+          shell: pwsh
+          env:
+            APP_VERSION: ${{ needs.prepare.outputs.version }}
+          run: |
+            $config = @"
+            package buildconfig
+
+            const (
+                TargetVersion = "$env:APP_VERSION"
+                ReleaseTag = "v$env:APP_VERSION"
+                DesktopAssetName = "NyawitMusic-Desktop-windows.zip"
+                RepositoryOwner = "nyawit-dev"
+                RepositoryName = "nyawit-music"
+            )
+            "@
+            Set-Content -Path "manager-source/internal/buildconfig/config.go" -Value $config -Encoding utf8
+
+        - name: Test manager
+          if: true
+          working-directory: manager-source
+          shell: pwsh
+          run: |
+            go test ./...
+            go vet ./...
+
+        - name: Validate portable payload
+          if: true
+          working-directory: manager-source
+          shell: pwsh
+          env:
+            APP_VERSION: ${{ needs.prepare.outputs.version }}
+          run: go run ./cmd/validate-payload "$env:PORTABLE_PAYLOAD" "$env:APP_VERSION"
+
+        - name: Embed Windows resources
+          working-directory: manager-source
+          shell: pwsh
+          run: >-
+            go run github.com/akavel/rsrc@v0.10.2
+            -arch amd64
+            -manifest MetrolistManager.exe.manifest
+            -ico ../desktopApp/src/desktopMain/resources/logo.ico
+            -o rsrc_windows_amd64.syso
+
+        - name: Build manager
+          working-directory: manager-source
+          shell: pwsh
+          env:
+            APP_VERSION: ${{ needs.prepare.outputs.version }}
+          run: |
+            New-Item -ItemType Directory -Force -Path dist | Out-Null
+            go build -trimpath -ldflags "-s -w -H=windowsgui" -o "dist/nyawitmusic-installer-windows-x64-$env:APP_VERSION.exe" .
+
+        - name: Install, repair and uninstall end to end
+          if: true
+          working-directory: manager-source
+          shell: pwsh
+          env:
+            APP_VERSION: ${{ needs.prepare.outputs.version }}
+          run: |
+            $env:METROLIST_MANAGER_E2E_BINARY = (Resolve-Path "dist/nyawitmusic-installer-windows-x64-$env:APP_VERSION.exe").Path
+            $env:METROLIST_MANAGER_E2E_PAYLOAD = $env:PORTABLE_PAYLOAD
+            $env:METROLIST_MANAGER_E2E_VERSION = $env:APP_VERSION
+            go test -run TestEndToEndInstallUpdateAndUninstall -count=1 -v .
+
+        - name: Upload manager artifact
+          uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+          with:
+            name: release-windows-manager
+            path: manager-source/dist/nyawitmusic-installer-windows-x64-${{ needs.prepare.outputs.version }}.exe
+            if-no-files-found: error
+            retention-days: 4
 
   linux-jvm:
     name: Linux x64 JVM AppImage
