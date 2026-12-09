@@ -1,7 +1,7 @@
 {
-  "version": "14.0.1",
-  "releaseUrl": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.0.1",
-  "date": "2026-11-19",
+  "version": "14.1.0",
+  "releaseUrl": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.1.0",
+  "date": "2026-12-03",
   "linux": {
     "x86_64-linux": {
       "name": "nyawitmusic-desktop-linux-x64-14.0.1.AppImage",

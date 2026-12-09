@@ -13,6 +13,8 @@ import com.metrolist.shared.model.filterAndSortHistory
 import com.metrolist.shared.settings.BlockedContent
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.utils.md5Hex
+import kotlinx.atomicfu.locks.SynchronizedObject
+import kotlinx.atomicfu.locks.synchronized
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -158,6 +160,23 @@ private data class HistoryExclusionScope(
     val blocklist: String,
 )
 
+private data class HistoryOrderCacheKey(
+    val database: MusicDatabase,
+    val sinceMs: Long?,
+    val untilMs: Long?,
+    val before: HistoryCursor?,
+    val catalogArtistIds: Boolean,
+    val accountKey: String,
+    val query: String,
+    val sortMode: HistorySortMode,
+    val direction: SortDirection,
+    val generation: Long,
+)
+
+private val historyOrderCacheLock = SynchronizedObject()
+private var historyOrderGeneration = 0L
+private var cachedHistoryOrder: Pair<HistoryOrderCacheKey, List<Long>>? = null
+
 internal suspend fun MusicDatabase.installHistoryExclusionInvalidation() {
     useWriterConnection { connection ->
         val installed =
@@ -233,6 +252,10 @@ private suspend fun <T> MusicDatabase.withHistoryStatExclusions(
         entries += HistoryStatExclusion("prepared", "scope", Json.encodeToString(HistoryExclusionScope(sinceMs, untilMs, blocklist)))
         dao().clearHistoryStatExclusions()
         entries.chunked(250).forEach { dao().insertHistoryStatExclusions(it) }
+        synchronized(historyOrderCacheLock) {
+            historyOrderGeneration++
+            cachedHistoryOrder = null
+        }
         block()
     }
 
@@ -241,7 +264,6 @@ private suspend fun MusicDatabase.statGroups(
     untilMs: Long,
     catalogArtistIds: Boolean,
     songsOnly: Boolean = false,
-    mergeSourcesByDay: Boolean = false,
     groupByDay: Boolean = false,
     includeExcluded: Boolean = false,
 ): List<HistoryStatGroup> =
@@ -269,7 +291,8 @@ private suspend fun MusicDatabase.statGroups(
                         (if (groupByDay) ", strftime('%Y-%m-%d', e.timestamp / 1000, 'unixepoch', 'localtime')" else "") +
                         " ORDER BY lastPlayedAt DESC"
                 },
-                mergeSourcesByDay = mergeSourcesByDay,
+                // Statistics and Wrapped share one play count, so a local play and its synced YouTube copy count once.
+                mergeSourcesByDay = true,
                 includeExcluded = includeExcluded,
             ),
         )
@@ -396,6 +419,7 @@ private suspend fun MusicDatabase.timeBuckets(
                 untilMs,
                 catalogArtistIds,
                 "$precisionFilter GROUP BY bucket ORDER BY bucket",
+                mergeSourcesByDay = !hourly,
             ),
         )
     }
@@ -507,27 +531,27 @@ suspend fun MusicDatabase.historyStatisticsSnapshot(
     catalogArtistIds: Boolean = false,
     localTime: Boolean = true,
     lastFm: List<LastFmListen> = emptyList(),
-): HistoryStatisticsSnapshot = statisticsSnapshot(sinceMs, untilMs, catalogArtistIds, localTime, mergeSourcesByDay = false, lastFm = lastFm)
+): HistoryStatisticsSnapshot = statisticsSnapshot(sinceMs, untilMs, catalogArtistIds, localTime, wrapped = false, lastFm = lastFm)
 
 suspend fun MusicDatabase.wrappedStatisticsSnapshot(
     sinceMs: Long,
     untilMs: Long,
     lastFm: List<LastFmListen> = emptyList(),
 ): HistoryStatisticsSnapshot =
-    statisticsSnapshot(sinceMs, untilMs, catalogArtistIds = true, localTime = true, mergeSourcesByDay = true, lastFm = lastFm)
+    statisticsSnapshot(sinceMs, untilMs, catalogArtistIds = true, localTime = true, wrapped = true, lastFm = lastFm)
 
 private suspend fun MusicDatabase.statisticsSnapshot(
     sinceMs: Long,
     untilMs: Long,
     catalogArtistIds: Boolean,
     localTime: Boolean,
-    mergeSourcesByDay: Boolean,
+    wrapped: Boolean,
     lastFm: List<LastFmListen> = emptyList(),
 ): HistoryStatisticsSnapshot =
     withContext(Dispatchers.Default) {
         withHistoryStatExclusions(sinceMs, untilMs) {
             val stored =
-                statGroups(sinceMs, untilMs, catalogArtistIds, mergeSourcesByDay = mergeSourcesByDay, groupByDay = lastFm.isNotEmpty())
+                statGroups(sinceMs, untilMs, catalogArtistIds, groupByDay = lastFm.isNotEmpty())
             val storedMetadata = artistMetadata(stored)
             val allGroups = if (lastFm.isEmpty()) stored else statGroups(sinceMs, untilMs, catalogArtistIds, includeExcluded = true)
             val visibleGroups = if (lastFm.isEmpty()) stored else statGroups(sinceMs, untilMs, catalogArtistIds)
@@ -564,12 +588,16 @@ private suspend fun MusicDatabase.statisticsSnapshot(
                             measuredPlayCount = plays.sumOf { it.measuredPlayCount },
                         )
                     }.sortedWith(compareByDescending<HistoryStatGroup> { it.playCount }.thenByDescending { it.lastPlayedAt })
+                    .let { ranked -> if (wrapped) ranked.sortedByDescending { it.playTimeMs } else ranked }
+            val artists = artistStatistics(groups, metadata)
+            val albums = albumStatistics(groups, metadata.groupBy({ it.songId }, { it.name }), catalogArtistIds)
+            // Wrapped ranks by listening time, so plays without measured playback (YouTube history, imports) cannot outrank real listening.
             HistoryStatisticsSnapshot(
                 songs,
-                artistStatistics(groups, metadata),
-                albumStatistics(groups, metadata.groupBy({ it.songId }, { it.name }), catalogArtistIds),
+                if (wrapped) artists.sortedByDescending { it.playTimeMs } else artists,
+                if (wrapped) albums.sortedByDescending { it.playTimeMs } else albums,
                 HistoryTotals(groups.sumOf { it.playCount }, groups.sumOf { it.playTimeMs }),
-                if (mergeSourcesByDay) {
+                if (wrapped) {
                     wrappedDays(sinceMs, untilMs, catalogArtistIds, merged.includedPlays)
                 } else {
                     timeBuckets(sinceMs, untilMs, false, localTime, catalogArtistIds).withPlays(merged.addedPlayTimes, localTime)
@@ -579,7 +607,7 @@ private suspend fun MusicDatabase.statisticsSnapshot(
                 songItems = statisticsSongs(songs.filterNot { it.songId.startsWith("lastfm:") }.take(500)).distinctBy { it.id },
                 lastFmPlays = merged.included,
                 lastFmAmbiguousPlays = merged.ambiguous,
-                longestSession = if (mergeSourcesByDay) longestSession(sinceMs, untilMs, catalogArtistIds) else null,
+                longestSession = if (wrapped) longestSession(sinceMs, untilMs, catalogArtistIds) else null,
             )
         }
     }
@@ -847,7 +875,7 @@ internal suspend fun MusicDatabase.visibleHistoryRows(
     before: HistoryCursor?,
     catalogArtistIds: Boolean,
     query: String = "",
-    sortMode: HistorySortMode = HistorySortMode.NEWEST,
+    sortMode: HistorySortMode = HistorySortMode.DATE_LISTENED,
     direction: SortDirection = SortDirection.DESCENDING,
     offset: Int = 0,
     preserveUnicodeOrder: Boolean = false,
@@ -866,40 +894,63 @@ internal suspend fun MusicDatabase.visibleHistoryRows(
             val distinctSongs = latestHistorySongFilter(sinceMs, untilMs)
             val context = currentCoroutineContext()
             val pageIds =
-                if (preserveUnicodeOrder &&
-                    (query.isNotBlank() || sortMode != HistorySortMode.NEWEST || direction != SortDirection.DESCENDING)
+                if (query.isNotBlank() ||
+                    (preserveUnicodeOrder && (sortMode != HistorySortMode.DATE_LISTENED || direction != SortDirection.DESCENDING))
                 ) {
-                    dao()
-                        .historyOrderRows(
-                            historyStatsQuery(
-                                "SELECT e.id, $HISTORY_TITLE AS title, COALESCE($HISTORY_ARTISTS, '') AS artists, " +
-                                    "$HISTORY_ALBUM AS album, " +
-                                    "e.timestamp AS playedAt, CASE WHEN e.playTimeKnown THEN e.playTime ELSE NULL END AS playTimeMs, e.remoteOrder",
-                                sinceMs ?: Long.MIN_VALUE,
-                                untilMs ?: Long.MAX_VALUE,
-                                catalogArtistIds,
-                                "$cursor $distinctSongs ORDER BY e.timestamp DESC, e.remoteOrder DESC, e.id DESC",
-                                suffixArgs = listOf(accountKey, accountKey),
-                            ),
-                        ).filterAndSortHistory(
-                            query,
-                            sortMode,
-                            HistoryOrderRow::title,
-                            HistoryOrderRow::artists,
-                            HistoryOrderRow::album,
-                            HistoryOrderRow::playedAt,
-                            HistoryOrderRow::playTimeMs,
-                            checkCancelled = { context.ensureActive() },
+                    val generation = synchronized(historyOrderCacheLock) { historyOrderGeneration }
+                    val cacheKey =
+                        HistoryOrderCacheKey(
+                            database = this@visibleHistoryRows,
+                            sinceMs = sinceMs,
+                            untilMs = untilMs,
+                            before = before,
+                            catalogArtistIds = catalogArtistIds,
+                            accountKey = accountKey,
+                            query = query,
+                            sortMode = sortMode,
                             direction = direction,
-                            extractRemoteOrder = HistoryOrderRow::remoteOrder,
-                        ).drop(offset)
-                        .take(limit)
-                        .map { it.id }
+                            generation = generation,
+                        )
+                    val allIds =
+                        synchronized(historyOrderCacheLock) {
+                            cachedHistoryOrder?.takeIf { it.first == cacheKey }?.second
+                        } ?: dao()
+                            .historyOrderRows(
+                                historyStatsQuery(
+                                    "SELECT e.id, $HISTORY_TITLE AS title, COALESCE($HISTORY_ARTISTS, '') AS artists, " +
+                                        "$HISTORY_ALBUM AS album, " +
+                                        "e.timestamp AS playedAt, CASE WHEN e.playTimeKnown THEN e.playTime ELSE NULL END AS playTimeMs, e.remoteOrder",
+                                    sinceMs ?: Long.MIN_VALUE,
+                                    untilMs ?: Long.MAX_VALUE,
+                                    catalogArtistIds,
+                                    "$cursor $distinctSongs ORDER BY e.timestamp DESC, e.remoteOrder DESC, e.id DESC",
+                                    suffixArgs = listOf(accountKey, accountKey),
+                                ),
+                            ).filterAndSortHistory(
+                                query,
+                                sortMode,
+                                HistoryOrderRow::title,
+                                HistoryOrderRow::artists,
+                                HistoryOrderRow::album,
+                                HistoryOrderRow::playedAt,
+                                HistoryOrderRow::playTimeMs,
+                                checkCancelled = { context.ensureActive() },
+                                direction = direction,
+                                extractRemoteOrder = HistoryOrderRow::remoteOrder,
+                            ).map { it.id }
+                            .also { ids ->
+                                synchronized(historyOrderCacheLock) {
+                                    if (historyOrderGeneration == generation) {
+                                        cachedHistoryOrder = cacheKey to ids
+                                    }
+                                }
+                            }
+                    allIds.drop(offset).take(limit)
                 } else {
                     null
                 }
             if (pageIds != null && pageIds.isEmpty()) return@withHistoryStatExclusions emptyList()
-            val search = if (pageIds == null) historySearch(query) else "AND e.id IN (${pageIds.joinToString()})" to emptyList()
+            val search = if (pageIds == null) "" else "AND e.id IN (${pageIds.joinToString()})"
             val order = historyOrder(sortMode, direction)
             dao()
                 .historyRowsPage(
@@ -915,8 +966,8 @@ internal suspend fun MusicDatabase.visibleHistoryRows(
                         sinceMs ?: Long.MIN_VALUE,
                         untilMs ?: Long.MAX_VALUE,
                         catalogArtistIds,
-                        "$cursor $distinctSongs ${search.first} ORDER BY $order LIMIT $limit OFFSET ${if (pageIds == null) offset else 0}",
-                        suffixArgs = listOf(accountKey, accountKey) + search.second,
+                        "$cursor $distinctSongs $search ORDER BY $order LIMIT $limit OFFSET ${if (pageIds == null) offset else 0}",
+                        suffixArgs = listOf(accountKey, accountKey),
                     ),
                 ).map { it.toStoredHistoryRow() }
                 .let { rows ->
@@ -933,52 +984,19 @@ private const val HISTORY_ARTISTS =
         "WHERE m.songId = e.songId ORDER BY m.position)) END"
 private const val HISTORY_ALBUM = "CASE WHEN h.eventId IS NOT NULL THEN h.album ELSE s.albumName END"
 
-// SQLite's lower()/NOCASE only fold ASCII. GLOB character classes preserve Unicode case-insensitive search.
-private fun historySearch(query: String): Pair<String, List<String>> {
-    val normalized = query.trim()
-    if (normalized.isEmpty()) return "" to emptyList()
-    val pattern =
-        buildString {
-            append('*')
-            normalized.forEach { char ->
-                when (char) {
-                    '*' -> {
-                        append("[*]")
-                    }
-
-                    '?' -> {
-                        append("[?]")
-                    }
-
-                    '[' -> {
-                        append("[[]")
-                    }
-
-                    else -> {
-                        val lower = char.lowercaseChar()
-                        val upper = char.uppercaseChar()
-                        if (lower != upper) append("[$lower$upper]") else append(char)
-                    }
-                }
-            }
-            append('*')
-        }
-    return "AND ($HISTORY_TITLE GLOB ? OR $HISTORY_ARTISTS GLOB ? OR $HISTORY_ALBUM GLOB ?)" to List(3) { pattern }
-}
-
 private fun historyOrder(
     sortMode: HistorySortMode,
     direction: SortDirection,
 ): String {
     val column =
         when (sortMode) {
-            HistorySortMode.NEWEST, HistorySortMode.OLDEST -> "e.timestamp"
+            HistorySortMode.DATE_LISTENED -> "e.timestamp"
             HistorySortMode.TITLE -> "$HISTORY_TITLE COLLATE NOCASE"
             HistorySortMode.ARTIST -> "$HISTORY_ARTISTS COLLATE NOCASE"
             HistorySortMode.PLAY_TIME -> "CASE WHEN e.playTimeKnown = 1 THEN e.playTime ELSE 0 END"
         }
     val order = if (direction == SortDirection.ASCENDING) "ASC" else "DESC"
-    val dateOrder = if (sortMode == HistorySortMode.OLDEST || sortMode == HistorySortMode.NEWEST) order else "DESC"
+    val dateOrder = if (sortMode == HistorySortMode.DATE_LISTENED) order else "DESC"
     return "$column $order, e.timestamp DESC, e.remoteOrder $dateOrder, e.id DESC"
 }
 
@@ -1002,7 +1020,7 @@ suspend fun MusicDatabase.visibleHistoryIds(
         withHistoryStatExclusions {
             val accountKey = visibleHistoryAccountKey()
             val context = currentCoroutineContext()
-            if (preserveUnicodeOrder && query.isNotBlank()) {
+            if (query.isNotBlank()) {
                 return@withHistoryStatExclusions dao()
                     .historyOrderRows(
                         historyStatsQuery(
@@ -1017,7 +1035,7 @@ suspend fun MusicDatabase.visibleHistoryIds(
                         ),
                     ).filterAndSortHistory(
                         query,
-                        HistorySortMode.NEWEST,
+                        HistorySortMode.DATE_LISTENED,
                         HistoryOrderRow::title,
                         HistoryOrderRow::artists,
                         HistoryOrderRow::album,
@@ -1026,7 +1044,6 @@ suspend fun MusicDatabase.visibleHistoryIds(
                         checkCancelled = { context.ensureActive() },
                     ).mapTo(mutableSetOf()) { it.id }
             }
-            val search = historySearch(query)
             dao()
                 .historyIds(
                     historyStatsQuery(
@@ -1034,8 +1051,8 @@ suspend fun MusicDatabase.visibleHistoryIds(
                         Long.MIN_VALUE,
                         Long.MAX_VALUE,
                         catalogArtistIds,
-                        "${latestHistorySongFilter(null, null)} ${search.first}",
-                        suffixArgs = listOf(accountKey, accountKey) + search.second,
+                        latestHistorySongFilter(null, null),
+                        suffixArgs = listOf(accountKey, accountKey),
                     ),
                 ).toSet()
         }

@@ -400,7 +400,7 @@ internal fun MobileArtistScreen(
         onSectionClick =
             onBrowse?.let { browse ->
                 { browseId, params, title ->
-                    browse(MobileBrowseDestination(browseId, params, title))
+                    browse(MobileBrowseDestination(browseId, params, title, artistId))
                 }
             },
         isSubscribed = subscription.isSubscribed,
@@ -1035,7 +1035,7 @@ internal fun MobilePodcastScreen(
                     val saved = !loaded.saved
                     isSaving = true
                     try {
-                        PodcastLibrary.setPodcastSaved(database, loaded.podcast, saved).getOrThrow()
+                        val _ = PodcastLibrary.setPodcastSaved(database, loaded.podcast, saved).getOrThrow()
                         page = page?.copy(saved = saved)
                     } catch (error: CancellationException) {
                         throw error

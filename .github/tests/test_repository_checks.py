@@ -1,13 +1,9 @@
 """Ensure edits to repository checks and their tooling inputs trigger verification."""
 
 from pathlib import Path
-import re
-import sys
 import unittest
 
 WORKFLOW = Path(__file__).resolve().parents[1] / 'workflows/ci.yml'
-sys.path.insert(0, str(WORKFLOW.parents[1] / 'scripts'))
-from ci_paths import classify
 
 
 class RepositoryChecksTest(unittest.TestCase):

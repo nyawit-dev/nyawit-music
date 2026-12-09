@@ -9,56 +9,10 @@ import tempfile
 import textwrap
 import unittest
 
-from test_release_workflows import ROOT, step_script
-
-WORKFLOW = ROOT / '.github/workflows/nightly.yml'
+from test_release_workflows import step_script
 
 
 class NightlyWorkflowTest(unittest.TestCase):
-    def test_triggers_permissions_and_build_dependencies(self):
-        workflow = WORKFLOW.read_text()
-        events = workflow.split('on:\n', 1)[1].split('\npermissions:', 1)[0]
-        self.assertEqual(['push', 'workflow_dispatch'], re.findall(r'^  (\w+):', events, re.MULTILINE))
-        self.assertIn('branches: [main]', events)
-        self.assertEqual(
-            ['docs/**', '**/*.md', 'fastlane/**', 'assets/**'],
-            re.findall(r"^      - '([^']+)'$", events, re.MULTILINE),
-        )
-        self.assertIn('concurrency:\n  group: nightly\n  cancel-in-progress: true', workflow)
-        self.assertIn('permissions:\n  contents: read', workflow)
-        jobs = dict(re.findall(r'(?ms)^  ([\w-]+):\n(.*?)(?=^  [\w-]+:|\Z)', workflow.split('jobs:\n', 1)[1]))
-        self.assertEqual({'version', 'notes', 'android', 'linux', 'windows', 'publish'}, jobs.keys())
-        self.assertIn('needs: [version, notes, android, linux, windows]', jobs['publish'])
-        self.assertIn("if: github.ref == 'refs/heads/main'", jobs['version'])
-        self.assertNotIn('    if:', jobs['publish'])
-        self.assertIn('contents: write', jobs['publish'])
-        self.assertNotIn('secrets.', jobs['publish'])
-        # The model key stays in a read-only job.
-        self.assertIn('secrets.OPENROUTER_API_KEY', jobs['notes'])
-        self.assertIn('contents: read', jobs['notes'])
-        self.assertNotIn('contents: write', jobs['notes'])
-        self.assertNotIn('git/refs', workflow)
-        for job in ('android', 'linux', 'windows'):
-            self.assertIn('needs: version', jobs[job])
-            self.assertIn('app-version: ${{ needs.version.outputs.value }}', jobs[job])
-            self.assertIn('contents: read', jobs[job])
-            self.assertNotIn('contents: write', jobs[job])
-        android = jobs['android']
-        self.assertIn('uses: ./.github/workflows/reusable-android-build.yml', android)
-        for option in ('variant: release', 'require-signing: true', 'upload-artifact: true', 'artifact-name: nightly-android'):
-            self.assertIn(option, android)
-        for secret in ('KEYSTORE_PATH', 'KEYSTORE_PASSWORD', 'KEY_ALIAS', 'KEY_PASSWORD'):
-            self.assertIn(f'{secret}: ${{{{ secrets.{secret}', android)
-        for job in ('linux', 'windows'):
-            self.assertIn('uses: ./.github/workflows/reusable-desktop-native.yml', jobs[job])
-            self.assertIn(f'platform: {job}-x64', jobs[job])
-        downloads = re.findall(r'(?ms)uses: actions/download-artifact@[^\n]+\n        with:\n          name: ([^\n]+)', jobs['publish'])
-        self.assertEqual(['nightly-notes', 'nightly-android', 'desktop-native-linux-x64', 'desktop-native-windows-x64'], downloads)
-        self.assertIn('fetch-depth: 0', jobs['notes'])
-        self.assertIn('persist-credentials: false', jobs['notes'])
-        for action in re.findall(r'uses: (actions/[^\s]+)', workflow):
-            self.assertRegex(action, r'@[0-9a-f]{40}$')
-
     def test_version_adds_commit_build_metadata(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

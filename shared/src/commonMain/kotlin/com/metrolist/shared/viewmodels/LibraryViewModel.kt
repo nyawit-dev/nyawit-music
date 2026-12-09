@@ -5,8 +5,11 @@ import com.metrolist.shared.api.YouTubeRepository
 import com.metrolist.shared.auth.YouTubeSyncState
 import com.metrolist.shared.constants.AlbumFilter
 import com.metrolist.shared.db.MusicDatabase
+import com.metrolist.shared.db.daos.SongSearchRow
+import com.metrolist.shared.db.daos.matchesNormalizedQuery
 import com.metrolist.shared.db.entities.Album
 import com.metrolist.shared.db.entities.PlaylistEntity
+import com.metrolist.shared.db.entities.Song
 import com.metrolist.shared.db.entities.toSongItem
 import com.metrolist.shared.db.preserveKnownPlaylistEditability
 import com.metrolist.shared.db.refreshHistoryPlaylists
@@ -35,6 +38,8 @@ import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.PodcastLibrary
+import com.metrolist.shared.state.SongLikeState
+import com.metrolist.shared.utils.normalizeForSearch
 import com.metrolist.shared.youtube.logging.YtLogger
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
 import kotlinx.coroutines.CancellationException
@@ -84,7 +89,7 @@ internal enum class LocalLibraryCollection(
     val tables: Set<String>,
 ) {
     PLAYLISTS(setOf("playlist", "playlist_song_map", "song", "album", "song_album_map", "cached_audio")),
-    SONGS(setOf("song", "artist", "song_artist_map", "album", "song_album_map", "format")),
+    SONGS(setOf("song", "artist", "song_artist_map", "album", "song_album_map", "format", "playlist", "playlist_song_map")),
     EPISODES(setOf("song", "artist", "song_artist_map", "album", "song_album_map", "format")),
     ARTISTS(setOf("artist", "song_artist_map", "song")),
     ALBUMS(setOf("album", "album_artist_map", "artist", "song", "song_album_map", "playlist", "playlist_song_map", "cached_audio")),
@@ -193,9 +198,14 @@ class LibraryViewModel(
     private val localReloads = Channel<Unit>(Channel.CONFLATED)
     private val pendingLocalCollections = MutableStateFlow<Set<LocalLibraryCollection>>(emptySet())
     private var localItems = emptyMap<LocalLibraryCollection, List<YTItem>>()
+    private var localCollectionSongs = emptyList<SongItem>()
     private var localItemsAccountKey: String? = null
 
     private fun requestLocalReload(collections: Set<LocalLibraryCollection> = LocalLibraryCollection.entries.toSet()) {
+        if (LocalLibraryCollection.SONGS in collections) {
+            songsInvalidationGeneration++
+            preparedSearchIds = null
+        }
         pendingLocalCollections.update { it + collections }
         localReloads.trySend(Unit)
     }
@@ -210,6 +220,9 @@ class LibraryViewModel(
 
     private val searchRequest = MutableStateFlow(SearchRequest())
     private var loadedSearchRequest: SearchRequest? = null
+    private var preparedSearchIds: List<String>? = null
+    private var preparedSearchSongsGeneration = -1L
+    private var songsInvalidationGeneration = 0L
     private var searchPageJob: Job? = null
     private val _contentSearchHasMore = MutableStateFlow(false)
     val contentSearchHasMore = _contentSearchHasMore.asStateFlow()
@@ -229,7 +242,11 @@ class LibraryViewModel(
 
     fun setActive(active: Boolean) {
         localActive.value = active
-        if (!active) searchPageJob?.cancel()
+        if (!active) {
+            searchPageJob?.cancel()
+            loadedSearchRequest = null
+            preparedSearchIds = null
+        }
     }
 
     fun setSearchQuery(query: String) {
@@ -244,6 +261,7 @@ class LibraryViewModel(
         if (searchRequest.value == request) return
         searchPageJob?.cancel()
         loadedSearchRequest = null
+        preparedSearchIds = null
         _contentMatchedSongs.value = emptyList()
         _contentSearchHasMore.value = false
         searchRequest.value = request.copy(revision = request.revision + 1L)
@@ -260,20 +278,32 @@ class LibraryViewModel(
         if (!localActive.value || !_contentSearchHasMore.value || searchPageJob?.isActive == true) return
         searchPageJob =
             scope.launch {
+                val offset = _contentMatchedSongs.value.size
+                val currentSongsGeneration = songsInvalidationGeneration
+                val allIds =
+                    preparedSearchIds
+                        ?.takeIf { preparedSearchSongsGeneration == currentSongsGeneration }
+                        ?: database
+                            ?.let { contentMatchedSongIds(it, request.query, descending = request.descending) }
+                            .orEmpty()
+                            .also { ids ->
+                                if (loadedSearchRequest == request &&
+                                    searchRequest.value == request &&
+                                    songsInvalidationGeneration == currentSongsGeneration
+                                ) {
+                                    preparedSearchIds = ids
+                                    preparedSearchSongsGeneration = currentSongsGeneration
+                                }
+                            }
+                val pageIds = allIds.drop(offset).take(LIBRARY_SEARCH_PAGE_SIZE)
                 val page =
                     database
-                        ?.let {
-                            contentMatchedSongs(
-                                it,
-                                request.query,
-                                offset = _contentMatchedSongs.value.size,
-                                descending = request.descending,
-                            )
-                        }.orEmpty()
+                        ?.let { hydrateContentMatchedSongs(it, pageIds) }
+                        .orEmpty()
                         .withDownloadDates()
                 if (loadedSearchRequest == request && searchRequest.value == request) {
                     _contentMatchedSongs.value += page
-                    _contentSearchHasMore.value = page.size == LIBRARY_SEARCH_PAGE_SIZE
+                    _contentSearchHasMore.value = offset + pageIds.size < allIds.size
                 }
             }
     }
@@ -282,6 +312,9 @@ class LibraryViewModel(
         if (item is PlaylistItem) {
             onPlaylistDeleted(item.id)
             return
+        }
+        if (item is SongItem) {
+            preparedSearchIds = preparedSearchIds?.filterNot { it == item.id }
         }
         val key = libraryItemKey(item)
         cachedRemoteItems = cachedRemoteItems.filterNot { libraryItemKey(it) == key }
@@ -377,6 +410,11 @@ class LibraryViewModel(
                 }
             }
             launch {
+                SongLikeState.likedSongsFlow.collect {
+                    requestLocalReload(setOf(LocalLibraryCollection.SONGS))
+                }
+            }
+            launch {
                 snapshotFlow { Settings.shared.historyPlaylistsEnabled }
                     .drop(1)
                     .collect { requestLocalReload(setOf(LocalLibraryCollection.PLAYLISTS)) }
@@ -391,20 +429,27 @@ class LibraryViewModel(
                     .debounce(LIBRARY_SEARCH_DEBOUNCE_MILLIS.milliseconds)
                     .distinctUntilChanged()
                     .collectLatest { request ->
+                        val currentSongsGeneration = songsInvalidationGeneration
+                        val allIds =
+                            database
+                                ?.let { contentMatchedSongIds(it, request.query, descending = request.descending) }
+                                .orEmpty()
+                        val pageIds = allIds.take(LIBRARY_SEARCH_PAGE_SIZE)
                         val page =
                             database
-                                ?.let {
-                                    contentMatchedSongs(
-                                        it,
-                                        request.query,
-                                        descending = request.descending,
-                                    )
-                                }.orEmpty()
+                                ?.let { hydrateContentMatchedSongs(it, pageIds) }
+                                .orEmpty()
                                 .withDownloadDates()
                         if (searchRequest.value == request) {
                             loadedSearchRequest = request
+                            if (songsInvalidationGeneration == currentSongsGeneration) {
+                                preparedSearchIds = allIds
+                                preparedSearchSongsGeneration = currentSongsGeneration
+                            } else {
+                                preparedSearchIds = null
+                            }
                             _contentMatchedSongs.value = page
-                            _contentSearchHasMore.value = page.size == LIBRARY_SEARCH_PAGE_SIZE
+                            _contentSearchHasMore.value = allIds.size > pageIds.size
                         }
                     }
             }
@@ -595,17 +640,10 @@ class LibraryViewModel(
                         } catch (_: Exception) {
                         }
                         database?.let { db ->
-                            val hasDownloads =
-                                downloadedSongIds?.first()?.isNotEmpty()
-                                    ?: db
-                                        .dao()
-                                        .cachedAudioIdsByKind("DOWNLOAD")
-                                        .first()
-                                        .isNotEmpty()
-                            if (hasDownloads) {
-                                db.repairRemotePlaylistMembership(repository, musicItems.filterIsInstance<PlaylistItem>()) {
-                                    isCurrentRefresh()
-                                }
+                            val savedPlaylists =
+                                loadLocalItems(db, setOf(LocalLibraryCollection.PLAYLISTS)).filterIsInstance<PlaylistItem>()
+                            db.repairRemotePlaylistMembership(repository, savedPlaylists) {
+                                isCurrentRefresh()
                             }
                         }
                     }
@@ -677,11 +715,13 @@ class LibraryViewModel(
         items: List<YTItem>,
         deletionVersion: Long,
         albums: List<AlbumItem>? = null,
+        collectionSongs: List<SongItem> = emptyList(),
     ): Boolean {
         if (deletionVersion != playlistDeletionVersion) return false
         _uiState.update {
             it.copy(
-                items = LibraryDeletionTracker.filterDeleted(items),
+                // Likes and playlist membership survive removal of an individual song save.
+                items = (LibraryDeletionTracker.filterDeleted(items) + collectionSongs).distinctBy(::libraryItemKey),
                 albums = albums?.let(LibraryDeletionTracker::filterDeleted)?.filterIsInstance<AlbumItem>() ?: it.albums,
                 isLoading = false,
             )
@@ -738,7 +778,7 @@ class LibraryViewModel(
             }
         val albums = database?.let { loadAlbumPageItems(it, items) }.orEmpty()
         if (deletionVersion != playlistDeletionVersion || currentLibraryAccountKey() != accountKey) return
-        publishRefreshedItems(items, deletionVersion, albums)
+        publishRefreshedItems(items, deletionVersion, albums, localCollectionSongs)
     }
 
     // The unfiltered Library keeps signed-out saved albums, so the Albums page selects its own list.
@@ -870,14 +910,38 @@ class LibraryViewModel(
         val songs =
             if (LocalLibraryCollection.SONGS in collections) {
                 val downloadDates = downloadedSongDates?.first()
-                dao.songsByCreateDateAsc().first().filterNot { it.song.isEpisode }.map { song ->
-                    val item = song.toSongItem()
-                    item.copy(
-                        downloadedAt = if (downloadDates != null) downloadDates[song.id] else item.downloadedAt,
-                        libraryAddedAt = song.song.inLibrary.toEpochMilliseconds(),
-                        libraryUpdatedAt = song.song.inLibrary.toEpochMilliseconds(),
+
+                fun Song.toLibrarySongItem(): SongItem {
+                    val item = toSongItem()
+                    return item.copy(
+                        downloadedAt = if (downloadDates != null) downloadDates[id] else item.downloadedAt,
+                        libraryAddedAt = song.inLibrary.toEpochMilliseconds(),
+                        libraryUpdatedAt = song.inLibrary.toEpochMilliseconds(),
                     )
                 }
+                val playlistSongs =
+                    dao
+                        .songsFromSavedPlaylists(
+                            listOf(
+                                PlaylistEntity.LIKED_PLAYLIST_ID,
+                                PlaylistEntity.DOWNLOADED_PLAYLIST_ID,
+                                PlaylistEntity.WEEKLY_MOST_PLAYLIST_ID,
+                                PlaylistEntity.MONTHLY_MOST_PLAYLIST_ID,
+                            ),
+                        ).first()
+                        .map { it.toLibrarySongItem() }
+                val likes = SongLikeState.likedSongsFlow.value
+                val storedLikes = dao.getSongsByIds(likes.map(SongItem::id)).associateBy { it.id }
+                localCollectionSongs =
+                    (playlistSongs + likes.map { storedLikes[it.id]?.toLibrarySongItem() ?: it })
+                        .filterNot { it.isPodcast }
+                        .distinctBy(SongItem::id)
+                        .withDownloadDates()
+                dao
+                    .songsByCreateDateAsc()
+                    .first()
+                    .filterNot { it.song.isEpisode }
+                    .map { it.toLibrarySongItem() }
             } else {
                 emptyList()
             }
@@ -1189,15 +1253,48 @@ internal suspend fun hydrateSongLibraryTimestamps(
     }
 }
 
+internal suspend fun contentMatchedSongIds(
+    database: MusicDatabase,
+    query: String,
+    descending: Boolean = false,
+): List<String> =
+    withContext(Dispatchers.Default) {
+        val term = query.trim()
+        if (term.length < 2) return@withContext emptyList()
+        val normalized = term.normalizeForSearch()
+        if (normalized.isEmpty()) return@withContext emptyList()
+        val comparator =
+            compareBy<SongSearchRow> { (it.customTitle ?: it.title).lowercase() }
+                .let { if (descending) it.reversed() else it }
+                .thenBy { it.id }
+        database
+            .dao()
+            .librarySongSearchRows()
+            .filter { it.matchesNormalizedQuery(normalized) }
+            .sortedWith(comparator)
+            .map { it.id }
+    }
+
+internal suspend fun hydrateContentMatchedSongs(
+    database: MusicDatabase,
+    songIds: List<String>,
+): List<SongItem> =
+    if (songIds.isEmpty()) {
+        emptyList()
+    } else {
+        withContext(Dispatchers.Default) {
+            val byId = database.dao().getSongsByIds(songIds).associateBy { it.id }
+            songIds.mapNotNull { byId[it]?.toSongItem() }
+        }
+    }
+
 internal suspend fun contentMatchedSongs(
     database: MusicDatabase,
     query: String,
     offset: Int = 0,
     descending: Boolean = false,
 ): List<SongItem> =
-    withContext(Dispatchers.Default) {
-        val term = query.trim()
-        if (term.length < 2) return@withContext emptyList()
-        val escapedTerm = term.replace("!", "!!").replace("%", "!%").replace("_", "!_")
-        database.dao().contentMatchedSongs(escapedTerm, LIBRARY_SEARCH_PAGE_SIZE, offset, descending).map { it.toSongItem() }
-    }
+    hydrateContentMatchedSongs(
+        database,
+        contentMatchedSongIds(database, query, descending).drop(offset).take(LIBRARY_SEARCH_PAGE_SIZE),
+    )
