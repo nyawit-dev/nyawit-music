@@ -53,12 +53,6 @@ class AndroidTokenProvider(
         }
     }
 
-    override fun peekCachedPoToken(
-        videoId: String,
-        visitorData: String,
-        cookie: String?,
-    ): PoTokenResult? = cachedResult(videoId, visitorData, cookie)
-
     override suspend fun getPoToken(
         videoId: String,
         visitorData: String,
