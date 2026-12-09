@@ -44,8 +44,27 @@ jobs:
 
       - name: Merge upstream with branding winning conflicts
         run: |
-          # -X ours: keep our (branding) side on conflicting hunks.
-          git merge -X ours --no-edit FETCH_HEAD
+          set -euo pipefail
+          # -X ours keeps our side on conflicting hunks, but git still stops on
+          # modify/delete conflicts (upstream deleted a file the fork touched).
+          # Resolve those explicitly: keep the fork's version when it still has
+          # the file, otherwise drop it, then commit the merge.
+          git merge -X ours --no-commit --no-edit FETCH_HEAD || true
+          unresolved="$(git diff --name-only --diff-filter=U)"
+          if [ -n "$unresolved" ]; then
+            echo "Resolving modify/delete conflicts (fork wins):"
+            while IFS= read -r path; do
+              if git cat-file -e "HEAD:$path" 2>/dev/null; then
+                echo "  keep fork: $path"
+                git checkout --ours -- "$path"
+                git add -- "$path"
+              else
+                echo "  drop (fork deleted): $path"
+                git rm -f -- "$path"
+              fi
+            done <<< "$unresolved"
+          fi
+          git commit --no-edit
 
       - name: Guard - required streaming files and dependencies
         run: |
