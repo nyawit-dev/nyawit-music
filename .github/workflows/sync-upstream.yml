@@ -67,7 +67,7 @@ jobs:
           # Keep the fork's own CI: GITHUB_TOKEN cannot push workflow changes,
           # so the merge must not carry upstream edits under .github/workflows.
           if git cat-file -e HEAD:.github/workflows 2>/dev/null; then
-            git rm -r -q -- .github/workflows
+            git rm -r -f -q -- .github/workflows
             git checkout HEAD -- .github/workflows
           fi
           git commit --no-edit
