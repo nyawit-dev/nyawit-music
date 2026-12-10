@@ -152,8 +152,9 @@ object DesktopUpdateManager {
                     "nyawitmusic-installer-windows-x64-$version.exe",
                     "NyawitMusic-$version-windows-x64-installer.exe",
                 )
-                val asset = release.assets.firstOrNull { it.name in expectedNames }
-                    ?: error("Release v$version does not contain a Windows installer")
+                val asset =
+                    release.assets.firstOrNull { it.name in expectedNames }
+                        ?: error("Release v$version does not contain a Windows installer")
                 check(asset.state == "uploaded") { "The update manager is not ready" }
                 check(asset.size in 1..MAX_MANAGER_BYTES) { "The update manager has an invalid size" }
                 val expectedDigest = parseGitHubSHA256(asset.digest)
@@ -314,10 +315,11 @@ data class GitHubDesktopRelease(
                     }
             }
     val installer: GitHubDesktopAsset?
-        get() = assets.firstOrNull {
-            it.name == "nyawitmusic-installer-windows-x64-$version.exe" ||
-                it.name == "NyawitMusic-$version-windows-x64-installer.exe"
-        }
+        get() =
+            assets.firstOrNull {
+                it.name == "nyawitmusic-installer-windows-x64-$version.exe" ||
+                    it.name == "NyawitMusic-$version-windows-x64-installer.exe"
+            }
     val url: String get() =
         nightlyAsset?.takeIf { isNightly }?.downloadUrl
             ?: "https://github.com/MetrolistGroup/Metrolist/releases/tag/$tagName"
