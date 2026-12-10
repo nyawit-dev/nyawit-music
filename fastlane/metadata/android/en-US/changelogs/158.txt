@@ -1,1 +1,0 @@
-Nyawit Music 14.1.2 syncs upstream changes, builds the Windows installer with Compose/KMP, and adds desktop stacked layout, library filters and whole-song caching.

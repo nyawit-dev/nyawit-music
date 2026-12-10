@@ -85,7 +85,7 @@ class CIWorkflowTest(unittest.TestCase):
             (["shared/src/commonMain/kotlin/Player.kt"], {"changes", "android", "desktop"}),
             (["androidApp/src/main/Player.kt"], {"changes", "android"}),
             (["desktopApp/src/jvmMain/Player.kt"], {"changes", "desktop"}),
-            (["packaging/flatpak/manifest.json.in", "aur/PKGBUILD"], {"changes"}),
+            (["scripts/check_translation_mechanics.py", "Makefile"], {"changes"}),
             (["gradle/libs.versions.toml"], {"changes", "android", "desktop"}),
         ):
             selected = ci_paths.classify(paths)

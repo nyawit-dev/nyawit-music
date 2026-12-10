@@ -1,14 +1,5 @@
 .DEFAULT_GOAL := help
 
-FLATPAK_REMOTE ?= flathub
-FLATPAK_RUNTIME ?= org.gnome.Platform
-FLATPAK_SDK ?= org.gnome.Sdk
-FLATPAK_RUNTIME_VERSION ?= 51
-FLATPAK_APP_ID ?= com.metrolist.desktop
-FLATPAK_MANIFEST ?= flatpak/$(FLATPAK_APP_ID).yaml
-FLATPAK_BUILD_DIR ?= build/flatpak
-FLATPAK_REPO_DIR ?= build/flatpak-repo
-
 .PHONY: help
 help:
 	@echo "Available targets:"
@@ -20,14 +11,6 @@ help:
 	@echo "  dist                  Create release distributable package"
 	@echo "  dist-clean            Clean and create release distributable package"
 	@echo "  build-appimage        Build AppImage package"
-	@echo "  aur-install           Build and install the local Arch package"
-	@echo "  flatpak-deps          Install Flatpak GNOME SDK/Platform runtimes"
-	@echo "  flatpak-build         Build Flatpak package (without installing)"
-	@echo "  flatpak-install       Build and install Flatpak locally"
-	@echo "  flatpak-bundle        Build standalone Flatpak bundle"
-	@echo "  flatpak-run           Run Flatpak in sandbox without installing"
-	@echo "  flatpak-run-installed Run installed Flatpak app"
-	@echo "  flatpak-uninstall     Uninstall local Flatpak app"
 	@echo "  android-debug         Assemble Android debug APK"
 	@echo "  android-debug-clean   Clean and assemble Android debug APK"
 	@echo "  android-release       Assemble Android release APK"
@@ -40,7 +23,7 @@ help:
 	@echo "  lint                  Run ktlint checks"
 	@echo "  format                Format Kotlin files with ktlint"
 	@echo "  clean                 Clean Gradle build artifacts"
-	@echo "  clean-all             Clean Gradle, AppImage dist, and Flatpak caches"
+	@echo "  clean-all             Clean Gradle, AppImage dist, and iOS build caches"
 
 .PHONY: deps
 deps:
@@ -65,39 +48,9 @@ dist:
 dist-clean:
 	./gradlew clean :desktopApp:createReleaseDistributable
 
-.PHONY: flatpak-deps flatpak-build flatpak-install flatpak-bundle flatpak-run flatpak-run-installed flatpak-uninstall
-flatpak-deps:
-	flatpak install --user -y $(FLATPAK_REMOTE) $(FLATPAK_RUNTIME)//$(FLATPAK_RUNTIME_VERSION) $(FLATPAK_SDK)//$(FLATPAK_RUNTIME_VERSION)
-
-flatpak-build:
-	flatpak-builder --install-deps-from=$(FLATPAK_REMOTE) --disable-rofiles-fuse --force-clean $(FLATPAK_BUILD_DIR) $(FLATPAK_MANIFEST)
-
-flatpak-install:
-	flatpak-builder --install-deps-from=$(FLATPAK_REMOTE) --disable-rofiles-fuse --force-clean --user --install $(FLATPAK_BUILD_DIR) $(FLATPAK_MANIFEST)
-
-flatpak-bundle:
-	flatpak-builder --install-deps-from=$(FLATPAK_REMOTE) --disable-rofiles-fuse --force-clean --repo=$(FLATPAK_REPO_DIR) $(FLATPAK_BUILD_DIR) $(FLATPAK_MANIFEST)
-	flatpak build-bundle $(FLATPAK_REPO_DIR) $(FLATPAK_APP_ID).flatpak $(FLATPAK_APP_ID)
-
-flatpak-run:
-	@if [ ! -d "$(FLATPAK_BUILD_DIR)" ]; then \
-		$(MAKE) flatpak-build; \
-	fi
-	flatpak-builder --run $(FLATPAK_BUILD_DIR) $(FLATPAK_MANIFEST) $(FLATPAK_APP_ID)
-
-flatpak-run-installed:
-	flatpak run $(FLATPAK_APP_ID)
-
-flatpak-uninstall:
-	flatpak uninstall --user -y $(FLATPAK_APP_ID)
-
 .PHONY: build-appimage
 build-appimage:
 	./scripts/build_appimage.sh
-
-.PHONY: aur-install
-aur-install:
-	./aur/install-local.sh
 
 .PHONY: android-debug android-debug-clean android-release android-release-clean
 android-debug:
@@ -153,4 +106,4 @@ clean:
 
 clean-all:
 	./gradlew clean
-	rm -rf build/ dist/ .flatpak-builder $(FLATPAK_APP_ID).flatpak iosApp/build
+	rm -rf build/ dist/ iosApp/build

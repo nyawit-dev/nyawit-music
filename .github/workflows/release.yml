@@ -58,16 +58,6 @@ jobs:
         run: |
           set -euo pipefail
           bash .github/scripts/parse_changelog.sh "$APP_VERSION" docs/changelog.md > "$RUNNER_TEMP/release-notes.md"
-          version_code="$(sed -nE 's/^[[:space:]]*versionCode[[:space:]]*=[[:space:]]*([0-9]+)[[:space:]]*$/\1/p' androidApp/build.gradle.kts)"
-          [[ "$version_code" =~ ^[0-9]+$ ]] || {
-            echo "Could not read Android versionCode from androidApp/build.gradle.kts" >&2
-            exit 1
-          }
-          fastlane_notes="fastlane/metadata/android/en-US/changelogs/$version_code.txt"
-          test -s "$fastlane_notes" || {
-            echo "Missing or empty fastlane changelog: $fastlane_notes" >&2
-            exit 1
-          }
 
       - name: Require prior verification
         # Maintainers can skip the gate for an urgent release by setting this repository variable.

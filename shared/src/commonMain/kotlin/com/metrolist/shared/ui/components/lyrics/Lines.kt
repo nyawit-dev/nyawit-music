@@ -14,7 +14,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,10 +40,13 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorProducer
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onPlaced
@@ -69,6 +71,7 @@ import com.metrolist.shared.api.lyrics.LyricsUtils
 import com.metrolist.shared.model.LyricsEntry
 import com.metrolist.shared.model.WordTimestamp
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.settings.scaledLyricsViewTextSize
 import com.metrolist.shared.ui.components.lyrics.words.LyricsAnimationStyle
 import com.metrolist.shared.ui.components.lyrics.words.WordLevelLyrics
 import com.metrolist.shared.ui.components.lyrics.words.isJoiningScript
@@ -83,7 +86,9 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-internal val LYRICS_LINE_HORIZONTAL_PADDING = 12.dp
+internal val LYRICS_LINE_HORIZONTAL_PADDING = 16.dp
+private val LYRICS_CARD_OUTER_MARGIN = 10.dp
+private val LYRICS_CARD_CORNER_RADIUS = 16.dp
 private const val MULTI_SINGER_PADDING_RATIO = 0.10f
 
 private fun TextStyle.forDisplayedText(text: String): TextStyle =
@@ -656,9 +661,11 @@ internal data class LineLook(
     val focusedAlpha: Float,
     val visibility: Float,
     val scale: Float,
+    val cardHighlight: Float = 0f,
 )
 
 private const val LINE_VISIBILITY_MS = 250
+private const val LINE_CARD_HIGHLIGHT_MS = 280
 
 @Stable
 internal class LineLookState(
@@ -702,8 +709,13 @@ internal class LineLookState(
         get() = segment.let { mix(it.from.visibility, it.to.visibility, fraction(it.clock.value, LINE_VISIBILITY_MS)) }
     val scale: Float
         get() = segment.let { mix(it.from.scale, it.to.scale, fraction(it.clock.value, it.scaleMs)) }
+    val cardHighlight: Float
+        get() =
+            segment.let {
+                mix(it.from.cardHighlight, it.to.cardHighlight, fraction(it.clock.value, LINE_CARD_HIGHLIGHT_MS))
+            }
 
-    private fun current(): LineLook = LineLook(alpha, translationAlpha, focusedAlpha, visibility, scale)
+    private fun current(): LineLook = LineLook(alpha, translationAlpha, focusedAlpha, visibility, scale, cardHighlight)
 
     suspend fun animateTo(
         target: LineLook,
@@ -713,7 +725,7 @@ internal class LineLookState(
         if (segment.to == target) return
         val clock = Animatable(0f)
         segment = Segment(current(), target, alphaMs, scaleMs, clock)
-        val total = max(max(alphaMs, scaleMs), LINE_VISIBILITY_MS)
+        val total = max(max(alphaMs, scaleMs), max(LINE_VISIBILITY_MS, LINE_CARD_HIGHLIGHT_MS))
         withLyricsMotion {
             clock.animateTo(total.toFloat(), tween(total, easing = LinearEasing))
         }
@@ -827,14 +839,14 @@ internal fun InlineLyricsLine(
 
     val colorScheme = MaterialTheme.colorScheme
     val alwaysShowBackgroundLines = Settings.shared.lyricsAlwaysShowBackgroundLines
-    val lyricsTextSize = Settings.shared.lyricsTextSize * textSizeMultiplier
+    val lyricsTextSize = scaledLyricsViewTextSize(Settings.shared.lyricsTextSize, textSizeMultiplier)
     val lyricsLineSpacing = Settings.shared.lyricsLineSpacing
 
-    // Unlit lines stay at 0.55 so they remain readable over artwork backgrounds; word highlighting still contrasts with 1.0.
-    val unlitAlpha = if (isPlusLighter) 0.2f else 0.55f
+    // Unlit lines stay dimmed so the rounded active card stands out cleanly over artwork backgrounds.
+    val unlitAlpha = if (isPlusLighter) 0.28f else 0.50f
     val targetFocusedAlpha = unlitAlpha
     val targetAlpha = if (isActive) 1f else unlitAlpha
-    val targetTranslationAlpha = if (isActive) 0.5f else unlitAlpha
+    val targetTranslationAlpha = if (isActive) 0.65f else unlitAlpha
 
     val staggerDurationMs = (750 + staggerDelayMs).toInt()
     val scaleStaggerDurationMs = (800 + staggerDelayMs * 2).toInt()
@@ -843,13 +855,12 @@ internal fun InlineLyricsLine(
             1.0f
         } else if (isLrcSynced) {
             when (distance) {
-                0, 1 -> 0.97f
-                2, 3 -> 0.93f
-                4 -> 0.90f
-                else -> 0.85f
+                0, 1 -> 0.96f
+                2, 3 -> 0.94f
+                else -> 0.92f
             }
         } else {
-            0.92f
+            0.95f
         }
     val lineLookTarget =
         LineLook(
@@ -858,6 +869,7 @@ internal fun InlineLyricsLine(
             focusedAlpha = targetFocusedAlpha,
             visibility = if (alwaysShowBackgroundLines || isActive || isSelectionMode) 1f else 0f,
             scale = targetScale,
+            cardHighlight = if (isActive && isLrcSynced && !isSelectionMode && entry.text.isNotBlank()) 1f else 0f,
         )
     val lineLook = remember(entry) { LineLookState(lineLookTarget) }
     LaunchedEffect(lineLook, lineLookTarget) {
@@ -906,9 +918,9 @@ internal fun InlineLyricsLine(
         remember(lyricsTextSize, lyricsLineSpacing, hasJoiningScript, visualAlignment, isRtlContent, bodyStyle) {
             TextStyle(
                 fontSize = lyricsTextSize.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 lineHeight = (lyricsTextSize * lyricsLineSpacing).sp,
-                letterSpacing = if (hasJoiningScript) 0.sp else (-0.5).sp,
+                letterSpacing = if (hasJoiningScript) 0.sp else (-0.2).sp,
                 textAlign = visualAlignment,
                 textDirection = if (isRtlContent) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr,
                 fontFamily = bodyStyle.fontFamily,
@@ -926,16 +938,19 @@ internal fun InlineLyricsLine(
     val bgStyle =
         remember(mainStyle, lyricsTextSize, lyricsLineSpacing) {
             mainStyle.copy(
-                fontSize = (lyricsTextSize * 0.62f).sp,
-                lineHeight = (lyricsTextSize * 0.62f * lyricsLineSpacing).sp,
+                fontSize = (lyricsTextSize * 0.72f).sp,
+                fontWeight = FontWeight.Medium,
+                lineHeight = (lyricsTextSize * 0.72f * lyricsLineSpacing).sp,
+                letterSpacing = 0.sp,
             )
         }
 
     val romanBgStyle =
         remember(bgStyle, lyricsTextSize, lyricsLineSpacing) {
             bgStyle.copy(
-                fontSize = (lyricsTextSize * 0.48f).sp,
-                lineHeight = (lyricsTextSize * 0.48f * lyricsLineSpacing).sp,
+                fontSize = (lyricsTextSize * 0.58f).sp,
+                fontWeight = FontWeight.Normal,
+                lineHeight = (lyricsTextSize * 0.58f * lyricsLineSpacing).sp,
             )
         }
 
@@ -969,22 +984,57 @@ internal fun InlineLyricsLine(
 
     val innerFlipEnabled = !isSelectionMode
     val innerFlip = if (flipShifter != null) remember(flipShifter, flipIndex) { LyricsItemFlip() } else null
+    val cardShape = RoundedCornerShape(LYRICS_CARD_CORNER_RADIUS)
+    val density = LocalDensity.current
+    val cornerRadiusPx = remember(density) { with(density) { LYRICS_CARD_CORNER_RADIUS.toPx() } }
+    val borderStrokePx = remember(density) { with(density) { 1.dp.toPx() } }
+    val activeCardColor =
+        remember(textColor, isPlusLighter) {
+            textColor.copy(alpha = if (isPlusLighter) 0.14f else 0.11f)
+        }
+    val activeBorderColor =
+        remember(textColor, isPlusLighter) {
+            textColor.copy(alpha = if (isPlusLighter) 0.26f else 0.18f)
+        }
+    val selectedCardColor =
+        remember(colorScheme) {
+            colorScheme.primary.copy(alpha = 0.20f)
+        }
+    val selectedBorderColor =
+        remember(colorScheme) {
+            colorScheme.primary.copy(alpha = 0.55f)
+        }
 
     Box(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .then(
+                .padding(horizontal = LYRICS_CARD_OUTER_MARGIN)
+                .clip(cardShape)
+                .drawBehind {
+                    val corner = CornerRadius(cornerRadiusPx, cornerRadiusPx)
                     if (isSelected) {
-                        Modifier
-                            .background(
-                                color = colorScheme.primary.copy(alpha = 0.15f),
-                                shape = RoundedCornerShape(12.dp),
-                            ).clip(RoundedCornerShape(12.dp))
+                        drawRoundRect(color = selectedCardColor, cornerRadius = corner)
+                        drawRoundRect(
+                            color = selectedBorderColor,
+                            cornerRadius = corner,
+                            style = Stroke(width = borderStrokePx),
+                        )
                     } else {
-                        Modifier
-                    },
-                ).then(
+                        val highlight = lineLook.cardHighlight.coerceIn(0f, 1f)
+                        if (highlight > 0.005f) {
+                            drawRoundRect(
+                                color = activeCardColor.copy(alpha = activeCardColor.alpha * highlight),
+                                cornerRadius = corner,
+                            )
+                            drawRoundRect(
+                                color = activeBorderColor.copy(alpha = activeBorderColor.alpha * highlight),
+                                cornerRadius = corner,
+                                style = Stroke(width = borderStrokePx),
+                            )
+                        }
+                    }
+                }.then(
                     if (isInteractive) {
                         Modifier
                             .heightIn(min = 48.dp)
@@ -1040,7 +1090,7 @@ internal fun InlineLyricsLine(
                     ),
             horizontalAlignment = hAlign,
         ) {
-            val bgMargin = 16.dp
+            val bgMargin = 10.dp
             val bgBeforeMain =
                 remember(allWords, rawBgWordsForText) {
                     val mainStart = allWords?.firstOrNull { !it.isBackground }?.startTime

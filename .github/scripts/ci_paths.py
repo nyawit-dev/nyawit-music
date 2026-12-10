@@ -12,7 +12,6 @@ ALL_CHECKS = PLATFORMS
 WORKFLOWS = {
     "android": ("build-android.yml", "reusable-android-build.yml"),
     "desktop": ("build-desktop-native.yml", "build-desktop.yml", "build-ffmpeg-cache.yml", "build-windows-msi.yml", "reusable-desktop-"),
-    "repository": ("verify-repository-checks.yml", "verify-aur-package.yml"),
 }
 
 
@@ -55,10 +54,8 @@ def classify(paths):
             selected.update(("desktop", "repository"))
         elif path.startswith(("shared/src/jvmShared", "shared/src/jvmTest", "listenTogetherProto/", "metroproto")):
             selected.update(("android", "desktop"))
-        elif path.startswith("aur/"):
-            selected.add("repository")
-        elif path.startswith(("scripts/", ".github/tests/", ".github/scripts/", ".githooks/", "packaging/", "flatpak/", "fastlane/")) or path in (
-            "Makefile", "flake.nix", "flake.lock", "README.md", "AGENTS.md", "CLAUDE.md", ".gitignore",
+        elif path.startswith(("scripts/", ".github/tests/", ".github/scripts/")) or path in (
+            "Makefile", "README.md", "AGENTS.md", "CLAUDE.md", ".gitignore",
         ):
             selected.add("repository")
         else:
@@ -87,7 +84,7 @@ def metadata_only(base, head):
             before, after = (subprocess.check_output(["git", "show", f"{sha}:{path}"], text=True) for sha in (base, head))
             if properties_without_version(before) != properties_without_version(after):
                 return False
-        elif path == "docs/changelog.md" or re.fullmatch(r"fastlane/metadata/android/[^/]+/changelogs/[^/]+\.txt", path):
+        elif path == "docs/changelog.md":
             continue
         else:
             return False

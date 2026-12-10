@@ -63,44 +63,29 @@ class ChangelogTest(unittest.TestCase):
 
 
 class StableReleaseNotesTest(unittest.TestCase):
-    def fixture(self, root, notes='Finished notes\n', version_code='987'):
+    def fixture(self, root, notes='Finished notes\n'):
         (root / '.github').mkdir()
         (root / '.github/scripts').symlink_to(PARSER.parent, target_is_directory=True)
         (root / 'docs').mkdir()
         (root / 'docs/changelog.md').write_text(f'---v14.0.0\n{notes}\n---v13.7.0\nOld notes\n')
-        (root / 'androidApp').mkdir()
-        (root / 'androidApp/build.gradle.kts').write_text(f'    versionCode = {version_code}\n')
-        fastlane = root / f'fastlane/metadata/android/en-US/changelogs/{version_code}.txt'
-        fastlane.parent.mkdir(parents=True)
-        fastlane.write_text('Store notes\n')
-        return fastlane
 
-    def test_prepare_uses_build_version_code_and_rejects_unfinished_metadata(self):
+    def test_prepare_rejects_unfinished_changelog(self):
         script = step_script('release.yml', 'Validate release notes')
         for case, error in (
             ('valid', None),
             ('missing entry', 'not found'),
             ('todo', 'TODO marker'),
             ('empty entry', 'empty changelog entry'),
-            ('missing store notes', 'Missing or empty fastlane changelog'),
-            ('empty store notes', 'Missing or empty fastlane changelog'),
-            ('invalid version code', 'Could not read Android versionCode'),
         ):
             with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
-                fastlane = self.fixture(root)
+                self.fixture(root)
                 if case == 'missing entry':
                     (root / 'docs/changelog.md').write_text('---v13.7.0\nOld notes\n')
                 elif case == 'todo':
                     (root / 'docs/changelog.md').write_text('---v14.0.0\nTODO\n')
                 elif case == 'empty entry':
                     (root / 'docs/changelog.md').write_text('---v14.0.0\n\n')
-                elif case == 'missing store notes':
-                    fastlane.rename(fastlane.with_name('154.txt'))
-                elif case == 'empty store notes':
-                    fastlane.write_text('')
-                elif case == 'invalid version code':
-                    (root / 'androidApp/build.gradle.kts').write_text('versionCode = releaseCode\n')
                 result = subprocess.run(['bash', '-c', script], cwd=root, capture_output=True, text=True, env={
                     **os.environ, 'APP_VERSION': '14.0.0', 'RUNNER_TEMP': str(root),
                 })
@@ -116,13 +101,6 @@ class StableReleaseNotesTest(unittest.TestCase):
         for job in ('android', 'windows-jvm', 'linux-jvm', 'macos'):
             block = re.search(rf'(?ms)^  {job}:\n(.*?)(?=^  \S|\Z)', workflow)[1]
             self.assertRegex(block, r'    needs: (prepare|\[prepare, [a-z-]+\])\n')
-
-    def test_real_fastlane_note_matches_android_code_and_store_limit(self):
-        build = (ROOT / 'androidApp/build.gradle.kts').read_text()
-        code = re.search(r'^\s*versionCode\s*=\s*(\d+)\s*$', build, re.MULTILINE)[1]
-        notes = (ROOT / f'fastlane/metadata/android/en-US/changelogs/{code}.txt').read_text()
-        self.assertTrue(notes.strip())
-        self.assertLessEqual(len(notes), 500)
 
     def test_publication_uses_curated_notes_for_new_and_existing_drafts(self):
         script = step_script('release.yml', 'Create or update draft release')

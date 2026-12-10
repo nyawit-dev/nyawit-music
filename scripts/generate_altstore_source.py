@@ -26,7 +26,7 @@ def source(repository: str, version: str, ipa: Path, date: str) -> dict:
                 "bundleIdentifier": BUNDLE_ID,
                 "developerName": "MetrolistGroup",
                 "localizedDescription": "A Material Design YouTube Music client.",
-                "iconURL": f"{raw}/fastlane/metadata/android/en-US/images/icon.png",
+                "iconURL": f"{raw}/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
                 "versions": [
                     {
                         "version": version,

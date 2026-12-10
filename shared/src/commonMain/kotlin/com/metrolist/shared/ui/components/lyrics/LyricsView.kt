@@ -18,6 +18,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -35,6 +36,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -70,6 +72,7 @@ import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -125,6 +128,7 @@ import com.metrolist.shared.model.MlxMeta
 import com.metrolist.shared.playback.PlaybackSeekSource
 import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.Settings
+import com.metrolist.shared.settings.scaledLyricsViewTextSize
 import com.metrolist.shared.settings.zoomedLyricsTextSize
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.expressiveEntrance
@@ -152,13 +156,13 @@ import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 
-private const val LYRICS_ANCHOR_RATIO = 0.5f
+private const val LYRICS_ANCHOR_RATIO = 0.45f
 private const val MAX_PRE_CENTER_STAGGER_LINES = 4
 private const val LYRICS_TEXT_MEASURER_CACHE_SIZE = 384
 private const val PENDING_SEEK_TIMEOUT_MS = 650L
-private val LYRICS_ITEM_GAP_DP = 16.dp
-private val LYRICS_FADE_TOP_DP = 130.dp
-private val LYRICS_FADE_BOTTOM_DP = 160.dp
+private val LYRICS_ITEM_GAP_DP = 6.dp
+private val LYRICS_FADE_TOP_DP = 96.dp
+private val LYRICS_FADE_BOTTOM_DP = 124.dp
 private val LYRICS_KEEP_ALIVE_ZONE_BASE_DP = 350.dp
 private const val LYRICS_PROGRESSIVE_BLUR_MAX_DP = 8f
 
@@ -1181,7 +1185,10 @@ fun LyricsView(
         ) {
             when {
                 isLoading && lyrics.isEmpty() -> {
-                    val lineHeight = with(density) { (Settings.shared.lyricsTextSize * textSizeMultiplier).sp.toDp() }
+                    val lineHeight =
+                        with(density) {
+                            scaledLyricsViewTextSize(Settings.shared.lyricsTextSize, textSizeMultiplier).sp.toDp()
+                        }
                     LyricsLoadingPlaceholder(
                         textColor = textColor,
                         textAlign = providerTextAlign,
@@ -1227,10 +1234,21 @@ fun LyricsView(
                                     lastHandledUnsyncedKey = currentSongKey
                                 }
                             }
+                            val unsyncedTextSize = scaledLyricsViewTextSize(Settings.shared.lyricsTextSize, textSizeMultiplier)
+                            val unsyncedLineSpacing = Settings.shared.lyricsLineSpacing
+                            val unsyncedTextStyle =
+                                MaterialTheme.typography.bodyLarge.copy(
+                                    fontSize = unsyncedTextSize.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    lineHeight = (unsyncedTextSize * unsyncedLineSpacing).sp,
+                                    letterSpacing = (-0.2).sp,
+                                )
+                            val unsyncedCardShape = RoundedCornerShape(16.dp)
                             DragScrollableColumn(
                                 state = plainScrollState,
                                 modifier = Modifier.fillMaxSize(),
                                 contentPadding = PaddingValues(top = fadeTop, bottom = fadeBottom),
+                                verticalArrangement = Arrangement.spacedBy(LYRICS_ITEM_GAP_DP),
                             ) {
                                 itemsIndexed(
                                     items = unsyncedDisplayLyrics,
@@ -1245,34 +1263,54 @@ fun LyricsView(
                                                 entry.backgroundText?.takeIf(String::isNotBlank)?.let { "($it)" },
                                             ),
                                         )
-                                    Text(
-                                        text = displayText,
-                                        color = textColor,
-                                        modifier =
-                                            Modifier
-                                                .fillMaxWidth()
-                                                .then(
-                                                    if (onShareSelection != null && displayText.isNotBlank()) {
-                                                        Modifier
-                                                            .combinedClickable(
-                                                                onClick = { if (isSelectionMode) selection.toggle(index) },
-                                                                onLongClick = { selection.select(index) },
-                                                            ).semantics { selected = index in selectedIndices }
-                                                    } else {
-                                                        Modifier
-                                                    },
-                                                ).background(
-                                                    if (index in selectedIndices) {
-                                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
-                                                    } else {
-                                                        Color.Transparent
-                                                    },
-                                                ).lyricsTranslationShimmer(
-                                                    translationShimmer.takeIf { index in translationProgress.lines },
-                                                    shimmerColor,
-                                                ),
-                                        textAlign = providerTextAlign,
-                                    )
+                                    if (displayText.isBlank()) {
+                                        Spacer(Modifier.height(10.dp))
+                                    } else {
+                                        val isLineSelected = index in selectedIndices
+                                        Box(
+                                            modifier =
+                                                Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(horizontal = 10.dp)
+                                                    .clip(unsyncedCardShape)
+                                                    .then(
+                                                        if (isLineSelected) {
+                                                            Modifier
+                                                                .background(
+                                                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.20f),
+                                                                    shape = unsyncedCardShape,
+                                                                ).border(
+                                                                    width = 1.dp,
+                                                                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
+                                                                    shape = unsyncedCardShape,
+                                                                )
+                                                        } else {
+                                                            Modifier
+                                                        },
+                                                    ).then(
+                                                        if (onShareSelection != null) {
+                                                            Modifier
+                                                                .combinedClickable(
+                                                                    onClick = { if (isSelectionMode) selection.toggle(index) },
+                                                                    onLongClick = { selection.select(index) },
+                                                                ).semantics { selected = isLineSelected }
+                                                        } else {
+                                                            Modifier
+                                                        },
+                                                    ).lyricsTranslationShimmer(
+                                                        translationShimmer.takeIf { index in translationProgress.lines },
+                                                        shimmerColor,
+                                                    ).padding(horizontal = LYRICS_LINE_HORIZONTAL_PADDING, vertical = 8.dp),
+                                        ) {
+                                            Text(
+                                                text = displayText,
+                                                style = unsyncedTextStyle,
+                                                color = textColor.copy(alpha = 0.90f),
+                                                modifier = Modifier.fillMaxWidth(),
+                                                textAlign = providerTextAlign,
+                                            )
+                                        }
+                                    }
                                 }
                                 if (!provider.isNullOrEmpty() || validSongwriters.isNotEmpty()) {
                                     item(key = "provider", contentType = "provider") {
@@ -1280,6 +1318,7 @@ fun LyricsView(
                                             modifier =
                                                 Modifier
                                                     .fillMaxWidth()
+                                                    .padding(horizontal = 26.dp)
                                                     .padding(top = 16.dp),
                                         ) {
                                             if (validSongwriters.isNotEmpty()) {
@@ -1608,8 +1647,8 @@ fun LyricsView(
                                                     modifier =
                                                         Modifier
                                                             .fillMaxWidth()
-                                                            .padding(horizontal = 12.dp)
-                                                            .padding(top = 8.dp, bottom = 32.dp),
+                                                            .padding(horizontal = 26.dp)
+                                                            .padding(top = 12.dp, bottom = 32.dp),
                                                 ) {
                                                     if (listItem.songwriters.isNotEmpty()) {
                                                         Text(
