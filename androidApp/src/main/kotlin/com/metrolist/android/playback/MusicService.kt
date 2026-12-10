@@ -40,6 +40,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.Rating
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSourceBitmapLoader
+import androidx.media3.session.CacheBitmapLoader
 import androidx.media3.session.CommandButton
 import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.LibraryResult
@@ -77,6 +78,7 @@ import com.metrolist.android.widget.sampleWidgetProgress
 import com.metrolist.android.widget.shouldSampleWidgetProgress
 import com.metrolist.android.widget.widgetScreenInteractive
 import com.metrolist.innertubex.extraction.TokenProvider
+import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.api.PlaylistPage
 import com.metrolist.shared.api.musicvideo.MusicVideoResolver
@@ -143,6 +145,7 @@ import com.metrolist.shared.settings.ResumeOnOpenMode
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
 import com.metrolist.shared.settings.getAutomotivePinnedPlaylists
+import com.metrolist.shared.state.GlobalYouTube
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.state.PodcastLibrary
 import com.metrolist.shared.state.PodcastPlaybackProgress
@@ -157,6 +160,7 @@ import com.metrolist.shared.youtube.playback.PlaybackResource
 import com.metrolist.shared.youtube.playback.StreamResolver
 import com.metrolist.shared.youtube.playback.matchingLiveState
 import com.metrolist.shared.youtube.playback.playbackErrorResource
+import com.metrolist.shared.youtube.playback.playbackSessionIdentityFingerprint
 import com.metrolist.shared.youtube.playback.toPlaybackLogDetails
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -175,6 +179,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
@@ -666,7 +671,9 @@ class MusicService :
                 audioCacheManager = audioCacheManager,
                 musicVideoResolver = musicVideoResolver,
                 queue = queueCoordinator,
-                fetchPlaybackResource = { song, wantVideo -> fetchPlaybackResource(song, wantVideo).resource },
+                fetchPlaybackResource = { song, wantVideo, readSpanProbe ->
+                    fetchPlaybackResource(song, wantVideo, readSpanProbe).resource
+                },
                 episodeResumePosition = { song, duration ->
                     withContext(Dispatchers.IO) { PodcastLibrary.resumePosition(database, song, durationMs = duration) }
                 },
@@ -1319,13 +1326,16 @@ class MusicService :
             MediaLibrarySession
                 .Builder(this, media3Player!!, AutomotiveSessionCallback())
                 .setBitmapLoader(
-                    SizeLimitedBitmapLoader(
-                        DataSourceBitmapLoader
-                            .Builder(this)
-                            .setMaximumOutputDimension(bitmapLimit * 2 - 1)
-                            .build(),
-                        bitmapLimit,
-                        false,
+                    // Media3 only caches its default loader; without this every play/pause notification update decodes the artwork again.
+                    CacheBitmapLoader(
+                        SizeLimitedBitmapLoader(
+                            DataSourceBitmapLoader
+                                .Builder(this)
+                                .setMaximumOutputDimension(bitmapLimit * 2 - 1)
+                                .build(),
+                            bitmapLimit,
+                            false,
+                        ),
                     ),
                 ).setCommandButtonsForMediaItems(
                     listOf(
@@ -1415,6 +1425,10 @@ class MusicService :
         }
         serviceScope.launch {
             releaseIdleTokenProvider(player.wantsPlaybackState, isPlaybackLoading, tokenProvider)
+        }
+        serviceScope.launch(Dispatchers.IO) {
+            PlaybackNetworkStateStore.state.first { it.connected }
+            streamResolver.prewarm()
         }
         serviceScope.launch {
             observeAndroidScrobbles(player) { song, playing, newPlayback ->
@@ -2454,7 +2468,7 @@ class MusicService :
             if (stagedShouldCommit != null) return false
             if (!PlaybackNetworkStateStore.current.connected) {
                 if (!playbackSong.isLocal && !playbackSong.id.startsWith("local_") &&
-                    audioCacheManager.getCachedPlaybackResource(playbackSong, touch = false) == null
+                    audioCacheManager.getCachedPlaybackResource(playbackSong, touch = false, readSpanProbe = true) == null
                 ) {
                     skipUnavailableOfflineSong(sessionId, request)
                 } else {
@@ -2528,7 +2542,7 @@ class MusicService :
         sessionId: Long,
         request: QueuePlaybackRequest,
     ) {
-        val available = audioCacheManager.cachedSongIds(player.songQueue.value.mapTo(mutableSetOf()) { it.id })
+        val available = audioCacheManager.cachedSongIds(player.songQueue.value.mapTo(mutableSetOf()) { it.id }, readSpanProbe = true)
         // Read the queue after the lookup suspends, so a queue move meanwhile cannot shift the chosen index.
         val songs = player.songQueue.value
         val currentIndex = player.currentMediaItemIndex.value
@@ -3317,13 +3331,23 @@ class MusicService :
     private suspend fun fetchPlaybackResource(
         song: SongItem,
         wantVideo: Boolean = song.isVideoSong,
+        readSpanProbe: Boolean = false,
     ): PlaybackFetchResult =
         withContext(Dispatchers.IO) {
             val connected = PlaybackNetworkStateStore.current.connected
             // Video mode stays on across songs, but a plain song has no video of its own, so its saved file wins.
             val skipSavedAudio = wantVideo && connected && (song.isVideoSong || song.isPodcast)
-            cachedAudioResource(skipSavedAudio) { audioCacheManager.getCachedPlaybackResource(song) }
+            cachedAudioResource(skipSavedAudio) { audioCacheManager.getCachedPlaybackResource(song, readSpanProbe = readSpanProbe) }
                 ?.let { return@withContext PlaybackFetchResult(resource = it) }
+            if (
+                Settings.shared.devtoolsPlaybackClient == PlaybackClientCatalog.AUTOMATIC_ID ||
+                Settings.shared.devtoolsPlaybackClient == PlaybackClientCatalog.SABR_FIRST_ID
+            ) {
+                val sessionFingerprint = GlobalYouTube.innerTube.sessionSnapshot().playbackSessionIdentityFingerprint()
+                cachedAudioResource(skipSavedAudio) {
+                    audioCacheManager.getSessionPreCachedResource(song, playbackAudioQuality(), sessionFingerprint)
+                }?.let { return@withContext PlaybackFetchResult(resource = it) }
+            }
             if (!connected && !song.isLocal && !song.id.startsWith("local_")) return@withContext PlaybackFetchResult()
             val hints = song.toAndroidContentHints(wantVideo = wantVideo)
             Timber.tag(MUSIC_VIDEO_TAG).d(
