@@ -90,7 +90,6 @@ jobs:
           Set-Content -Path "manager-source/internal/buildconfig/config.go" -Value $config -Encoding utf8
 
       - name: Test manager
-        if: inputs.run-verification
         working-directory: manager-source
         shell: pwsh
         run: |
