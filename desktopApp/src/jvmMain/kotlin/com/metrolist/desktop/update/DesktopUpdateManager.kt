@@ -148,13 +148,14 @@ object DesktopUpdateManager {
                 val release = getRelease("$API_BASE/releases/tags/v$version")
                 val errorMsg = getString(Res.string.update_not_published_stable)
                 check(release.tagName == "v$version" && release.canInstall(registeredInstallation = true)) { errorMsg }
-                val expectedNames = listOf(
-                    "nyawitmusic-installer-windows-x64-$version.exe",
-                    "NyawitMusic-$version-windows-x64-installer.exe",
-                )
+                val expectedNames =
+                    listOf(
+                        "nyawitmusic-installer-windows-x64-$version.exe",
+                        "NyawitMusic-$version-windows-x64-installer.exe",
+                    )
+                val installerError = "Release v$version does not contain a Windows installer"
                 val asset =
-                    release.assets.firstOrNull { it.name in expectedNames }
-                        ?: error("Release v$version does not contain a Windows installer")
+                    checkNotNull(release.assets.firstOrNull { it.name in expectedNames }) { installerError }
                 check(asset.state == "uploaded") { "The update manager is not ready" }
                 check(asset.size in 1..MAX_MANAGER_BYTES) { "The update manager has an invalid size" }
                 val expectedDigest = parseGitHubSHA256(asset.digest)
