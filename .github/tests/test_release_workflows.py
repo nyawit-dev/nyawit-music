@@ -87,7 +87,7 @@ class ReleaseWorkflowsTest(unittest.TestCase):
         assets = [
             'NyawitMusic.apk',
             'NyawitMusic-KMP-mapping.txt',
-            'nyawitmusic-desktop-windows-x64-14.0.0.zip',
+            'NyawitMusic-Desktop-windows.zip',
             'nyawitmusic-desktop-linux-x64-jvm-14.0.0.AppImage',
             'nyawitmusic-desktop-macos-arm64-14.0.0.dmg',
             'nyawitmusic-desktop-macos-x64-14.0.0.dmg',
