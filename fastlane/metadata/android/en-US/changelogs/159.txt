@@ -1,0 +1,1 @@
+Nyawit Music 14.1.3 registers the Windows app in Start Menu and on the desktop so it appears in the installed apps list.

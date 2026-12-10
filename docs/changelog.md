@@ -1,3 +1,12 @@
+---v14.1.3
+# Windows installer shortcuts
+Nyawit Music 14.1.3 registers the Windows app in Start Menu and on the desktop so it appears in the installed apps list.
+
+## Fixes
+- Added Start Menu and desktop shortcuts to the Windows MSI and installed it per user
+
+Full changelog: https://github.com/nyawit-dev/nyawit-music/commits/v14.1.3
+
 ---v14.1.2
 # Upstream sync
 Nyawit Music 14.1.2 merges upstream changes after 14.1.1, including the desktop stacked layout, library downloaded/liked filters, whole-song caching, and playback startup and navigation fixes. The Windows installer now comes from Compose/KMP packaging instead of a separate manager.
