@@ -1,0 +1,1 @@
+Nyawit Music 14.1.2 syncs 15 upstream commits, keeps the Nyawit Music Windows installer, and adds desktop stacked layout, library filters and whole-song caching.

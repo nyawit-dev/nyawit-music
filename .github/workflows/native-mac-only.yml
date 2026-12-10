@@ -11,7 +11,7 @@ on:
       tag:
         description: 'GitHub Release tag'
         required: true
-        default: 'v14.1.1'
+        default: 'v14.1.2'
         type: string
 
 permissions:
