@@ -128,7 +128,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: nyawit-dev/MetrolistManager
-          ref: f1759a25b187f2a87ba3fac088a30ac866de063b
+          ref: f16a6fd6e1dc950255f29a8e5f94a9890767d822
           path: manager-source
           persist-credentials: false
 
