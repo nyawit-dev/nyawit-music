@@ -148,11 +148,12 @@ object DesktopUpdateManager {
                 val release = getRelease("$API_BASE/releases/tags/v$version")
                 val errorMsg = getString(Res.string.update_not_published_stable)
                 check(release.tagName == "v$version" && release.canInstall(registeredInstallation = true)) { errorMsg }
-                val expectedName = "nyawitmusic-installer-windows-x64-$version.exe"
-                val asset =
-                    checkNotNull(release.installer) {
-                        "Release v$version does not contain $expectedName"
-                    }
+                val expectedNames = listOf(
+                    "nyawitmusic-installer-windows-x64-$version.exe",
+                    "NyawitMusic-$version-windows-x64-installer.exe",
+                )
+                val asset = release.assets.firstOrNull { it.name in expectedNames }
+                    ?: error("Release v$version does not contain a Windows installer")
                 check(asset.state == "uploaded") { "The update manager is not ready" }
                 check(asset.size in 1..MAX_MANAGER_BYTES) { "The update manager has an invalid size" }
                 val expectedDigest = parseGitHubSHA256(asset.digest)
@@ -258,10 +259,12 @@ object DesktopUpdateManager {
             check(marker.schema == 1 && marker.appId == "com.metrolist.desktop" && marker.version == registeredVersion) {
                 "Metrolist installation metadata is invalid"
             }
-            check(Files.isRegularFile(root.resolve("app/Metrolist.exe"))) { "Metrolist installation is incomplete" }
+            val launcher = root.resolve("app/${marker.launcher}")
+            check(Files.isRegularFile(launcher)) { "Metrolist installation is incomplete" }
             check(
                 isRunningRegisteredDesktop(
                     root,
+                    marker.launcher,
                     ProcessHandle
                         .current()
                         .info()
@@ -280,6 +283,7 @@ private data class DesktopInstallMarker(
     val schema: Int,
     val appId: String,
     val version: String,
+    val launcher: String = "Metrolist.exe",
 )
 
 @Serializable
@@ -310,7 +314,10 @@ data class GitHubDesktopRelease(
                     }
             }
     val installer: GitHubDesktopAsset?
-        get() = assets.singleOrNull { it.name == "nyawitmusic-installer-windows-x64-$version.exe" }
+        get() = assets.firstOrNull {
+            it.name == "nyawitmusic-installer-windows-x64-$version.exe" ||
+                it.name == "NyawitMusic-$version-windows-x64-installer.exe"
+        }
     val url: String get() =
         nightlyAsset?.takeIf { isNightly }?.downloadUrl
             ?: "https://github.com/MetrolistGroup/Metrolist/releases/tag/$tagName"
@@ -352,8 +359,9 @@ private data class DesktopInstallation(
 
 internal fun isRunningRegisteredDesktop(
     root: Path,
+    launcher: String,
     command: String?,
-): Boolean = command != null && runCatching { Files.isSameFile(root.resolve("app/Metrolist.exe"), Path.of(command)) }.getOrDefault(false)
+): Boolean = command != null && runCatching { Files.isSameFile(root.resolve("app/$launcher"), Path.of(command)) }.getOrDefault(false)
 
 internal suspend fun copyVerifiedUpdate(
     input: InputStream,

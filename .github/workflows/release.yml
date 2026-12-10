@@ -124,11 +124,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check out pinned MetrolistManager
+      - name: Check out pinned NyawitManager fork
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          repository: MetrolistGroup/MetrolistManager
-          ref: 18d2846bcc95847f08ea969d707222c1566d9f65
+          repository: nyawit-dev/MetrolistManager
+          ref: f1759a25b187f2a87ba3fac088a30ac866de063b
           path: manager-source
           persist-credentials: false
 
@@ -168,6 +168,8 @@ jobs:
               DesktopAssetName = "NyawitMusic-Desktop-windows.zip"
               RepositoryOwner = "nyawit-dev"
               RepositoryName = "nyawit-music"
+              AppDisplayName = "Nyawit Music"
+              AppShortcutName = "Nyawit Music"
           )
           "@
           Set-Content -Path "manager-source/internal/buildconfig/config.go" -Value $config -Encoding utf8

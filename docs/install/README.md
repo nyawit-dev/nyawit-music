@@ -12,7 +12,7 @@ The [release workflow](../../.github/workflows/release.yml) defines these packag
 | --- | --- |
 | Android | `NyawitMusic.apk` |
 | iOS | `NyawitMusic.ipa` |
-| Windows x64 | `NyawitMusic-Desktop-windows.zip`, `nyawitmusic-installer-windows-x64-VERSION.exe` |
+| Windows x64 | `NyawitMusic-Desktop-windows.zip`, `NyawitMusic-VERSION-windows-x64-installer.exe` |
 | Windows ARM64 | `nyawitmusic-desktop-windows-arm64-VERSION.zip` |
 | macOS | `nyawitmusic-desktop-macos-arm64-VERSION.dmg`, `nyawitmusic-desktop-macos-x64-VERSION.dmg` |
 | Linux | `nyawitmusic-desktop-linux-x64-VERSION.AppImage`, `nyawitmusic-desktop-linux-arm64-VERSION.AppImage` |

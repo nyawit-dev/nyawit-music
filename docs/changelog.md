@@ -7,6 +7,7 @@ Nyawit Music 14.1.1 folds in upstream changes through c2c2d5cf7, including playb
 - Rebranded CI/CD workflow names and release assets to Nyawit Music
 - Removed iOS builds from CI/CD; the iOS source remains in the repository
 - Fixed Windows portable ZIP verification to look for the rebranded launcher
+- Fixed the Windows installer to install the rebranded build and register it under the Nyawit Music name
 
 Full changelog: https://github.com/nyawit-dev/nyawit-music/commits/v14.1.1
 
