@@ -303,6 +303,17 @@ jobs:
           fi
           mv "$src" "release-assets/NyawitMusic-${APP_VERSION}-windows-x64-installer.exe"
 
+      - name: Brand Windows portable asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="release-assets/NyawitMusic-Desktop-Windows.zip"
+          if [ ! -f "$src" ]; then
+            echo "Missing Windows portable ZIP; assets:"; ls -l release-assets || true
+            exit 1
+          fi
+          mv "$src" "release-assets/NyawitMusic-Desktop-windows.zip"
+
       - name: Validate and checksum release assets
         shell: bash
         env:
@@ -312,7 +323,7 @@ jobs:
           expected=(
             "release-assets/NyawitMusic.apk"
             "release-assets/NyawitMusic-KMP-mapping.txt"
-            "release-assets/nyawitmusic-desktop-windows-x64-${APP_VERSION}.zip"
+            "release-assets/NyawitMusic-Desktop-windows.zip"
             "release-assets/nyawitmusic-desktop-linux-x64-jvm-${APP_VERSION}.AppImage"
             "release-assets/nyawitmusic-desktop-macos-arm64-${APP_VERSION}.dmg"
             "release-assets/nyawitmusic-desktop-macos-x64-${APP_VERSION}.dmg"
