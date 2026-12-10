@@ -42,7 +42,7 @@ import com.metrolist.shared.generated.resources.general
 import com.metrolist.shared.generated.resources.percent_symbol
 import com.metrolist.shared.generated.resources.settings_check_releases_summary
 import com.metrolist.shared.generated.resources.settings_release_overview
-import com.metrolist.shared.generated.resources.update_downloading_manager
+import com.metrolist.shared.generated.resources.update_downloading_installer
 import com.metrolist.shared.generated.resources.updates_auto_check
 import com.metrolist.shared.generated.resources.updates_available_title
 import com.metrolist.shared.generated.resources.updates_changelog_preview
@@ -133,7 +133,7 @@ fun UpdatesSettingsScreen(colorScheme: ColorScheme) {
                                         stringResource(
                                             when {
                                                 UiState.updateManagerStarted -> Res.string.updates_installing_title
-                                                UiState.isDownloadingUpdate -> Res.string.update_downloading_manager
+                                                UiState.isDownloadingUpdate -> Res.string.update_downloading_installer
                                                 UiState.updateDownloadError != null -> Res.string.updates_retry
                                                 UiState.canInstallUpdate -> Res.string.updates_install
                                                 else -> Res.string.action_download

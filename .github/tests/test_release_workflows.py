@@ -91,7 +91,7 @@ class ReleaseWorkflowsTest(unittest.TestCase):
             'nyawitmusic-desktop-linux-x64-jvm-14.0.0.AppImage',
             'nyawitmusic-desktop-macos-arm64-14.0.0.dmg',
             'nyawitmusic-desktop-macos-x64-14.0.0.dmg',
-            'NyawitMusic-14.0.0-windows-x64-installer.exe',
+            'NyawitMusic-14.0.0-windows-x64.msi',
         ]
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'release-assets'

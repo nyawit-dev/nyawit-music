@@ -1,9 +1,11 @@
 ---v14.1.2
 # Upstream sync
-Metrolist 14.1.2 merges 15 upstream commits after 14.1.1, including the desktop stacked layout, library downloaded/liked filters, whole-song caching, and playback startup and navigation fixes.
+Nyawit Music 14.1.2 merges upstream changes after 14.1.1, including the desktop stacked layout, library downloaded/liked filters, whole-song caching, and playback startup and navigation fixes. The Windows installer now comes from Compose/KMP packaging instead of a separate manager.
 
 ## Changes
-- Merged upstream main while keeping Nyawit branding, the Nyawit Music Windows installer and the in-app updater
+- Merged upstream main while keeping Nyawit branding and the in-app updater
+- Replaced the custom Windows manager installer with the Compose/KMP MSI and kept the portable ZIP
+- Updated the in-app updater to verify and run the MSI, and pointed update checks at this repository
 - Restored desktop stacked layout and play/pause stability
 - Added downloaded and liked filters to the library
 - Enabled whole-song caching by default

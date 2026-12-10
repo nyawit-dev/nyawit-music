@@ -10,11 +10,11 @@ Desktop CI packages use the [FFmpeg Actions cache](build-performance.md#ffmpeg-c
 
 ```sh
 mkdir -p build
-gh release view "$tag" --repo MetrolistGroup/Metrolist \
+gh release view "$tag" --repo nyawit-dev/nyawit-music \
   --json tagName,isDraft,isPrerelease,url,publishedAt,body,assets > build/release.json
-gh release download "$tag" --repo MetrolistGroup/Metrolist \
+gh release download "$tag" --repo nyawit-dev/nyawit-music \
   --dir build/distribution-assets --pattern SHA256SUMS \
-  --pattern 'nyawitmusic-installer-windows-*.exe' \
+  --pattern 'NyawitMusic-*-windows-x64.msi' \
   --pattern 'nyawitmusic-desktop-linux-*.AppImage' \
   --pattern 'nyawitmusic-desktop-macos-*.dmg'
 python3 scripts/generate_distribution.py \
@@ -26,7 +26,7 @@ The workflow keeps `distribution-recipes` for 30 days. Cleanup removes only inte
 
 ## WinGet
 
-`packaging/winget/` defines version, locale and installer manifests under `manifests/m/MetrolistGroup/Metrolist/VERSION/`. WinGet uses the release-bound MetrolistManager executable, not the portable ZIP. Its silent options and per-user uninstall identity must match that pinned manager.
+`packaging/winget/` defines version, locale and installer manifests. WinGet installs the Compose/KMP-generated MSI with `msiexec` switches and the stable product code from the desktop Gradle configuration. The MSI registers the per-user uninstall entry, so no separate update manager is needed.
 
 Run `winget validate --manifest PATH` on Windows, then test clean install, upgrade and uninstall before submission. Do not request elevation or purge user data.
 

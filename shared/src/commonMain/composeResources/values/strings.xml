@@ -4530,6 +4530,8 @@
     <!-- Translators: Imperative action label for update settings in the app updates. -->
     <!-- Translators: Progress or status message for downloading manager in the app updates. -->
     <string name="update_downloading_manager">Downloading update manager</string>
+    <!-- Translators: Progress message shown while the Windows installer is downloaded for an in-app update. -->
+    <string name="update_downloading_installer">Downloading installer</string>
     <!-- Translators: Error message about update in the app updates. -->
     <string name="update_failed">Update failed</string>
     <!-- Translators: Imperative action label for available in the app updates. -->
@@ -4836,6 +4838,8 @@
     <!-- Translators: Heading for liked song in the desktop app. -->
     <!-- Translators: Error message about could not download update manager in the desktop app. -->
     <string name="could_not_download_update_manager">Could not download the update manager</string>
+    <!-- Translators: Error shown when the Windows installer could not be downloaded for an in-app update. -->
+    <string name="could_not_download_installer">Could not download the installer</string>
     <!-- Translators: Label for not published stable in the app updates. -->
     <string name="update_not_published_stable">The selected update is not a published stable release</string>
     <!-- Translators: Progress or status message for fetching stream in the download and cache management. %1$s is the media title. -->

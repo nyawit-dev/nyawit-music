@@ -11,7 +11,7 @@ PLATFORMS = ("android", "desktop", "repository")
 ALL_CHECKS = PLATFORMS
 WORKFLOWS = {
     "android": ("build-android.yml", "reusable-android-build.yml"),
-    "desktop": ("build-desktop-native.yml", "build-desktop.yml", "build-ffmpeg-cache.yml", "reusable-desktop-", "reusable-windows-manager.yml"),
+    "desktop": ("build-desktop-native.yml", "build-desktop.yml", "build-ffmpeg-cache.yml", "reusable-desktop-"),
     "repository": ("verify-repository-checks.yml", "verify-aur-package.yml"),
 }
 

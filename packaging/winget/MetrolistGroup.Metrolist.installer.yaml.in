@@ -1,22 +1,21 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 PackageIdentifier: MetrolistGroup.Metrolist
 PackageVersion: '@VERSION@'
-InstallerType: exe
+InstallerType: msi
 Scope: user
 InstallModes:
   - interactive
   - silent
 InstallerSwitches:
-  Silent: --silent
-  SilentWithProgress: --silent
-  Custom: --launch=false
+  Silent: /qn /norestart
+  SilentWithProgress: /qb /norestart
 UpgradeBehavior: install
 Protocols:
   - metrolist
 AppsAndFeaturesEntries:
-  - DisplayName: Metrolist Desktop
-    Publisher: MetrolistGroup
-    ProductCode: Metrolist
+  - DisplayName: Nyawit Music
+    Publisher: Nyawit Dev
+    ProductCode: '{692A19C2-2582-4E47-B2DD-449C12874A2F}'
 Installers:
   - Architecture: x64
     InstallerUrl: '@WINDOWS_URL@'

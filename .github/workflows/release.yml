@@ -111,121 +111,94 @@ jobs:
     secrets:
       GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
-  windows-installer:
-    name: Windows installer x64
-    needs: [prepare, windows-jvm]
+  windows-msi:
+    name: Windows x64 MSI
+    needs: prepare
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
       - name: Check out Nyawit Music
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          submodules: recursive
           persist-credentials: false
 
-      - name: Check out pinned NyawitManager fork
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Prepare desktop FFmpeg
+        uses: ./.github/actions/desktop-ffmpeg
         with:
-          repository: nyawit-dev/MetrolistManager
-          ref: f16a6fd6e1dc950255f29a8e5f94a9890767d822
-          path: manager-source
-          persist-credentials: false
+          platform: windows-x86_64
 
-      - name: Download portable artifact
-        if: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      - name: Prepare CI Gradle
+        uses: ./.github/actions/prepare-ci-gradle
         with:
-          name: release-jvm-desktop-windows
-          path: release-input
+          cache-scope: desktop-windows-msi
+          java-distribution: temurin
+          persist-configuration-cache: 'false'
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
-      - name: Locate portable payload
-        if: true
-        shell: pwsh
-        run: |
-          # JVM and native packages name their ZIPs differently.
-          $zips = @(Get-ChildItem release-input -Filter *.zip)
-          if ($zips.Count -ne 1) { throw "Expected one portable ZIP, found $($zips.Count)" }
-          "PORTABLE_PAYLOAD=$($zips[0].FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Generate installer icons
+        uses: ./.github/actions/generate-icons
 
-      - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
-          go-version-file: manager-source/go.mod
-          cache-dependency-path: manager-source/go.sum
+          global-json-file: metro-wv2-helper/global.json
 
-      - name: Generate release-bound manager config
+      - name: Build Windows login helper
+        shell: pwsh
+        working-directory: metro-wv2-helper
+        run: |
+          $output = "../desktopApp/src/desktopMain/resources/windows"
+          dotnet publish "metro-wv2-helper.csproj" --configuration Release --runtime win-x64 --self-contained true --output $output -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -p:PublishReadyToRun=true
+          if ($LASTEXITCODE -ne 0) { throw "Windows login helper build failed with exit code $LASTEXITCODE" }
+
+      - name: Ensure WiX Toolset for MSI packaging
+        shell: pwsh
+        run: |
+          if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue)) {
+            choco install wixtoolset --version 3.14.1 -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "WiX Toolset installation failed" }
+            Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
+            refreshenv
+          }
+          $wix = Get-ChildItem 'C:\Program Files (x86)\WiX Toolset v3.*\bin' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($null -ne $wix) { "$($wix.FullName)" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8 }
+          candle.exe -? | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "WiX Toolset is not available" }
+
+      - name: Build Windows MSI
+        shell: bash
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+          LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
+          LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
+        run: |
+          set -euo pipefail
+          ./gradlew :desktopApp:packageReleaseMsi \
+            -Pmetrolist.debug=false \
+            -Pmetrolist.verifyPackaging=false \
+            --no-daemon \
+            --no-configuration-cache
+
+      - name: Upload Windows MSI artifact
         shell: pwsh
         env:
           APP_VERSION: ${{ needs.prepare.outputs.version }}
         run: |
-          $config = @"
-          package buildconfig
+          $msi = @(Get-ChildItem desktopApp/build/compose/binaries/main-release -Filter *.msi -Recurse)
+          if ($msi.Count -ne 1) { throw "Expected one MSI, found $($msi.Count)" }
+          New-Item -ItemType Directory -Force release-windows-msi | Out-Null
+          Copy-Item $msi[0].FullName "release-windows-msi/NyawitMusic-$env:APP_VERSION-windows-x64.msi"
 
-          const (
-              TargetVersion = "$env:APP_VERSION"
-              ReleaseTag = "v$env:APP_VERSION"
-              DesktopAssetName = "NyawitMusic-Desktop-windows.zip"
-              RepositoryOwner = "nyawit-dev"
-              RepositoryName = "nyawit-music"
-              AppDisplayName = "Nyawit Music"
-              AppShortcutName = "Nyawit Music"
-          )
-          "@
-          Set-Content -Path "manager-source/internal/buildconfig/config.go" -Value $config -Encoding utf8
-
-      - name: Test manager
-        if: true
-        working-directory: manager-source
-        shell: pwsh
-        run: |
-          go test ./...
-          go vet ./...
-
-      - name: Validate portable payload
-        if: true
-        working-directory: manager-source
-        shell: pwsh
-        env:
-          APP_VERSION: ${{ needs.prepare.outputs.version }}
-        run: go run ./cmd/validate-payload "$env:PORTABLE_PAYLOAD" "$env:APP_VERSION"
-
-      - name: Embed Windows resources
-        working-directory: manager-source
-        shell: pwsh
-        run: >-
-          go run github.com/akavel/rsrc@v0.10.2
-          -arch amd64
-          -manifest MetrolistManager.exe.manifest
-          -ico ../desktopApp/src/desktopMain/resources/logo.ico
-          -o rsrc_windows_amd64.syso
-
-      - name: Build manager
-        working-directory: manager-source
-        shell: pwsh
-        env:
-          APP_VERSION: ${{ needs.prepare.outputs.version }}
-        run: |
-          New-Item -ItemType Directory -Force -Path dist | Out-Null
-          go build -trimpath -ldflags "-s -w -H=windowsgui" -o "dist/nyawitmusic-installer-windows-x64-$env:APP_VERSION.exe" .
-
-      - name: Install, repair and uninstall end to end
-        if: true
-        working-directory: manager-source
-        shell: pwsh
-        env:
-          APP_VERSION: ${{ needs.prepare.outputs.version }}
-        run: |
-          $env:METROLIST_MANAGER_E2E_BINARY = (Resolve-Path "dist/nyawitmusic-installer-windows-x64-$env:APP_VERSION.exe").Path
-          $env:METROLIST_MANAGER_E2E_PAYLOAD = $env:PORTABLE_PAYLOAD
-          $env:METROLIST_MANAGER_E2E_VERSION = $env:APP_VERSION
-          go test -run TestEndToEndInstallUpdateAndUninstall -count=1 -v .
-
-      - name: Upload manager artifact
+      - name: Upload MSI artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: release-windows-manager
-          path: manager-source/dist/nyawitmusic-installer-windows-x64-${{ needs.prepare.outputs.version }}.exe
+          name: release-windows-msi
+          path: release-windows-msi/*.msi
           if-no-files-found: error
           retention-days: 4
 
@@ -266,7 +239,7 @@ jobs:
       - prepare
       - android
       - windows-jvm
-      - windows-installer
+      - windows-msi
       - linux-jvm
       - macos
     runs-on: ubuntu-latest
@@ -289,19 +262,6 @@ jobs:
           pattern: release-*
           path: release-assets
           merge-multiple: true
-
-      - name: Brand Windows installer asset
-        shell: bash
-        env:
-          APP_VERSION: ${{ needs.prepare.outputs.version }}
-        run: |
-          set -euo pipefail
-          src="release-assets/nyawitmusic-installer-windows-x64-${APP_VERSION}.exe"
-          if [ ! -f "$src" ]; then
-            echo "Missing Windows installer exe; assets:"; ls -l release-assets || true
-            exit 1
-          fi
-          mv "$src" "release-assets/NyawitMusic-${APP_VERSION}-windows-x64-installer.exe"
 
       - name: Brand Windows portable asset
         shell: bash
@@ -327,7 +287,7 @@ jobs:
             "release-assets/nyawitmusic-desktop-linux-x64-jvm-${APP_VERSION}.AppImage"
             "release-assets/nyawitmusic-desktop-macos-arm64-${APP_VERSION}.dmg"
             "release-assets/nyawitmusic-desktop-macos-x64-${APP_VERSION}.dmg"
-            "release-assets/NyawitMusic-${APP_VERSION}-windows-x64-installer.exe"
+            "release-assets/NyawitMusic-${APP_VERSION}-windows-x64.msi"
           )
           for file in "${expected[@]}"; do
             test -f "$file" || { echo "Missing release asset: $file" >&2; exit 1; }
@@ -407,7 +367,7 @@ jobs:
       - prepare
       - android
       - windows-jvm
-      - windows-installer
+      - windows-msi
       - linux-jvm
       - macos
       - publish

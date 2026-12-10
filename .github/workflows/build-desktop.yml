@@ -8,11 +8,6 @@ on:
         required: false
         default: false
         type: boolean
-      windows-manager:
-        description: Build and test the Windows installer against the native portable package
-        required: false
-        default: false
-        type: boolean
 
 concurrency:
   group: desktop-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -39,7 +34,7 @@ jobs:
 
   macos:
     name: macOS packages
-    if: github.event_name == 'workflow_dispatch' && !inputs.windows-manager
+    if: github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/reusable-desktop-macos.yml
     permissions:
       contents: read
@@ -57,7 +52,7 @@ jobs:
 
   windows:
     name: Windows package
-    if: github.event_name == 'workflow_dispatch' && inputs.windows-manager
+    if: github.event_name == 'workflow_dispatch'
     # Stable releases install the native x64 package, so the installer test uses it too.
     uses: ./.github/workflows/reusable-desktop-native.yml
     permissions:
@@ -70,17 +65,6 @@ jobs:
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
       LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
       LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
-
-  windows-manager:
-    name: Verify Windows installer
-    if: github.event_name == 'workflow_dispatch' && inputs.windows-manager
-    needs: [changes, windows]
-    uses: ./.github/workflows/reusable-windows-manager.yml
-    permissions:
-      contents: read
-    with:
-      version: ${{ needs.changes.outputs.version }}
-      portable-artifact: desktop-windows
 
   build:
     needs: changes

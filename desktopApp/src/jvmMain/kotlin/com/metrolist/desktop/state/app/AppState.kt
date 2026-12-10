@@ -22,7 +22,7 @@ import com.metrolist.shared.api.artwork.DirectCanvasProvider
 import com.metrolist.shared.discord.DiscordRpcManager
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.copied
-import com.metrolist.shared.generated.resources.could_not_download_update_manager
+import com.metrolist.shared.generated.resources.could_not_download_installer
 import com.metrolist.shared.generated.resources.update_failed
 import com.metrolist.shared.generated.resources.updates_available_title
 import com.metrolist.shared.generated.resources.updates_title
@@ -215,7 +215,7 @@ object AppState {
                             onSuccess = {},
                             onFailure = {
                                 AppLogger.warning("Updates", "Update manager download failed", it)
-                                UiState.updateDownloadError = getString(Res.string.could_not_download_update_manager)
+                                UiState.updateDownloadError = getString(Res.string.could_not_download_installer)
                             },
                         )
                 } finally {

@@ -17,10 +17,10 @@ Release callers pass `run-verification: false` only after the gate passes. `-Pme
 | Desktop JVM tests and Windows login-completion tests | Linux desktop verification and manual Windows packages |
 | Packaged launch smoke tests | Manual Linux, Windows and macOS packages |
 | iOS simulator backend tests | iOS verification and manual IPA builds |
-| Windows manager tests and payload installation | `build-desktop.yml` with `windows-manager=true` |
+| Windows portable package verification | `build-desktop.yml` manual dispatch |
 | Shared JAR integrity checks | Linux verification; manual packaging also checks final distributables |
 
-Packaging jobs always keep the macOS architecture inspection, APK signature checks, archive existence and version checks, provenance, Sentry uploads, staging and publication. The stable Windows manager installer builds in parallel with portable packaging.
+Packaging jobs always keep the macOS architecture inspection, APK signature checks, archive existence and version checks, provenance, Sentry uploads, staging and publication. The stable Windows MSI builds from the Compose/KMP packaging task in parallel with portable packaging.
 
 ## Caches
 

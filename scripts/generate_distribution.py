@@ -12,12 +12,12 @@ import shutil
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "MetrolistGroup/Metrolist"
+REPOSITORY = "nyawit-dev/nyawit-music"
 
 
 def release_assets(version):
     return {
-        "WINDOWS": f"nyawitmusic-installer-windows-x64-{version}.exe",
+        "WINDOWS": f"NyawitMusic-{version}-windows-x64.msi",
         "MACOS_ARM64": f"nyawitmusic-desktop-macos-arm64-{version}.dmg",
         "MACOS_X64": f"nyawitmusic-desktop-macos-x64-{version}.dmg",
         "LINUX_X64": f"nyawitmusic-desktop-linux-x64-{version}.AppImage",

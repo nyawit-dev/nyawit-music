@@ -15,8 +15,6 @@ import com.metrolist.shared.update.ReleaseVersion
 import com.metrolist.shared.update.checkNightly
 import com.metrolist.shared.update.followsNightlyUpdates
 import com.metrolist.shared.utils.OsUtil
-import com.sun.jna.platform.win32.Advapi32Util
-import com.sun.jna.platform.win32.WinReg
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -39,10 +37,9 @@ import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 
 object DesktopUpdateManager {
-    private const val API_BASE = "https://api.github.com/repos/MetrolistGroup/Metrolist"
+    private const val API_BASE = "https://api.github.com/repos/nyawit-dev/nyawit-music"
     internal const val RELEASES_URL = "$API_BASE/releases?per_page=50"
-    private const val REGISTRY_PATH = "Software\\Metrolist\\Desktop"
-    private const val MAX_MANAGER_BYTES = 128L * 1024 * 1024
+    private const val MAX_INSTALLER_BYTES = 512L * 1024 * 1024
 
     private val client = sharedOkHttpClient
     private val json = Json { ignoreUnknownKeys = true }
@@ -144,32 +141,29 @@ object DesktopUpdateManager {
         withContext(Dispatchers.IO) {
             mutableDownloadProgress.value = null
             runCatching {
-                val root = checkNotNull(installationRoot()) { "Metrolist installation was not found" }.root
+                val root = checkNotNull(installationRoot()) { "Nyawit Music installation was not found" }.root
                 val release = getRelease("$API_BASE/releases/tags/v$version")
                 val errorMsg = getString(Res.string.update_not_published_stable)
                 check(release.tagName == "v$version" && release.canInstall(registeredInstallation = true)) { errorMsg }
-                val expectedNames =
-                    listOf(
-                        "nyawitmusic-installer-windows-x64-$version.exe",
-                        "NyawitMusic-$version-windows-x64-installer.exe",
-                    )
-                val installerError = "Release v$version does not contain a Windows installer"
+                val installerName = "NyawitMusic-$version-windows-x64.msi"
                 val asset =
-                    checkNotNull(release.assets.firstOrNull { it.name in expectedNames }) { installerError }
-                check(asset.state == "uploaded") { "The update manager is not ready" }
-                check(asset.size in 1..MAX_MANAGER_BYTES) { "The update manager has an invalid size" }
+                    checkNotNull(release.assets.firstOrNull { it.name == installerName }) {
+                        "Release v$version does not contain a Windows installer"
+                    }
+                check(asset.state == "uploaded") { "The Windows installer is not ready" }
+                check(asset.size in 1..MAX_INSTALLER_BYTES) { "The Windows installer has an invalid size" }
                 val expectedDigest = parseGitHubSHA256(asset.digest)
 
-                val managerDirectory = root.resolve("manager")
-                Files.createDirectories(managerDirectory)
-                val partial = managerDirectory.resolve("MetrolistManager.new.exe")
-                val destination = managerDirectory.resolve("MetrolistManager.exe")
+                val updatesDirectory = root.resolve("updates")
+                Files.createDirectories(updatesDirectory)
+                val partial = updatesDirectory.resolve("$installerName.part")
+                val installer = updatesDirectory.resolve(installerName)
                 Files.deleteIfExists(partial)
                 try {
                     download(asset, partial, expectedDigest)
                     Files.move(
                         partial,
-                        destination,
+                        installer,
                         StandardCopyOption.ATOMIC_MOVE,
                         StandardCopyOption.REPLACE_EXISTING,
                     )
@@ -180,11 +174,12 @@ object DesktopUpdateManager {
                 currentCoroutineContext().ensureActive()
                 withContext(NonCancellable) {
                     ProcessBuilder(
-                        destination.toString(),
-                        "update",
-                        "--pid",
-                        ProcessHandle.current().pid().toString(),
-                    ).directory(managerDirectory.toFile()).start()
+                        "msiexec",
+                        "/i",
+                        installer.toString(),
+                        "/qb",
+                        "/norestart",
+                    ).directory(root.toFile()).start()
                     onLaunched()
                 }
                 Unit
@@ -201,7 +196,7 @@ object DesktopUpdateManager {
                 .url(url)
                 .header("Accept", "application/vnd.github+json")
                 .header("X-GitHub-Api-Version", "2026-03-10")
-                .header("User-Agent", "Metrolist-Desktop/${BuildConfig.APP_VERSION}")
+                .header("User-Agent", "NyawitMusic-Desktop/${BuildConfig.APP_VERSION}")
                 .build()
         return client.newCall(request).execute().use { response ->
             check(response.isSuccessful) { "GitHub returned ${response.code}" }
@@ -218,16 +213,16 @@ object DesktopUpdateManager {
             Request
                 .Builder()
                 .url(asset.downloadUrl)
-                .header("User-Agent", "Metrolist-Desktop/${BuildConfig.APP_VERSION}")
+                .header("User-Agent", "NyawitMusic-Desktop/${BuildConfig.APP_VERSION}")
                 .build()
         val call = client.newCall(request)
         activeDownload = call
         try {
             currentCoroutineContext().ensureActive()
             call.execute().use { response ->
-                check(response.isSuccessful) { "Manager download returned ${response.code}" }
+                check(response.isSuccessful) { "Installer download returned ${response.code}" }
                 val body = checkNotNull(response.body)
-                check(body.contentLength() < 0 || body.contentLength() == asset.size) { "Manager download size mismatch" }
+                check(body.contentLength() < 0 || body.contentLength() == asset.size) { "Installer download size mismatch" }
                 body.byteStream().buffered().use { input ->
                     Files.newOutputStream(destination).buffered().use { output ->
                         copyVerifiedUpdate(input, output, asset.size, expectedDigest) { mutableDownloadProgress.value = it }
@@ -242,51 +237,22 @@ object DesktopUpdateManager {
     private fun installationRoot(): DesktopInstallation? =
         runCatching {
             if (!OsUtil.isWindows) return null
-            if (!Advapi32Util.registryKeyExists(WinReg.HKEY_CURRENT_USER, REGISTRY_PATH)) return null
-            val root =
-                Path.of(
-                    Advapi32Util.registryGetStringValue(
-                        WinReg.HKEY_CURRENT_USER,
-                        REGISTRY_PATH,
-                        "InstallLocation",
-                    ),
-                )
-            val registeredVersion =
-                Advapi32Util.registryGetStringValue(
-                    WinReg.HKEY_CURRENT_USER,
-                    REGISTRY_PATH,
-                    "Version",
-                )
-            val marker = json.decodeFromString<DesktopInstallMarker>(Files.readString(root.resolve("manager/install.json")))
-            check(marker.schema == 1 && marker.appId == "com.metrolist.desktop" && marker.version == registeredVersion) {
-                "Metrolist installation metadata is invalid"
-            }
-            val launcher = root.resolve("app/${marker.launcher}")
-            check(Files.isRegularFile(launcher)) { "Metrolist installation is incomplete" }
-            check(
-                isRunningRegisteredDesktop(
-                    root,
-                    marker.launcher,
-                    ProcessHandle
-                        .current()
-                        .info()
-                        .command()
-                        .orElse(null),
-                ),
-            ) {
-                "The running application is not the registered installation"
-            }
-            DesktopInstallation(root, registeredVersion)
+            val command =
+                ProcessHandle
+                    .current()
+                    .info()
+                    .command()
+                    .orElse(null) ?: return null
+            val executable = Path.of(command)
+            // Only an MSI installation runs from <root>/app; a portable ZIP keeps its launcher at the archive root.
+            if (executable.fileName?.toString() != "NyawitMusic.exe") return null
+            val appDirectory = executable.parent ?: return null
+            if (appDirectory.fileName?.toString() != "app") return null
+            val root = appDirectory.parent ?: return null
+            check(Files.isRegularFile(appDirectory.resolve("NyawitMusic.exe"))) { "Nyawit Music installation is incomplete" }
+            DesktopInstallation(root, BuildConfig.APP_VERSION)
         }.getOrNull()
 }
-
-@Serializable
-private data class DesktopInstallMarker(
-    val schema: Int,
-    val appId: String,
-    val version: String,
-    val launcher: String = "Metrolist.exe",
-)
 
 @Serializable
 data class GitHubDesktopRelease(
@@ -317,13 +283,10 @@ data class GitHubDesktopRelease(
             }
     val installer: GitHubDesktopAsset?
         get() =
-            assets.firstOrNull {
-                it.name == "nyawitmusic-installer-windows-x64-$version.exe" ||
-                    it.name == "NyawitMusic-$version-windows-x64-installer.exe"
-            }
+            assets.firstOrNull { it.name == "NyawitMusic-$version-windows-x64.msi" }
     val url: String get() =
         nightlyAsset?.takeIf { isNightly }?.downloadUrl
-            ?: "https://github.com/MetrolistGroup/Metrolist/releases/tag/$tagName"
+            ?: "https://github.com/nyawit-dev/nyawit-music/releases/tag/$tagName"
 
     internal fun canInstall(registeredInstallation: Boolean): Boolean =
         registeredInstallation && !draft && !prerelease && ReleaseVersion.parse(version)?.prerelease?.isEmpty() == true
@@ -360,12 +323,6 @@ private data class DesktopInstallation(
     val version: String,
 )
 
-internal fun isRunningRegisteredDesktop(
-    root: Path,
-    launcher: String,
-    command: String?,
-): Boolean = command != null && runCatching { Files.isSameFile(root.resolve("app/$launcher"), Path.of(command)) }.getOrDefault(false)
-
 internal suspend fun copyVerifiedUpdate(
     input: InputStream,
     output: OutputStream,
@@ -382,15 +339,15 @@ internal suspend fun copyVerifiedUpdate(
         currentCoroutineContext().ensureActive()
         val count = input.read(buffer)
         if (count < 0) break
-        check(downloaded + count <= expectedSize) { "Manager download exceeded its expected size" }
+        check(downloaded + count <= expectedSize) { "Installer download exceeded its expected size" }
         output.write(buffer, 0, count)
         digest.update(buffer, 0, count)
         downloaded += count
         onProgress(((downloaded * 100) / expectedSize).toInt())
     }
     currentCoroutineContext().ensureActive()
-    check(downloaded == expectedSize) { "Manager download was incomplete" }
-    check(MessageDigest.isEqual(digest.digest(), expectedDigest)) { "Manager SHA-256 verification failed" }
+    check(downloaded == expectedSize) { "Installer download was incomplete" }
+    check(MessageDigest.isEqual(digest.digest(), expectedDigest)) { "Installer SHA-256 verification failed" }
 }
 
 internal fun desktopUpdateCheckIsDue(

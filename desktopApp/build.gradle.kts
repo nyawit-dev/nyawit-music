@@ -858,6 +858,8 @@ compose.desktop {
 
             windows {
                 iconFile.set(project.file("src/desktopMain/resources/logo.ico"))
+                // Stable across releases so a newer MSI upgrades an existing installation instead of side-loading.
+                upgradeUuid = "692A19C2-2582-4E47-B2DD-449C12874A2F"
             }
             linux {
                 iconFile.set(project.file("src/desktopMain/resources/logo.png"))
