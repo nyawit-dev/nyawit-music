@@ -45,8 +45,9 @@ class DistributionTest(unittest.TestCase):
     def test_rendered_recipes_use_verified_assets_and_actual_notes(self):
         self.generate()
         installer = next((self.output / 'winget').rglob('*.installer.yaml')).read_text()
-        self.assertIn('Silent: --silent\n', installer)
-        self.assertIn('Custom: --launch=false', installer)
+        self.assertIn('InstallerType: msi\n', installer)
+        self.assertIn('Silent: /qn /norestart\n', installer)
+        self.assertNotIn('Custom: --launch=false', installer)
         self.assertIn('NyawitMusic-14.0.0-windows-x64.msi', installer)
         self.assertNotIn('NyawitMusic-Desktop-windows.zip', installer)
         data = json.loads((self.output / 'nix/packaging/release.json').read_text())
