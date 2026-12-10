@@ -1,0 +1,105 @@
+name: Nyawit Music Build Windows MSI
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version embedded in the MSI name; must equal appVersion in gradle.properties
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-msi-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Windows x64 MSI
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out Nyawit Music
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Prepare desktop FFmpeg
+        uses: ./.github/actions/desktop-ffmpeg
+        with:
+          platform: windows-x86_64
+
+      - name: Prepare CI Gradle
+        uses: ./.github/actions/prepare-ci-gradle
+        with:
+          cache-scope: desktop-windows-msi
+          java-distribution: temurin
+          persist-configuration-cache: 'false'
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Generate installer icons
+        uses: ./.github/actions/generate-icons
+
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: metro-wv2-helper/global.json
+
+      - name: Build Windows login helper
+        shell: pwsh
+        working-directory: metro-wv2-helper
+        run: |
+          $output = "../desktopApp/src/desktopMain/resources/windows"
+          dotnet publish "metro-wv2-helper.csproj" --configuration Release --runtime win-x64 --self-contained true --output $output -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -p:PublishReadyToRun=true
+          if ($LASTEXITCODE -ne 0) { throw "Windows login helper build failed with exit code $LASTEXITCODE" }
+
+      - name: Ensure WiX Toolset for MSI packaging
+        shell: pwsh
+        run: |
+          if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue)) {
+            choco install wixtoolset --version 3.14.1 -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "WiX Toolset installation failed" }
+            Import-Module "$env:ChocolateyInstall\helpers\chocolateyProfile.psm1"
+            refreshenv
+          }
+          $wix = Get-ChildItem 'C:\Program Files (x86)\WiX Toolset v3.*\bin' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($null -ne $wix) { "$($wix.FullName)" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8 }
+          candle.exe -? | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "WiX Toolset is not available" }
+
+      - name: Build Windows MSI
+        shell: bash
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+          LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
+          LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
+        run: |
+          set -euo pipefail
+          ./gradlew :desktopApp:packageReleaseMsi \
+            -Pmetrolist.debug=false \
+            -Pmetrolist.verifyPackaging=false \
+            --no-daemon \
+            --no-configuration-cache
+
+      - name: Collect MSI
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          $msi = @(Get-ChildItem desktopApp/build/compose/binaries/main-release -Filter *.msi -Recurse)
+          if ($msi.Count -ne 1) { throw "Expected one MSI, found $($msi.Count)" }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item $msi[0].FullName "dist/NyawitMusic-$env:VERSION-windows-x64.msi"
+
+      - name: Upload MSI artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-windows-msi
+          path: dist/*.msi
+          if-no-files-found: error
+          retention-days: 4

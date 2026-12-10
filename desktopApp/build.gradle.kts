@@ -860,6 +860,11 @@ compose.desktop {
                 iconFile.set(project.file("src/desktopMain/resources/logo.ico"))
                 // Stable across releases so a newer MSI upgrades an existing installation instead of side-loading.
                 upgradeUuid = "692A19C2-2582-4E47-B2DD-449C12874A2F"
+                // The default Compose MSI has no Start Menu or desktop entry, which makes the app hard to find.
+                perUserInstall = true
+                menu = true
+                menuGroup = "Nyawit Music"
+                shortcut = true
             }
             linux {
                 iconFile.set(project.file("src/desktopMain/resources/logo.png"))
