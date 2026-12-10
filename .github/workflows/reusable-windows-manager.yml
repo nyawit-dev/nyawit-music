@@ -1,6 +1,16 @@
 name: Nyawit Music Windows manager
 
 on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version embedded in the installer
+        required: true
+        type: string
+      run-verification:
+        description: Run installer tests against the packaged ZIP
+        default: false
+        type: boolean
   workflow_call:
     inputs:
       version:
