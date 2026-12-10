@@ -366,9 +366,74 @@ kotlin {
 val sidecarChecksumResourcesDir = layout.buildDirectory.dir("sidecar-checksum-resources")
 val nativeResourcesDir = layout.buildDirectory.dir("native-resources")
 
+val windowsLoginHelperDir = rootProject.layout.projectDirectory.dir("metro-wv2-helper")
+val windowsLoginHelperOutput = layout.projectDirectory.dir("src/desktopMain/resources/windows")
+val windowsLoginHelperExe = windowsLoginHelperOutput.file("metro-wv2-helper.exe")
+val windowsHelperArch = if (isArm64) "arm64" else "x64"
+val rebuildWindowsLoginHelper =
+    providers
+        .gradleProperty("metrolist.rebuildWindowsLoginHelper")
+        .map(String::toBooleanStrict)
+        .getOrElse(false)
+
+private class WindowsLoginHelperMissingOrForcedSpec(
+    private val forceRebuild: Boolean,
+    private val helperExePath: String,
+) : org.gradle.api.specs.Spec<Task> {
+    override fun isSatisfiedBy(element: Task): Boolean = forceRebuild || !File(helperExePath).isFile
+}
+
+val buildWindowsLoginHelper =
+    if (platform == "win" && windowsLoginHelperDir.file("metro-wv2-helper.csproj").asFile.isFile) {
+        val helperDirFile = windowsLoginHelperDir.asFile
+        val helperOutPath = windowsLoginHelperOutput.asFile.absolutePath
+        val forceRebuild = rebuildWindowsLoginHelper
+        val helperExePath = windowsLoginHelperExe.asFile.absolutePath
+        val dotnetExe =
+            sequenceOf(
+                "${System.getenv("ProgramFiles") ?: "C:\\Program Files"}\\dotnet\\dotnet.exe",
+                "dotnet",
+            ).firstOrNull { candidate -> candidate == "dotnet" || File(candidate).isFile } ?: "dotnet"
+        tasks.register<Exec>("buildWindowsLoginHelper") {
+            group = "build"
+            description = "Builds metro-wv2-helper.exe for Windows desktop login."
+            inputs
+                .files(
+                    windowsLoginHelperDir.asFileTree.matching {
+                        exclude("bin/**", "obj/**", "tests/**")
+                    },
+                ).withPathSensitivity(PathSensitivity.RELATIVE)
+            outputs.file(windowsLoginHelperExe)
+            onlyIf(WindowsLoginHelperMissingOrForcedSpec(forceRebuild, helperExePath))
+            workingDir(helperDirFile)
+            commandLine(
+                dotnetExe,
+                "publish",
+                "metro-wv2-helper.csproj",
+                "--configuration",
+                "Release",
+                "--runtime",
+                "win-$windowsHelperArch",
+                "--self-contained",
+                "true",
+                "--output",
+                helperOutPath,
+                "-p:PublishSingleFile=true",
+                "-p:IncludeNativeLibrariesForSelfExtract=true",
+                "-p:DebugType=None",
+                "-p:DebugSymbols=false",
+                "-p:PublishReadyToRun=true",
+                "-p:AllowedReferenceRelatedFileExtensions=none",
+            )
+        }
+    } else {
+        null
+    }
+
 // buildSrc outputs are ephemeral on CI and invalidate the configuration cache.
 val generateSidecarChecksums =
     tasks.register("generateSidecarChecksums") {
+        buildWindowsLoginHelper?.let { dependsOn(it) }
         val sidecars =
             listOf(
                 Triple("linux/bgutil-ytdlp-pot-provider-rs", "linux", "bgutil-ytdlp-pot-provider-rs.sha256"),
@@ -428,6 +493,7 @@ val desktopJavaLauncher =
     }
 
 tasks.withType<JavaExec>().configureEach {
+    buildWindowsLoginHelper?.let { dependsOn(it) }
     javaLauncher.set(desktopJavaLauncher)
     val rootProjectDir = layout.projectDirectory.asFile.parentFile ?: rootDir
     workingDir = rootProjectDir

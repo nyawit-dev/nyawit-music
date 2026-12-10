@@ -80,6 +80,21 @@ jobs:
         shell: bash
         run: chmod +x gradlew
       - uses: ./.github/actions/generate-icons
+      - name: Set up .NET 10 SDK
+        if: matrix.name == 'windows'
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: metro-wv2-helper/global.json
+      - name: Build Windows login helper
+        if: matrix.name == 'windows'
+        shell: pwsh
+        working-directory: metro-wv2-helper
+        run: |
+          $output = "../desktopApp/src/desktopMain/resources/windows"
+          dotnet publish "metro-wv2-helper.csproj" --configuration Release --runtime win-x64 --self-contained true --output $output -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -p:PublishReadyToRun=true
+          if ($LASTEXITCODE -ne 0) { throw "Windows login helper build failed with exit code $LASTEXITCODE" }
+          $helper = Join-Path $output "metro-wv2-helper.exe"
+          if (-not (Test-Path $helper -PathType Leaf)) { throw "Windows login helper was not produced at $helper" }
       - name: Build Linux deb and AppImage
         if: matrix.name == 'linux'
         shell: bash

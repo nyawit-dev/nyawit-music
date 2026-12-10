@@ -3,8 +3,40 @@ package com.metrolist.desktop.auth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import java.io.File
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+
+private object WindowsLoginHelperAnchor
+
+internal fun resolveWindowsLoginHelper(): File {
+    val helperName = "metro-wv2-helper.exe"
+    val candidates =
+        buildList {
+            System.getProperty("compose.application.resources.dir")?.let(::File)?.let { dir ->
+                add(File(dir, "windows/$helperName"))
+                add(File(dir, helperName))
+            }
+            val appDir =
+                runCatching {
+                    File(
+                        WindowsLoginHelperAnchor::class.java.protectionDomain.codeSource.location
+                            .toURI(),
+                    ).parentFile
+                }.getOrNull()
+            if (appDir != null) {
+                add(File(appDir, "resources/windows/$helperName"))
+                add(File(appDir, "resources/$helperName"))
+                appDir.parentFile?.let { parent ->
+                    add(File(parent, "resources/windows/$helperName"))
+                    add(File(parent, "resources/$helperName"))
+                }
+            }
+            add(File("desktopApp/src/desktopMain/resources/windows/$helperName"))
+            add(File("src/desktopMain/resources/windows/$helperName"))
+        }
+    return candidates.firstOrNull { it.isFile } ?: candidates.first()
+}
 
 internal suspend fun readWindowsLoginHelperOutput(builder: ProcessBuilder): String =
     withContext(Dispatchers.IO) {

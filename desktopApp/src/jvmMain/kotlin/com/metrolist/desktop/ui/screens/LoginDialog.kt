@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.rememberDialogState
 import com.metrolist.desktop.auth.readWindowsLoginHelperOutput
+import com.metrolist.desktop.auth.resolveWindowsLoginHelper
 import com.metrolist.desktop.ui.DesktopDensityProvider
 import com.metrolist.desktop.ui.components.WebViewAvailabilityLoading
 import com.metrolist.desktop.ui.components.WebViewUnavailableContent
@@ -497,17 +498,7 @@ private fun WindowsHelperContent(
                 isRunning = true
                 status = WindowsLoginStatus.Launching
 
-                val helperExeName = "metro-wv2-helper.exe"
-                val resourcesDir = System.getProperty("compose.application.resources.dir")
-                val helperExe =
-                    if (resourcesDir != null) {
-                        val dir = File(resourcesDir)
-                        File(dir, "windows/$helperExeName").takeIf { it.exists() }
-                            ?: File(dir, helperExeName)
-                    } else {
-                        File("desktopApp/src/desktopMain/resources/windows/$helperExeName").takeIf { it.exists() }
-                            ?: File("src/desktopMain/resources/windows/$helperExeName")
-                    }
+                val helperExe = resolveWindowsLoginHelper()
 
                 if (!helperExe.exists()) {
                     status = WindowsLoginStatus.HelperNotFound

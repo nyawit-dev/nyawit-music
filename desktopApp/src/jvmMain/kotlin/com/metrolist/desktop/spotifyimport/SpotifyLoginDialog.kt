@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.metrolist.desktop.auth.readWindowsLoginHelperOutput
+import com.metrolist.desktop.auth.resolveWindowsLoginHelper
 import com.metrolist.desktop.ui.components.WebViewAvailabilityLoading
 import com.metrolist.desktop.ui.components.WebViewUnavailableContent
 import com.metrolist.desktop.ui.components.rememberLinuxWebKitAvailable
@@ -244,16 +245,6 @@ private suspend fun runSpotifyWindowsHelper(): Result<String> =
             Result.failure(error)
         }
     }
-
-private fun resolveWindowsLoginHelper(): File {
-    val helperName = "metro-wv2-helper.exe"
-    val resourcesDirectory = System.getProperty("compose.application.resources.dir")?.let(::File)
-    return resourcesDirectory
-        ?.let { directory ->
-            File(directory, "windows/$helperName").takeIf(File::exists) ?: File(directory, helperName)
-        } ?: File("desktopApp/src/desktopMain/resources/windows/$helperName").takeIf(File::exists)
-        ?: File("src/desktopMain/resources/windows/$helperName")
-}
 
 // Spotify's sign-in rejects WebKitGTK posing as Chrome with "Something went wrong"; its own user agent passes.
 private fun safariUserAgent(): String? =
