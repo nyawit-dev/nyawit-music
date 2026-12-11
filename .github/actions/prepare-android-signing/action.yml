@@ -31,19 +31,8 @@ runs:
         KEY_PASSWORD: ${{ env.KEY_PASSWORD }}
       run: |
         if [ -z "$KEYSTORE_PATH" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-          KEYSTORE_FILE="${RUNNER_TEMP}/nyawit-release.jks"
-          STORE_PASS="$(openssl rand -base64 24)"
-          umask 077
-          keytool -genkeypair -v -keystore "$KEYSTORE_FILE" \
-            -storepass "$STORE_PASS" -keypass "$STORE_PASS" -alias nyawit \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Nyawit Music, OU=Nyawit, O=Nyawit, L=Indonesia, C=ID" >/dev/null 2>&1
-          echo "signing_available=true" >> "$GITHUB_OUTPUT"
-          echo "keystore_path=$KEYSTORE_FILE" >> "$GITHUB_OUTPUT"
-          echo "keystore_password=$STORE_PASS" >> "$GITHUB_OUTPUT"
-          echo "key_alias=nyawit" >> "$GITHUB_OUTPUT"
-          echo "key_password=$STORE_PASS" >> "$GITHUB_OUTPUT"
-          exit 0
+          echo "::error::Signing secrets are not configured (KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD). Refusing to generate an ephemeral keystore: every release would be signed with a different key and updates would fail with INSTALL_FAILED_UPDATE_INCOMPATIBLE."
+          exit 1
         fi
 
         KEYSTORE_FILE="${RUNNER_TEMP}/release.keystore"

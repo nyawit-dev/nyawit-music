@@ -34,19 +34,25 @@ jobs:
       - name: Accept SDK licenses
         run: yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
 
-      - name: Prepare ephemeral signing
+      - name: Prepare signing from secrets
         shell: bash
+        env:
+          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          KEYSTORE="$RUNNER_TEMP/nyawit-release.jks"
-          STORE_PASS="$(openssl rand -base64 24)"
-          keytool -genkeypair -v -keystore "$KEYSTORE" \
-            -storepass "$STORE_PASS" -keypass "$STORE_PASS" \
-            -alias nyawit -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Nyawit Music, OU=Nyawit, O=Nyawit, L=Indonesia, C=ID" >/dev/null 2>&1
+          if [ -z "$KEYSTORE_PATH" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::Signing secrets are not configured (KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD). Refusing to generate an ephemeral keystore: every release would be signed with a different key and updates would fail with INSTALL_FAILED_UPDATE_INCOMPATIBLE."
+            exit 1
+          fi
+          KEYSTORE="$RUNNER_TEMP/nyawit-release.p12"
+          umask 077
+          printf '%s' "$KEYSTORE_PATH" | base64 --decode > "$KEYSTORE"
           echo "KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
-          echo "KEYSTORE_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
-          echo "KEY_ALIAS=nyawit" >> "$GITHUB_ENV"
-          echo "KEY_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
+          echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
 
       - name: Assemble release APK
         shell: bash
