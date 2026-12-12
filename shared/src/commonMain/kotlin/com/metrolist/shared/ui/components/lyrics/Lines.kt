@@ -338,7 +338,7 @@ fun ActiveLyricsLineContent(
     val secondaryWords = prep.secondaryWords
     val animationStyle = prep.animationStyle
     val isWordAnimationEnabled = prep.isWordAnimationEnabled
-    val color = if (isActive) textColor else textColor.copy(alpha = 0.55f)
+    val color = if (isActive) textColor else textColor.copy(alpha = 0.35f)
     val secondaryText = prep.secondaryText
     val translation = prep.translation
     val displayText = prep.displayText
@@ -437,7 +437,7 @@ fun ActiveLyricsLineContent(
                 lineColor = { color },
                 expressiveAccent = textColor,
                 isBackground = false,
-                focusedAlpha = { 0.55f },
+                focusedAlpha = { 0.35f },
                 alignment = alignment,
                 textMeasurer = textMeasurer,
                 isPlaying = isPlaying,
@@ -491,7 +491,7 @@ fun ActiveLyricsLineContent(
                         lineColor = { secondaryColor },
                         expressiveAccent = textColor,
                         isBackground = false,
-                        focusedAlpha = { 0.55f },
+                        focusedAlpha = { 0.35f },
                         alignment = alignment,
                         textMeasurer = textMeasurer,
                         isPlaying = isPlaying,
@@ -523,7 +523,7 @@ fun ActiveLyricsLineContent(
         if (!mainLineOnly) {
             translation?.let { translation ->
                 val transStyle = prep.translationStyle ?: secondaryStyle
-                val transColor = textColor.copy(alpha = if (isActive) 0.7f else 0.5f)
+                val transColor = textColor.copy(alpha = if (isActive) 0.7f else 0.3f)
                 if (remember(translation) { isJoiningScript(translation) }) {
                     AlphaSafeText(
                         text = translation,
@@ -548,7 +548,7 @@ fun ActiveLyricsLineContent(
 }
 
 @Composable
-internal fun contextLyricsText(entry: LyricsEntry): String {
+fun contextLyricsText(entry: LyricsEntry): String {
     if (!Settings.shared.isLyricsRomanizationActive || !Settings.shared.lyricsRomanizeAsMain) return entry.text
     return remember(entry) {
         entry.distinctRomanizedText(entry.timedRomanizedWords(), entry.originalMainText(entry.timedOriginalWords())) ?: entry.text
@@ -1045,7 +1045,7 @@ internal fun InlineLyricsLine(
                     } else {
                         Modifier
                     },
-                ).padding(horizontal = LYRICS_LINE_HORIZONTAL_PADDING, vertical = 12.dp),
+                ).padding(horizontal = LYRICS_LINE_HORIZONTAL_PADDING, vertical = if (compactLines) 2.dp else 12.dp),
         contentAlignment =
             when (visualAlignment) {
                 TextAlign.Center -> Alignment.Center

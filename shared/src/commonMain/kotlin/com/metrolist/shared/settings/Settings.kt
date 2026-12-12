@@ -78,12 +78,15 @@ import com.metrolist.shared.constants.DelegatedSessionDataSyncIdKey
 import com.metrolist.shared.constants.DelegatedSessionIdKey
 import com.metrolist.shared.constants.DeletedPlaylistIdsJsonKey
 import com.metrolist.shared.constants.DensityScaleKey
+import com.metrolist.shared.constants.DesktopLyricsPaneWidthKey
+import com.metrolist.shared.constants.DesktopQueuePaneWidthKey
 import com.metrolist.shared.constants.DesktopRenderBackendKey
 import com.metrolist.shared.constants.DesktopStoppedDownloadIdsJsonKey
 import com.metrolist.shared.constants.DesktopWindowPlacementKey
 import com.metrolist.shared.constants.DesktopWindowPositionKey
 import com.metrolist.shared.constants.DeviceConnectDefaultDeviceIdKey
 import com.metrolist.shared.constants.DeviceConnectExperimentalEnabledKey
+import com.metrolist.shared.constants.DeviceConnectServerPortKey
 import com.metrolist.shared.constants.DevtoolsBenchmarkClientsKey
 import com.metrolist.shared.constants.DevtoolsPlaybackClientKey
 import com.metrolist.shared.constants.DevtoolsUnlockedKey
@@ -792,6 +795,7 @@ class Settings(
     var deviceConnectDeviceName by preference("")
     var deviceConnectPairedDevices by preference("")
     var deviceConnectDefaultDeviceId by preference(DeviceConnectDefaultDeviceIdKey, "")
+    var deviceConnectServerPort by preference(DeviceConnectServerPortKey, 0)
 
     var swipeThumbnail by preference(true)
     var swipeSensitivity by preference(73f)
@@ -1064,6 +1068,8 @@ class Settings(
             NavItem(NavigationId.LISTEN_TOGETHER),
         ).joinToString(",") { "${it.id}:${it.visible}" },
     )
+    var desktopQueuePaneWidth by preference(DesktopQueuePaneWidthKey, 360f)
+    var desktopLyricsPaneWidth by preference(DesktopLyricsPaneWidthKey, 360f)
     var desktopWindowPosition by preference(DesktopWindowPositionKey, "")
     var desktopWindowPlacement by preference(DesktopWindowPlacementKey, "")
     var savedWidth by preference(1080)
@@ -1415,7 +1421,8 @@ class Settings(
                     .sortedBy(PortableSetting::key),
         )
 
-    internal fun getHomeSectionVisibilityMap(): Map<String, Boolean> =
+    private val sectionVisibility by derivedStateOf {
+        if (homeSectionVisibility.isBlank()) return@derivedStateOf emptyMap<String, Boolean>()
         if (homeSectionVisibility.trimStart().startsWith("{")) {
             runCatching { Json.decodeFromString<Map<String, Boolean>>(homeSectionVisibility) }.getOrDefault(emptyMap())
         } else {
@@ -1423,13 +1430,14 @@ class Settings(
                 .findAll(homeSectionVisibility)
                 .associate { it.groupValues[1] to (it.groupValues[2] == "true") }
         }
+    }
 
     fun shouldShowHomeSection(
         sectionKey: String,
         legacyTitle: String = sectionKey,
         legacyKey: String? = null,
     ): Boolean {
-        val current = getHomeSectionVisibilityMap()
+        val current = sectionVisibility
         current[sectionKey]?.let { return it }
         val legacy = legacyKey?.let(current::get) ?: current[legacyTitle] ?: return true
         homeSectionVisibility = Json.encodeToString(current + (sectionKey to legacy))
@@ -1440,7 +1448,7 @@ class Settings(
         sectionTitle: String,
         visible: Boolean,
     ) {
-        homeSectionVisibility = Json.encodeToString(getHomeSectionVisibilityMap() + (sectionTitle to visible))
+        homeSectionVisibility = Json.encodeToString(sectionVisibility + (sectionTitle to visible))
     }
 
     fun getBlockedSongIdSet(): Set<String> =
@@ -1495,6 +1503,7 @@ class Settings(
                     SpeedDialArtworkRefreshTimesKey,
                     "customDownloadPath",
                     DownloadQueueJsonKey,
+                    KeepDownloadedPlaylistsJsonKey,
                     CarLightsDeviceAddressKey,
                     CarLightsDeviceNameKey,
                     AudioOffloadFailedBuildKey,
