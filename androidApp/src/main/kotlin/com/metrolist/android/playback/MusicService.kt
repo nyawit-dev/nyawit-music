@@ -161,6 +161,7 @@ import com.metrolist.shared.state.SongLikeState
 import com.metrolist.shared.state.SongMetadataState
 import com.metrolist.shared.utils.normalizePlaybackTempo
 import com.metrolist.shared.youtube.benchmark.PlaybackBenchmarkRunner
+import com.metrolist.shared.youtube.playback.AndroidPodcastResolver
 import com.metrolist.shared.youtube.playback.PlaybackEventKind
 import com.metrolist.shared.youtube.playback.PlaybackEventLog
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
@@ -364,7 +365,8 @@ class MusicService :
 
     @Volatile private var isDestroying = false
     private val playbackBenchmark: PlaybackBenchmarkRunner by inject()
-    private val streamResolver: StreamResolver by inject()
+    private val youtubeResolver: StreamResolver by inject()
+    private val streamResolver: StreamResolver by lazy { AndroidPodcastResolver(youtubeResolver, GlobalYouTube.innerTube, getKoin().get()) }
     private val tokenProvider: TokenProvider by inject()
     private val audioCacheManager: AudioCacheManager by inject()
     private val musicVideoResolver: MusicVideoResolver by inject()
@@ -1237,7 +1239,7 @@ class MusicService :
             stageStoredResource = { stored, workDirectory ->
                 stageAndroidStoredCastResource(stored, protocol, workDirectory)
             },
-            resolver = streamResolver,
+            resolver = youtubeResolver,
         )
 
     private suspend fun stageAndroidStoredCastResource(
@@ -4382,7 +4384,7 @@ class MusicService :
         val cast = castManager.state.value.takeIf { it.isConnected }
         val isLoading =
             isPlaybackLoading.value ||
-                (cast?.isBuffering ?: (player.wantsPlayback && player.playbackState == Player.STATE_BUFFERING))
+                (cast?.isBuffering ?: (player.wantsPlaybackState.value && player.playbackStateFlow.value == Player.STATE_BUFFERING))
         val isPlaying = !isLoading && (cast?.isPlaying ?: player.isPlaying.value)
 
         val timestamps =
