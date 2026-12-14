@@ -1,4 +1,4 @@
-"""Exercise release asset validation and retry source checks without network access."""
+"""Check NuGet caching and release retries without network access."""
 
 import json
 import os

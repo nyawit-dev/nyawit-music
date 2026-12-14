@@ -11,10 +11,11 @@ APK_NAMES = {"debug": "nyawitmusic-android-{version}-debug.apk", "release": "Nya
 
 
 def collect(apk_dir: Path, destination: Path, version: str, variant: str) -> None:
-    if variant not in APK_NAMES or not re.fullmatch(r"\d+\.\d+\.\d+(?:-[A-Za-z0-9][A-Za-z0-9._-]*)?(?:\+[0-9A-Za-z.-]+)?", version):
+    if variant not in VARIANTS or not re.fullmatch(r"\d+\.\d+\.\d+(?:-[A-Za-z0-9][A-Za-z0-9._-]*)?(?:\+[0-9A-Za-z.-]+)?", version):
         raise ValueError("Invalid Android variant or version")
+    gradle_variant, apk_name = VARIANTS[variant]
     metadata = json.loads((apk_dir / "output-metadata.json").read_text())
-    if metadata["variantName"] != variant:
+    if metadata["variantName"] != gradle_variant:
         raise ValueError("APK variant does not match the requested build")
     elements = metadata["elements"]
     if len(elements) != 1 or elements[0]["filters"]:
@@ -26,7 +27,7 @@ def collect(apk_dir: Path, destination: Path, version: str, variant: str) -> Non
     if source.parent != apk_dir.resolve() or source.suffix != ".apk" or not source.is_file():
         raise ValueError("Invalid or missing APK output")
     destination.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, destination / APK_NAMES[variant].format(version=version))
+    shutil.copyfile(source, destination / apk_name.format(version=version))
 
 
 if __name__ == "__main__":
@@ -34,6 +35,6 @@ if __name__ == "__main__":
     parser.add_argument("apk_dir", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("version")
-    parser.add_argument("variant", choices=tuple(APK_NAMES))
+    parser.add_argument("variant", choices=tuple(VARIANTS))
     args = parser.parse_args()
     collect(args.apk_dir, args.destination, args.version, args.variant)

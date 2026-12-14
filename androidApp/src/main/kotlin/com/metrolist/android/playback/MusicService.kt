@@ -319,6 +319,7 @@ class MusicService :
                 writeStoredValue = { Settings.shared.persistentPlaybackState = it },
             )
         private var finalPlaybackPersistence: Job? = null
+        private val sessionIds = AtomicLong()
         private const val TAG = "MusicService"
         private const val MUSIC_VIDEO_TAG = "MusicVideo"
         const val ACTION_OPEN_PLAYER = "action_open_player"
@@ -624,26 +625,20 @@ class MusicService :
         fun getService(): MusicService = this@MusicService
     }
 
-    override fun onBind(intent: Intent?): IBinder? =
-        if (!::player.isInitialized) {
-            null
-        } else if (intent?.getBooleanExtra("internal_bind", false) == true) {
-            binder
-        } else {
-            super.onBind(intent)
-        }
+    override fun onBind(intent: Intent?): IBinder? {
+        initializePlaybackIfNeeded()
+        if (!::player.isInitialized) return null
+        return if (intent?.getBooleanExtra("internal_bind", false) == true) binder else super.onBind(intent)
+    }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession? = mediaSession
 
-    override fun onCreate() {
-        super.onCreate()
-        if (!(application as App).infrastructureReady) {
-            stopSelf()
-            return
-        }
+    // Android delivers the foreground intent only after onCreate returns.
+    private fun initializePlaybackIfNeeded(notificationChannelReady: Boolean = false) {
+        if (::player.isInitialized || !(application as App).infrastructureReady) return
         isRunning = true
 
-        setupNotificationChannel()
+        if (!notificationChannelReady) setupNotificationChannel()
         // An idle session with a restored queue but no current song renders as a blank "is running" card.
         setShowNotificationForIdlePlayer(SHOW_NOTIFICATION_FOR_IDLE_PLAYER_NEVER)
         setListener(
@@ -1535,6 +1530,8 @@ class MusicService :
         mediaSession =
             MediaLibrarySession
                 .Builder(this, media3Player!!, AutomotiveSessionCallback())
+                // Media3 reserves IDs process-wide until the previous session releases them.
+                .setId("$TAG-${sessionIds.incrementAndGet()}")
                 .setBitmapLoader(
                     // Media3 only caches its default loader; without this every play/pause notification update decodes the artwork again.
                     CacheBitmapLoader(
@@ -2779,12 +2776,22 @@ class MusicService :
             song.isLocal || song.id.startsWith("local_") || song.id in available
         }
         // Previous keeps moving backwards; without an earlier playable track it returns forwards as before.
-        val next =
-            nextOfflineQueueIndex(songs, currentIndex, repeatAll, backward = request.backward, isPlayable = isPlayable)
-                ?: if (request.backward) nextOfflineQueueIndex(songs, currentIndex, repeatAll, isPlayable = isPlayable) else null
+        val backwardIndex =
+            if (request.backward) {
+                nextOfflineQueueIndex(songs, currentIndex, repeatAll, backward = true, isPlayable = isPlayable)
+            } else {
+                null
+            }
+        val forwardIndex =
+            if (backwardIndex == null) {
+                nextOfflineQueueIndex(songs, currentIndex, repeatAll, backward = false, isPlayable = isPlayable)
+            } else {
+                null
+            }
+        val next = backwardIndex ?: forwardIndex
         if (!isCurrentQueueRequest(sessionId, request)) return
         if (next != null && !AndroidListenTogetherManager.isGuestPlaybackLocked && !AndroidDeviceConnect.manager.remote.isActive) {
-            player.skipToQueueItem(next, resumePlayback = player.wantsPlayback)
+            player.skipToQueueItem(next, resumePlayback = player.wantsPlayback, backward = backwardIndex != null)
         } else {
             player.pause()
         }
@@ -2976,6 +2983,7 @@ class MusicService :
                 return START_NOT_STICKY
             }
         }
+        initializePlaybackIfNeeded(notificationChannelReady = foregroundStart)
         if (!::player.isInitialized) {
             if (foregroundStart) ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf(startId)
@@ -3771,21 +3779,20 @@ class MusicService :
     override fun onDestroy() {
         isDestroying = true
         isRunning = false
-        if (::audioManager.isInitialized) audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)
         if (!::player.isInitialized) {
             podcastWriterScope.cancel()
             serviceScope.cancel()
             super.onDestroy()
             return
         }
-        playbackBenchmark.cancel()
-        // A failure while saving state must not leak the session, or the next service fails with a duplicate session ID.
         try {
+            if (::audioManager.isInitialized) audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)
+            playbackBenchmark.cancel()
             releasePlaybackState()
         } finally {
-            updateCastWakeLocks(false)
             compatSessionToken.value = null
             mediaSession?.release()
+            updateCastWakeLocks(false)
             MediaArtworkProvider.currentArtwork = null
             player.release()
             super.onDestroy()

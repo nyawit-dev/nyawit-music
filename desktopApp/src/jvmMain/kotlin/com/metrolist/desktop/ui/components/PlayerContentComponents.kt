@@ -91,6 +91,7 @@ import com.metrolist.shared.ui.components.VintagePlayerControls
 import com.metrolist.shared.ui.components.VintagePlayerControlsText
 import com.metrolist.shared.ui.components.isLikedAsState
 import com.metrolist.shared.ui.components.playbackMarquee
+import com.metrolist.shared.ui.components.sliders.MetroProgressTransitionState
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.menu.CursorContextMenuState
 import com.metrolist.shared.ui.menu.cursorContextMenu
@@ -103,6 +104,7 @@ import com.metrolist.shared.utils.formatDuration
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.milliseconds
@@ -347,9 +349,9 @@ fun PlayerMoreMenu(
 
 @Composable
 fun PlayerTransportControls(
-    isPlaying: Boolean,
     buttonHeight: Dp,
     modifier: Modifier = Modifier,
+    isPlaying: Boolean = PlayerState.isPlaying,
     showLabels: Boolean = true,
 ) {
     if (Settings.shared.playerType == PlayerType.CLASSIC) {
@@ -365,6 +367,7 @@ fun PlayerTransportControls(
                 ),
             isPlaying = isPlaying,
             isLoading = PlayerState.isPlaybackLoading,
+            honkOnTogglePlay = !ListenTogetherState.isListenTogetherGuest(),
             onSkipPrevious =
                 if (PlayerState.canSkipPrevious) {
                     { PlayerState.skipPrevious() }
@@ -467,7 +470,6 @@ fun PlayerSecondaryButtons(
 @Composable
 fun PlayerCoreContent(
     currentTrack: SongItem?,
-    isPlaying: Boolean,
     availableHeight: Dp,
     scale: Float,
     toggleWindowFullscreen: () -> Unit,
@@ -526,7 +528,6 @@ fun PlayerCoreContent(
                     contentAlignment = Alignment.Center,
                 ) {
                     PlayerTransportControls(
-                        isPlaying = isPlaying,
                         buttonHeight = (65.dp * scale).coerceAtLeast(52.dp),
                         modifier =
                             if (isClassic) {
@@ -588,7 +589,6 @@ fun PlayerCoreContent(
 
 @Composable
 fun PlayerProgressSection() {
-    val position = rememberPlaybackSecondPosition()
     val bufferedPosition = PlayerState.playbackBufferedPosition.collectAsSecondsState()
     val duration by PlayerState.playbackDuration.collectAsState()
     val isPlaying = PlayerState.isPlaying
@@ -602,36 +602,26 @@ fun PlayerProgressSection() {
     val sampledProgress = if (duration > 0L) PlayerState.playbackPosition.value.toFloat() / duration else 0f
     val maxProgress = if (PlayerState.isCrossfading) 0.995f else 1f
 
-    var isDragging by remember { mutableStateOf(false) }
+    val isDragging = remember { mutableStateOf(false) }
     var pendingSeekTargetMs by remember { mutableStateOf<Long?>(null) }
     var dragStartPosMs by remember { mutableLongStateOf(-1L) }
-    var sliderValue by remember { mutableFloatStateOf(0f) }
+    val sliderValue = remember { mutableFloatStateOf(0f) }
 
     LaunchedEffect(pendingSeekTargetMs) {
-        if (pendingSeekTargetMs != null) {
-            delay(1200.milliseconds)
-            pendingSeekTargetMs = null
-        }
-    }
-
-    LaunchedEffect(isDragging, pendingSeekTargetMs, dragStartPosMs) {
-        if (isDragging) return@LaunchedEffect
         val targetMs = pendingSeekTargetMs ?: return@LaunchedEffect
-        PlayerState.playbackPosition.collect { sample ->
-            if (sample != dragStartPosMs && abs(sample - targetMs) < 2000L) {
+        val timeout =
+            launch {
+                delay(1200.milliseconds)
                 pendingSeekTargetMs = null
             }
-        }
-    }
-
-    val displayPosition = {
-        when {
-            isDragging || pendingSeekTargetMs != null -> (sliderValue * duration).toLong()
-
-            isLive -> position.value
-
-            // The seek bar's clock, so the label changes in the same repaint as a progress step.
-            else -> smoothPosition.longValue
+        try {
+            PlayerState.playbackPosition.collect { sample ->
+                if (!isDragging.value && sample != dragStartPosMs && abs(sample - targetMs) < 2000L) {
+                    pendingSeekTargetMs = null
+                }
+            }
+        } finally {
+            timeout.cancel()
         }
     }
 
@@ -654,40 +644,65 @@ fun PlayerProgressSection() {
     )
 
     val canSeek = !isListenTogetherGuest && !isLive
+    val metroTransitionState = remember { MetroProgressTransitionState() }
+    val currentOccurrenceId = PlayerState.currentTrackOccurrenceId
 
     Column(
         modifier = Modifier.fillMaxWidth(),
     ) {
         if (isLive) {
+            val position = rememberPlaybackSecondPosition()
             LiveProgressBar(
                 modifier = Modifier.fillMaxWidth(),
                 color = MaterialTheme.colorScheme.primary,
+                songId = currentOccurrenceId,
+                metroTransitionState = metroTransitionState,
             )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LiveBadge()
+                PlayerProgressTime(
+                    positionProvider = { position.value },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = textSecondaryColor,
+                )
+            }
         } else {
+            val displayPosition = {
+                when {
+                    isDragging.value || pendingSeekTargetMs != null -> (sliderValue.floatValue * duration).toLong()
+                    else -> smoothPosition.longValue
+                }
+            }
             PlayerSlider(
-                value = if (isDragging || pendingSeekTargetMs != null) sliderValue else sampledProgress.coerceIn(0f, maxProgress),
+                songId = currentOccurrenceId,
+                metroTransitionState = metroTransitionState,
+                value = sampledProgress.coerceIn(0f, maxProgress),
                 valueProvider = {
                     when {
-                        isDragging || pendingSeekTargetMs != null -> sliderValue
+                        isDragging.value || pendingSeekTargetMs != null -> sliderValue.floatValue
                         duration > 0L -> (smoothPosition.longValue.toFloat() / duration.toFloat()).coerceIn(0f, maxProgress)
                         else -> 0f
                     }
                 },
                 onValueChange = {
                     if (canSeek) {
-                        if (!isDragging) {
-                            isDragging = true
+                        if (!isDragging.value) {
+                            isDragging.value = true
                             dragStartPosMs = PlayerState.playbackPosition.value
                         }
                         pendingSeekTargetMs = null
-                        sliderValue = it
+                        sliderValue.floatValue = it
                     }
                 },
                 onValueChangeFinished = {
                     if (canSeek) {
-                        val targetMs = (sliderValue * duration).toLong()
-                        PlayerState.seekTo(sliderValue)
-                        isDragging = false
+                        val targetMs = (sliderValue.floatValue * duration).toLong()
+                        PlayerState.seekTo(sliderValue.floatValue)
+                        isDragging.value = false
                         pendingSeekTargetMs = targetMs
                     }
                 },
@@ -710,21 +725,11 @@ fun PlayerProgressSection() {
                             contentDescription = playbackPositionDescription
                         },
             )
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (isLive) {
-                LiveBadge()
-                PlayerProgressTime(
-                    positionProvider = displayPosition,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = textSecondaryColor,
-                )
-            } else {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 PlayerProgressTime(
                     positionProvider = displayPosition,
                     style = MaterialTheme.typography.bodySmall,
