@@ -771,6 +771,7 @@ class MusicService :
                 },
                 extendPlaylistBeforeSkip = ::extendPlaylistBeforeSkip,
                 mediaItemResolver = automotiveLibrary::resolveCachedSong,
+                queueTitle = queueCoordinator.queueTitle,
                 automotivePlaybackRequestGate = automotivePlaybackRequestGate,
                 deviceConnectInterceptor = AndroidDeviceConnect::intercept,
                 isDeviceConnectFollowing = { AndroidDeviceConnect.manager.remote.isFollowing },
@@ -3850,10 +3851,16 @@ class MusicService :
             controllerInfo: MediaSession.ControllerInfo,
             intent: Intent,
         ): Boolean {
-            // Media3 stops the player on dismissal, which closes it and resets the position; ending the service keeps both for restore.
-            if (intent.getBooleanExtra(MediaNotification.NOTIFICATION_DISMISSED_EVENT_KEY, false) && dismissalMayEndService()) {
+            val dismissed = intent.getBooleanExtra(MediaNotification.NOTIFICATION_DISMISSED_EVENT_KEY, false)
+            // Ending the service on dismissal keeps the current song and position for restore.
+            if (dismissed && dismissalMayEndService()) {
                 // The save is async; reopening the app or pressing play meanwhile must keep the service.
                 serviceScope.launch { stopPlaybackService(::dismissalMayEndService) }
+                return true
+            }
+            if (dismissed) {
+                // Media3 would follow with stop(), which only pauses; consume it so a cast receiver gets a single stop.
+                (media3Player as? MediaSessionPlayer)?.clearCurrentSong()
                 return true
             }
             return super.onMediaButtonEvent(session, controllerInfo, intent)
@@ -4368,7 +4375,9 @@ class MusicService :
                         } else {
                             startPositionMs
                         },
-                    queueTitle = pinnedQueue?.title,
+                    queueTitle =
+                        pinnedQueue?.title
+                            ?: requestedItem?.takeIf { songQueue != null }?.let { automotiveLibrary.queueTitle(it) },
                     shuffleModeEnabled = pinnedQueue?.shuffle ?: songQueue?.shuffle?.takeIf { it },
                     playlistPage = pinnedQueue?.playlistPage ?: songQueue?.playlistPage,
                     songPlaybackMode = songQueue?.songPlaybackMode,
