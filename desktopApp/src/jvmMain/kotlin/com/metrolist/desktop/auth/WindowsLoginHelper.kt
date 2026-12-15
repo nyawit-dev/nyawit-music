@@ -1,5 +1,6 @@
 package com.metrolist.desktop.auth
 
+import com.metrolist.shared.youtube.logging.YtLogger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -47,8 +48,10 @@ internal suspend fun readWindowsLoginHelperOutput(builder: ProcessBuilder): Stri
                 try {
                     val bytes = process.inputStream.use { it.readNBytes(MAX_HELPER_OUTPUT_BYTES + 1) }
                     check(bytes.size <= MAX_HELPER_OUTPUT_BYTES) { "Login helper output exceeded the size limit" }
-                    val content = if (process.waitFor() == 0) bytes.decodeToString() else ""
-                    continuation.resume(content)
+                    val exitCode = process.waitFor()
+                    if (exitCode != 0) YtLogger.w(TAG, "Windows login helper exited with code $exitCode")
+                    if (exitCode == WEBVIEW2_UNAVAILABLE_EXIT_CODE) throw WebView2UnavailableException()
+                    continuation.resume(if (exitCode == 0) bytes.decodeToString() else "")
                 } catch (error: Exception) {
                     continuation.resumeWithException(error)
                 }
@@ -58,4 +61,8 @@ internal suspend fun readWindowsLoginHelperOutput(builder: ProcessBuilder): Stri
         }
     }
 
+private const val TAG = "WindowsLoginHelper"
 private const val MAX_HELPER_OUTPUT_BYTES = 1024 * 1024
+
+// Keep in sync with WebView2UnavailableExitCode in metro-wv2-helper/Program.cs.
+private const val WEBVIEW2_UNAVAILABLE_EXIT_CODE = 3

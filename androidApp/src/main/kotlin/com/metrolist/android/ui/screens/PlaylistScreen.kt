@@ -127,7 +127,6 @@ import com.metrolist.shared.generated.resources.save
 import com.metrolist.shared.generated.resources.share_playlist
 import com.metrolist.shared.generated.resources.suggestions
 import com.metrolist.shared.model.PlaylistPresentationOptions
-import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.canEdit
 import com.metrolist.shared.model.filterForPlaylistSearch
@@ -138,6 +137,7 @@ import com.metrolist.shared.model.playlistOccurrenceKey
 import com.metrolist.shared.model.preparePlaylistPresentation
 import com.metrolist.shared.model.previewThumbnailUrl
 import com.metrolist.shared.model.sortedForPlaylist
+import com.metrolist.shared.playback.fromPlaylist
 import com.metrolist.shared.playlist.PlaylistPartiallyUpdatedException
 import com.metrolist.shared.settings.HiddenLibraryItems
 import com.metrolist.shared.settings.SavedPlaylistSongSorting
@@ -239,7 +239,7 @@ fun PlaylistScreen(
     var showMenu by remember { mutableStateOf(false) }
     val addToPlaylist = LocalPlaylistAdder.current
     var exportSongs by remember { mutableStateOf<List<SongItem>?>(null) }
-    var selectedSongForMenu by remember { mutableStateOf<SongItem?>(null) }
+    var selectedSongForMenu by remember { mutableStateOf<Pair<SongItem, String?>?>(null) }
     var showAddSongSheet by remember { mutableStateOf(false) }
     var showRenameDialog by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
@@ -518,8 +518,8 @@ fun PlaylistScreen(
         showRenameDialog = false
     }
     // Observe options during composition so control changes also schedule this effect.
-    val listeningTimes = SongMetadataState.listeningTimes(sortType == PlaylistSongSort.LISTENING_TIME && page?.hasMore != true)
-    val presentationOptions = PlaylistPresentationOptions(sortType, sortDirection, reorderMode, searchQuery, listeningTimes)
+    val playbackValues = SongMetadataState.playbackValues(sortType.takeUnless { page?.hasMore == true })
+    val presentationOptions = PlaylistPresentationOptions(sortType, sortDirection, reorderMode, searchQuery, playbackValues.orEmpty())
     SideEffect {
         viewModel.presentationOptions.value = presentationOptions
     }
@@ -530,7 +530,50 @@ fun PlaylistScreen(
 
     fun occurrenceKey(song: SongItem): String = song.playlistOccurrenceKey(viewModel.sourceIndices[song] ?: 0)
 
+    fun playPlaylist(index: Int? = null) {
+        val title = playlistInfo?.title
+        if (playbackValues != null && viewModel.isPresentationReady(presentation, presentationOptions) &&
+            (index == null || searchQuery.isBlank())
+        ) {
+            if (displayedSongs.isNotEmpty()) {
+                playerConnection
+                    ?.playQueue(
+                        displayedSongs.fromPlaylist(playlistId),
+                        index ?: 0,
+                        title,
+                        finite = true,
+                        playlistPage = page.takeIf { searchQuery.isBlank() },
+                    )
+            }
+            return
+        }
+        val generation = playerConnection?.reserveExplicitPlaybackGeneration() ?: return
+        val song = index?.let { displayedSongs[it] }
+        val options = if (song == null) presentationOptions else presentationOptions.copy(query = "")
+        viewModel.withPlaybackSongs(options) { all, playbackPage ->
+            val queue =
+                withContext(Dispatchers.Default) {
+                    preparePlaylistPresentation(
+                        all,
+                        options.copy(playbackValues = SongMetadataState.playbackValuesSnapshot(options.sort)),
+                    ).songs
+                }
+            val startIndex = song?.let { queue.indexOfPlaylistOccurrence(it) } ?: 0
+            if (startIndex in queue.indices && generation == playerConnection.explicitPlaybackGeneration) {
+                playerConnection
+                    .playQueue(
+                        queue.fromPlaylist(playlistId),
+                        startIndex,
+                        title,
+                        finite = true,
+                        playlistPage = playbackPage.takeIf { options.query.isBlank() },
+                    )
+            }
+        }
+    }
+
     fun shuffleAll() {
+        val generation = playerConnection?.reserveExplicitPlaybackGeneration() ?: return
         val options = presentationOptions
         val title = playlistInfo?.title
         viewModel.withAllSongs { all ->
@@ -541,12 +584,13 @@ fun PlaylistScreen(
                     preparePlaylistPresentation(
                         all,
                         options.copy(
-                            listeningTimes =
-                                SongMetadataState.listeningTimesSnapshot(options.sort == PlaylistSongSort.LISTENING_TIME),
+                            playbackValues = SongMetadataState.playbackValuesSnapshot(options.sort),
                         ),
                     ).songs
                 }
-            if (queue.isNotEmpty()) playerConnection?.shuffleQueue(queue, title, finite = true)
+            if (queue.isNotEmpty() && generation == playerConnection.explicitPlaybackGeneration) {
+                playerConnection.shuffleQueue(queue.fromPlaylist(playlistId), title, finite = true)
+            }
         }
     }
 
@@ -659,13 +703,13 @@ fun PlaylistScreen(
         SongSelectionControls(
             selectedCount = selectedSongs.size,
             selectedSongs = selectedSongs,
-            onPlay = { playerConnection?.playQueue(selectedSongs, 0, playlistInfo?.title, finite = true) },
-            onShuffle = { playerConnection?.shuffleQueue(selectedSongs, playlistInfo?.title, finite = true) },
+            onPlay = { playerConnection?.playQueue(selectedSongs.fromPlaylist(playlistId), 0, playlistInfo?.title, finite = true) },
+            onShuffle = { playerConnection?.shuffleQueue(selectedSongs.fromPlaylist(playlistId), playlistInfo?.title, finite = true) },
             allSelected = selection.allSelected(displayedKeys),
             onDone = selection::exit,
             onSelectAll = { selection.toggleAll(displayedKeys) },
-            onPlayNext = { playerConnection?.addToQueue(selectedSongs, playNext = true) },
-            onAddToQueue = { playerConnection?.addToQueue(selectedSongs) },
+            onPlayNext = { playerConnection?.addToQueue(selectedSongs.fromPlaylist(playlistId), playNext = true) },
+            onAddToQueue = { playerConnection?.addToQueue(selectedSongs.fromPlaylist(playlistId)) },
             onDownload = { downloadSongs(selectedSongs) },
             onAddToPlaylist = { addToPlaylist(selectedSongs) },
             onRemove =
@@ -795,17 +839,7 @@ fun PlaylistScreen(
                     songs = displayedSongs,
                     preparedSongKeys = presentation.keys,
                     text = playlistContentText(),
-                    onPlayAll = {
-                        if (displayedSongs.isNotEmpty()) {
-                            playerConnection?.playQueue(
-                                displayedSongs,
-                                0,
-                                playlistInfo?.title,
-                                finite = true,
-                                playlistPage = page.takeIf { searchQuery.isBlank() },
-                            )
-                        }
-                    },
+                    onPlayAll = { playPlaylist() },
                     onShuffle = ::shuffleAll,
                     onTrackClick = { _, index ->
                         if (index >= displayedSongs.size) {
@@ -813,41 +847,13 @@ fun PlaylistScreen(
                             playerConnection?.playQueue(displayedSuggestions, suggestionIndex, suggestionsTitle)
                         } else if (selection.active) {
                             selection.toggle(occurrenceKey(displayedSongs[index]))
-                        } else if (searchQuery.isNotBlank()) {
-                            val song = displayedSongs[index]
-                            val options = presentationOptions.copy(query = "")
-                            val title = playlistInfo?.title
-                            viewModel.withPlaybackSongs(options) { all, playbackPage ->
-                                val queue =
-                                    withContext(
-                                        Dispatchers.Default,
-                                    ) {
-                                        preparePlaylistPresentation(
-                                            all,
-                                            options.copy(
-                                                listeningTimes =
-                                                    SongMetadataState.listeningTimesSnapshot(
-                                                        options.sort == PlaylistSongSort.LISTENING_TIME,
-                                                    ),
-                                            ),
-                                        ).songs
-                                    }
-                                val startIndex = queue.indexOfPlaylistOccurrence(song)
-                                if (startIndex >= 0) {
-                                    playerConnection?.playQueue(queue, startIndex, title, finite = true, playlistPage = playbackPage)
-                                }
-                            }
                         } else {
-                            playerConnection?.playQueue(
-                                displayedSongs,
-                                index,
-                                playlistInfo?.title,
-                                finite = true,
-                                playlistPage = page,
-                            )
+                            playPlaylist(index)
                         }
                     },
-                    onTrackMenuClick = { song, _ -> selectedSongForMenu = song },
+                    onTrackMenuClick = { song, index ->
+                        selectedSongForMenu = song to playlistId.takeIf { index < displayedSongs.size }
+                    },
                     onTrackLongClick = { song ->
                         if (!reorderMode) selection.selectRange(occurrenceKey(song), displayedSongs.map(::occurrenceKey))
                     },
@@ -943,7 +949,7 @@ fun PlaylistScreen(
                             onSortChange = {
                                 Settings.shared.setPlaylistSongSorting(
                                     "playlist:$playlistId",
-                                    SavedPlaylistSongSorting(it, sortDirection),
+                                    SavedPlaylistSongSorting(it, it.directionOnSelection(sortDirection)),
                                 )
                             },
                             onSortDirectionChange = {
@@ -979,7 +985,7 @@ fun PlaylistScreen(
                             { song, _ ->
                                 IconButton(
                                     modifier = Modifier.navigationPopupSource(),
-                                    onClick = { selectedSongForMenu = song },
+                                    onClick = { selectedSongForMenu = song to playlistId },
                                     shapes = IconButtonDefaults.shapes(),
                                 ) {
                                     Icon(
@@ -990,6 +996,7 @@ fun PlaylistScreen(
                             }
                         },
                     trackContainer = { song, isSuggestion, content ->
+                        val queuePlaylistId = playlistId.takeUnless { isSuggestion }
                         val canRemove =
                             !isSuggestion && isEditablePlaylist && !reorderMode && Settings.shared.swipeToRemoveSong
                         SwipeGestureHandler(
@@ -997,10 +1004,10 @@ fun PlaylistScreen(
                                 if (canRemove) {
                                     viewModel.removeSong(song)
                                 } else {
-                                    playerConnection?.addToQueue(song)
+                                    playerConnection?.addToQueue(song.fromPlaylist(queuePlaylistId))
                                 }
                             },
-                            onSwipeRight = { playerConnection?.addToQueue(song, playNext = true) },
+                            onSwipeRight = { playerConnection?.addToQueue(song.fromPlaylist(queuePlaylistId), playNext = true) },
                             enabled =
                                 playerConnection != null && !reorderMode && !selection.active && (canRemove || Settings.shared.swipeToSong),
                             removeOnSwipeLeft = canRemove,
@@ -1047,13 +1054,7 @@ fun PlaylistScreen(
                         },
                     onDismiss = { showMenu = false },
                     onPlay = {
-                        playerConnection?.playQueue(
-                            displayedSongs,
-                            0,
-                            playlist.title,
-                            finite = true,
-                            playlistPage = page.takeIf { searchQuery.isBlank() },
-                        )
+                        playPlaylist()
                         showMenu = false
                     },
                     onShuffle = {
@@ -1067,7 +1068,7 @@ fun PlaylistScreen(
                                     .sortedForPlaylist(
                                         sortType,
                                         sortDirection,
-                                        listeningTimes = listeningTimes,
+                                        playbackValues = SongMetadataState.playbackValuesSnapshot(sortType),
                                     ).filterForPlaylistSearch(searchQuery),
                                 trackedPlaylistId = playlist.id,
                             )
@@ -1090,10 +1091,9 @@ fun PlaylistScreen(
                                 .sortedForPlaylist(
                                     sortType,
                                     sortDirection,
-                                    listeningTimes =
-                                        SongMetadataState.listeningTimesSnapshot(sortType == PlaylistSongSort.LISTENING_TIME),
+                                    playbackValues = SongMetadataState.playbackValuesSnapshot(sortType),
                                 ).filterForPlaylistSearch(searchQuery)
-                                .let { playerConnection?.addToQueue(it, playNext = true) }
+                                .let { playerConnection?.addToQueue(it.fromPlaylist(playlistId), playNext = true) }
                         }
                     },
                     onAddToQueue = {
@@ -1102,10 +1102,9 @@ fun PlaylistScreen(
                                 .sortedForPlaylist(
                                     sortType,
                                     sortDirection,
-                                    listeningTimes =
-                                        SongMetadataState.listeningTimesSnapshot(sortType == PlaylistSongSort.LISTENING_TIME),
+                                    playbackValues = SongMetadataState.playbackValuesSnapshot(sortType),
                                 ).filterForPlaylistSearch(searchQuery)
-                                .let { playerConnection?.addToQueue(it) }
+                                .let { playerConnection?.addToQueue(it.fromPlaylist(playlistId)) }
                         }
                     },
                     onRename =
@@ -1323,14 +1322,14 @@ fun PlaylistScreen(
             )
         }
 
-        PopupContent(selectedSongForMenu) { song ->
+        PopupContent(selectedSongForMenu) { (song, queuePlaylistId) ->
             SongMenu(
                 song = song,
                 isLiked = SongLikeState.isLikedAsState(song.id),
                 onDismiss = { selectedSongForMenu = null },
                 onStartRadio = { playerConnection?.startRadio(song) },
-                onPlayNext = { playerConnection?.addToQueue(song, playNext = true) },
-                onAddToQueue = { playerConnection?.addToQueue(song) },
+                onPlayNext = { playerConnection?.addToQueue(song.fromPlaylist(queuePlaylistId), playNext = true) },
+                onAddToQueue = { playerConnection?.addToQueue(song.fromPlaylist(queuePlaylistId)) },
                 onLike = { SongLikeState.toggleLike(song) },
                 onDownload = { downloadSongs(listOf(song)) },
                 onGoToAlbum = song.album?.id?.let { albumId -> { onAlbumClick(albumId) } },

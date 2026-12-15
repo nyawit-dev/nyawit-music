@@ -206,7 +206,6 @@ import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerThumbnailStyle
 import com.metrolist.shared.settings.PlayerType
 import com.metrolist.shared.settings.Settings
-import com.metrolist.shared.ui.LocalIsInPipMode
 import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.LocalPlayerImmersiveMode
 import com.metrolist.shared.ui.components.BlurredArtworkBackground
@@ -215,7 +214,6 @@ import com.metrolist.shared.ui.components.BottomSheetState
 import com.metrolist.shared.ui.components.COLLAPSED_ANCHOR
 import com.metrolist.shared.ui.components.CrossfadeArtwork
 import com.metrolist.shared.ui.components.EXPANDED_ANCHOR
-import com.metrolist.shared.ui.components.ExplicitBadge
 import com.metrolist.shared.ui.components.LiquidBackground
 import com.metrolist.shared.ui.components.LoadingScreen
 import com.metrolist.shared.ui.components.LocalPlayerAdaptiveBackdrop
@@ -833,7 +831,6 @@ fun PlayerScreen(
             isContentVisible = isPlayerContentVisible,
             isSettledExpanded = bottomSheetState.isSettledExpanded,
             isScreenVisible = isScreenVisible,
-            isInPipMode = LocalIsInPipMode.current,
         )
     val uiState by viewModel.uiState.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
     val windowSize = LocalWindowInfo.current.containerSize
@@ -982,10 +979,9 @@ fun PlayerScreen(
     }
 
     val isTv = LocalIsTv.current
-    val isInPipMode = LocalIsInPipMode.current
 
-    LaunchedEffect(bottomSheetState.isCollapsed, bottomSheetState.isDismissed, isInPipMode) {
-        if ((bottomSheetState.isCollapsed || bottomSheetState.isDismissed || isInPipMode) && uiState.isFullscreen) {
+    LaunchedEffect(bottomSheetState.isCollapsed, bottomSheetState.isDismissed) {
+        if ((bottomSheetState.isCollapsed || bottomSheetState.isDismissed) && uiState.isFullscreen) {
             viewModel.setFullscreen(false)
         }
     }
@@ -1000,11 +996,8 @@ fun PlayerScreen(
             touchExplorationEnabled = platform.isTouchExplorationEnabled(),
         ) && !isListenTogetherGuest
     val shouldHideSystemBars =
-        !isInPipMode &&
-            (
-                (isFullscreen && isPlayerContentVisible) ||
-                    (bottomSheetState.isExpanded && (isImmersive || uiState.isLyricsExpanded))
-            )
+        (isFullscreen && isPlayerContentVisible) ||
+            (bottomSheetState.isExpanded && (isImmersive || uiState.isLyricsExpanded))
 
     val playerType = Settings.shared.playerType
     // Opt-in layout that moves the top bar actions into the bottom controls.
@@ -1293,7 +1286,7 @@ fun PlayerScreen(
             platform.PlayerWindowEffects(
                 hideSystemBars = shouldHideSystemBars,
                 lockLandscape =
-                    !isTv && isFullscreen && !bottomSheetState.isCollapsed && !bottomSheetState.isDismissed && !isInPipMode,
+                    !isTv && isFullscreen && !bottomSheetState.isCollapsed && !bottomSheetState.isDismissed,
                 lightStatusBars = (textBackgroundColor.luminance() < 0.5f).takeIf { playerContentState.isVisible },
             )
 
@@ -1572,7 +1565,7 @@ fun PlayerScreen(
                                 .background(backgroundColor),
                     )
 
-                    if (isPlayerContentVisible && !isInPipMode && !isFullscreen) {
+                    if (isPlayerContentVisible && !isFullscreen) {
                         Box(Modifier.fillMaxSize()) {
                             if (playerBackground == PlayerBackgroundStyle.BLURRED_ARTWORK && currentSong?.displayThumbnail != null) {
                                 PlayerBackgroundArtwork(currentSong.displayThumbnail!!, artworkCrossfade) { backgroundUrl ->
@@ -2534,15 +2527,8 @@ fun PlayerScreen(
                                                             cornerRadius = 0.dp,
                                                             fillContainer = true,
                                                             showControls = showVideoSurface,
-                                                            useSurfaceView = false,
                                                             showPlaceholder = showVideoSurface,
                                                             onFullscreenClick = onToggleFullscreen,
-                                                            onPiPClick = {
-                                                                platform.enterPictureInPicture(
-                                                                    isPlaying = isPlaying,
-                                                                    hasVideo = true,
-                                                                )
-                                                            },
                                                             modifier =
                                                                 Modifier.requiredWidthIn(max = windowWidth),
                                                         )
@@ -2681,46 +2667,37 @@ fun PlayerScreen(
                                                 Column(
                                                     verticalArrangement = Arrangement.spacedBy(4.dp),
                                                 ) {
-                                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                                        if (displayedSong?.isExplicit == true) {
-                                                            ExplicitBadge(
-                                                                Modifier.size(if (usesCanvasThumbnail || compactLyrics) 16.dp else 18.dp),
-                                                                tint = metadataColor,
-                                                            )
-                                                            Spacer(modifier = Modifier.width(8.dp))
-                                                        }
-                                                        Text(
-                                                            text = displayedSong?.title ?: stringResource(Res.string.unknown),
-                                                            style =
-                                                                if (usesCanvasThumbnail || compactLyrics) {
-                                                                    MaterialTheme.typography.titleMedium
-                                                                } else {
-                                                                    MaterialTheme.typography.titleLarge
-                                                                },
-                                                            fontWeight = FontWeight.Bold,
-                                                            color = metadataColor,
-                                                            maxLines = if (compactLyrics) 2 else 1,
-                                                            softWrap = compactLyrics,
-                                                            overflow = TextOverflow.Ellipsis,
-                                                            modifier =
-                                                                Modifier
-                                                                    .weight(1f, fill = false)
-                                                                    .clickable(enabled = displayedSong?.albumId != null) {
-                                                                        displayedSong?.albumId?.let(onNavigateToAlbum)
-                                                                    }.then(
-                                                                        displayedSong?.let { song ->
-                                                                            rememberTrackMarquee(
-                                                                                trackId = song.id,
-                                                                                enabled =
-                                                                                    LocalPlayerContentActive.current && !compactLyrics,
-                                                                                initialDelayMillis = 3000L,
-                                                                            )
-                                                                        } ?: Modifier,
-                                                                    ),
-                                                        )
-                                                    }
+                                                    Text(
+                                                        text = displayedSong?.title ?: stringResource(Res.string.unknown),
+                                                        style =
+                                                            if (usesCanvasThumbnail || compactLyrics) {
+                                                                MaterialTheme.typography.titleMedium
+                                                            } else {
+                                                                MaterialTheme.typography.titleLarge
+                                                            },
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = metadataColor,
+                                                        maxLines = if (compactLyrics) 2 else 1,
+                                                        softWrap = compactLyrics,
+                                                        overflow = TextOverflow.Ellipsis,
+                                                        modifier =
+                                                            Modifier
+                                                                .clickable(enabled = displayedSong?.albumId != null) {
+                                                                    displayedSong?.albumId?.let(onNavigateToAlbum)
+                                                                }.then(
+                                                                    displayedSong?.let { song ->
+                                                                        rememberTrackMarquee(
+                                                                            trackId = song.id,
+                                                                            enabled =
+                                                                                LocalPlayerContentActive.current && !compactLyrics,
+                                                                            initialDelayMillis = 3000L,
+                                                                        )
+                                                                    } ?: Modifier,
+                                                                ),
+                                                    )
                                                     PlayerArtistLine(
                                                         artists = displayedSong?.artists,
+                                                        isExplicit = displayedSong?.isExplicit == true,
                                                         onNavigateToArtist = onNavigateToArtist,
                                                         iterations = if (LocalPlayerContentActive.current) 1 else 0,
                                                         style =
@@ -3346,6 +3323,7 @@ fun PlayerScreen(
                                         playerConnection?.startSleepTimer(durationMs, fadeOut, finishCurrentSong)
                                     },
                                     onStopAfterCurrentSong = { fadeOut -> playerConnection?.stopAfterCurrentSong(fadeOut) },
+                                    onStopAtEndOfPlaylist = { fadeOut -> playerConnection?.stopAtEndOfPlaylist(fadeOut) },
                                     onCancelTimer = { playerConnection?.cancelSleepTimer() },
                                 )
                             }
