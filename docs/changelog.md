@@ -113,7 +113,7 @@ Metrolist 14.0.0 replaces the standalone Android app and adds desktop and iOS su
 - Casting on Android and desktop supports Google Cast without Google Play Services, FCast, DLNA and Sonos (@nyxiereal @ibratabian17)
 - Listen Together rooms now work across Android, desktop and iOS (@nyxiereal)
 - Android suspends paused-player timers and limits Cast discovery to the foreground device picker (@nyxiereal)
-- Removed LyricsPlus and Zemer lyrics providers; music alarms are not included
+- Removed two retired lyrics providers; music alarms are not included
 
 ## Fixes
 - Corrected crossfade gain with silence skipping and volume normalization (@kairosci @nyxiereal)
@@ -140,7 +140,7 @@ The multiplatform app remains in alpha. To try it, join our Discord and donate a
 
 ## New features
 - Choose whether songs are added to the start or end of playlists (@nyxiereal)
-- Added Zemer lyrics for Jewish music (@alltechdev)
+- Added lyrics for Jewish music (@alltechdev)
 - Added detailed, copyable playback error reports (@nyxiereal)
 - Added a unified update prompt for standalone Android and multiplatform releases (@nyxiereal)
 - Added Inception AI models and improved lyric translation output (@nyxiereal)
