@@ -5,6 +5,12 @@ import java.nio.file.Files
 
 val appVersion = providers.gradleProperty("appVersion").get()
 
+// Metrolist Manager installs a portable ZIP only when this matches its own architecture.
+val windowsManifestArchitecture =
+    providers.gradleProperty("metrolist.desktop.arch").orElse(System.getProperty("os.arch")).get().lowercase().let {
+        if (it.contains("aarch64") || it.contains("arm64")) "aarch64" else "x86_64"
+    }
+
 tasks.register("createAppImageLocal") {
     group = "distribution"
     description = "Creates an AppImage using local appimagetool (downloads it if missing)."
@@ -302,9 +308,11 @@ fun registerWindowsPortableArchive(
 ) {
     val manifestFile = layout.buildDirectory.file("windows-portable/$buildType/install-manifest.json")
     val manifestVersion = appVersion
+    val manifestArchitecture = windowsManifestArchitecture
     val generateManifest =
         tasks.register("generate${buildType}WindowsInstallManifest") {
             inputs.property("version", manifestVersion)
+            inputs.property("architecture", manifestArchitecture)
             outputs.file(manifestFile)
             doLast {
                 val output = manifestFile.get().asFile

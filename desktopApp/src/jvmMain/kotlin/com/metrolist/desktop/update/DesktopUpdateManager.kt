@@ -49,6 +49,8 @@ object DesktopUpdateManager {
     @Volatile private var activeDownload: Call? = null
 
     data class RecoveryRelease(
+        val tag: String,
+        val installerDigest: String?,
         val version: String,
         val url: String,
         val inApp: Boolean,
@@ -62,6 +64,8 @@ object DesktopUpdateManager {
                 (findUpdate(releasesJson, BuildConfig.APP_VERSION) ?: newNightly(parseReleases(releasesJson), confirm = false))
                     ?.let {
                         RecoveryRelease(
+                            it.tagName,
+                            it.installer?.digest,
                             it.version,
                             it.url,
                             it.canInstall(installationRoot() != null),
@@ -134,8 +138,13 @@ object DesktopUpdateManager {
         activeDownload?.cancel()
     }
 
+    /**
+     * Installs the release under [tag]. The nightly tag is rebuilt in place, so a nightly needs [installerDigest] to
+     * bind the download to the installer that was offered.
+     */
     suspend fun downloadAndLaunch(
-        version: String,
+        tag: String,
+        installerDigest: String?,
         onLaunched: suspend () -> Unit = {},
     ): Result<Unit> =
         withContext(Dispatchers.IO) {
@@ -289,7 +298,13 @@ data class GitHubDesktopRelease(
             ?: "https://github.com/nyawit-dev/nyawit-music/releases/tag/$tagName"
 
     internal fun canInstall(registeredInstallation: Boolean): Boolean =
-        registeredInstallation && !draft && !prerelease && ReleaseVersion.parse(version)?.prerelease?.isEmpty() == true
+        registeredInstallation &&
+            !draft &&
+            if (isNightly) {
+                prerelease && installer?.digest != null
+            } else {
+                !prerelease && ReleaseVersion.parse(version)?.prerelease?.isEmpty() == true
+            }
 }
 
 @Serializable
@@ -354,6 +369,11 @@ internal fun desktopUpdateCheckIsDue(
     lastAttempt: Long,
     now: Long,
 ): Boolean = lastAttempt !in 1..now || now - lastAttempt >= 60 * 60 * 1_000L
+
+private const val NIGHTLY_WINDOWS_INSTALLER = "Metrolist-Installer-windows-x64.exe"
+
+// Each manager installs only its own architecture's portable ZIP, so updates keep the installed architecture.
+private fun windowsInstallerName(version: String): String = "metrolist-installer-windows-${desktopArchitecture()}-$version.exe"
 
 private fun desktopArchitecture(): String =
     when (System.getProperty("os.arch").lowercase()) {
