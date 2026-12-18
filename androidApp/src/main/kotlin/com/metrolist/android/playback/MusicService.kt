@@ -415,7 +415,7 @@ class MusicService :
                         title = radioSeed?.let { getString(R.string.song_mix_title, it.title) } ?: queueTitle,
                         finite = radioSeed == null,
                         enabled = shuffleEnabled,
-                        preserveHistory = shuffleModeEnabled != true,
+                        preserveHistory = false,
                         recommendationsLocked = intent.selectedSongOnly,
                         repeatMode = intent.remoteRepeatMode,
                         explicitRadioQueue = radioSeed != null,
@@ -429,7 +429,7 @@ class MusicService :
                     }
                     val initialRequestId = player.latestQueuePlaybackRequestId
                     replacement()
-                    if (shuffleEnabled) player.toggleShuffle(preserveHistory = shuffleModeEnabled != true)
+                    if (shuffleEnabled) player.toggleShuffle(preserveHistory = false)
                     _shuffleModeEnabled.value = player.isShuffleEnabled
                     if (songPlaybackMode == AutomotiveSongPlaybackMode.RADIO) {
                         songs.getOrNull(startIndex)?.let { song ->
@@ -1830,6 +1830,10 @@ class MusicService :
                 if (Settings.shared.enableDiscordIntegration) syncDiscordState()
             }
         }
+        queueCoordinator.observeSoundProof {
+            clearPersistedPlaybackState()
+            if (castManager.state.value.isConnected) stopCastPlayback()
+        }
         queueCoordinator.observeAutoLoadMore()
         serviceScope.launch {
             combine(
@@ -2463,7 +2467,7 @@ class MusicService :
                                 networkConnected = PlaybackNetworkStateStore.current.connected,
                                 guestPlaybackLocked = AndroidListenTogetherManager.isGuestPlaybackLocked,
                             ),
-                        isCounterpartAllowed = { !BlockedContent.isBlocked(it) },
+                        isCounterpartAllowed = { !BlockedContent.isBlocked(it) && !SoundProof.matches(it) },
                         resolveMusicTrack = musicVideoResolver::resolveMusicTrack,
                     )
                 playbackSong =
@@ -3403,11 +3407,11 @@ class MusicService :
                 return
             }
             val restoreModes = Settings.shared.rememberShuffleAndRepeat
-            val blocked = BlockedContent.snapshot()
+            val blocked = queueBlockFilter()
             val position = withContext(Dispatchers.IO) { Settings.shared.persistentPlaybackPosition }
             val (state, restoredQueue) =
                 withContext(Dispatchers.Default) {
-                    decodePersistPlayerState(raw, position).restoredPlaybackState(restoreModes, blocked::isBlocked)
+                    decodePersistPlayerState(raw, position).restoredPlaybackState(restoreModes, blocked)
                 }
             val restoredSongs = restoredQueue.displayedItems
             if (restoredSongs.isEmpty()) {
@@ -3471,7 +3475,7 @@ class MusicService :
         playNext: Boolean,
     ) {
         enqueueOrStartQueue(
-            songs = songs,
+            songs = if (SoundProof.artists.value.isEmpty()) songs else songs.filterNot { SoundProof.matches(it) },
             currentSong = player.currentSong.value,
             preventDuplicates = Settings.shared.preventDuplicateTracksInQueue,
             startQueue = { additions, startPlaying ->
@@ -3535,7 +3539,7 @@ class MusicService :
     ): String? {
         if (castManager.state.value.isConnected) {
             val (playableSongs, selectedIndex) =
-                filteredQueueSelection(songs, startIndex, BlockedContent.snapshot()::isBlocked) ?: return null
+                filteredQueueSelection(songs, startIndex, queueBlockFilter()) ?: return null
             playQueue(playableSongs, selectedIndex, queueTitle = title, fromRemote = true, startPlaying = false)
             return playableSongs[selectedIndex].id
         }

@@ -1118,7 +1118,6 @@ fun PlayerScreen(
         Settings.shared.isCanvasEnabled,
         Settings.shared.canvasEnabledSources,
         Settings.shared.canvasContentOrder,
-        Settings.shared.youtubeCanvasMode,
         Settings.shared.youtubeCanvasQuality,
         Settings.shared.animatedCoverResolution,
     ) { canvasLayers.failed = emptySet() }
@@ -2978,10 +2977,6 @@ fun PlayerScreen(
                                             canSeek = !isListenTogetherGuest,
                                             isCasting = castState.isConnected,
                                             songId = currentSong?.id,
-                                            progressColor =
-                                                textBackgroundColor.takeIf {
-                                                    whiteOverArtwork && playerType == PlayerType.MODERN
-                                                },
                                             isLive = uiState.isLive || playbackResource?.isLive == true,
                                         )
                                     }
