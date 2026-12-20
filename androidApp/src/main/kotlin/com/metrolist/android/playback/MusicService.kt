@@ -1,7 +1,6 @@
 package com.metrolist.android.playback
 
 import android.annotation.SuppressLint
-import android.app.KeyguardManager
 import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Intent
@@ -205,8 +204,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.guava.future
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.getString
@@ -321,6 +320,7 @@ class MusicService :
                 writeStoredValue = { Settings.shared.persistentPlaybackState = it },
             )
         private var finalPlaybackPersistence: Job? = null
+        private var finalPodcastWrite: Job? = null
         private val sessionIds = AtomicLong()
         private const val TAG = "MusicService"
         private const val MUSIC_VIDEO_TAG = "MusicVideo"
@@ -339,6 +339,23 @@ class MusicService :
         @Volatile
         var isRunning: Boolean = false
             private set
+
+        internal suspend fun awaitFinalPlaybackState() {
+            finalPlaybackPersistence?.join()
+        }
+
+        internal fun clearPlaybackPreview() {
+            launchFinalPersistence(playbackPersistenceWriter.requestClear())
+        }
+
+        private fun launchFinalPersistence(request: PlaybackPersistenceWriter.Request): Job? {
+            finalPlaybackPersistence =
+                CoroutineScope(Dispatchers.IO).launch {
+                    runCatching { playbackPersistenceWriter.write(request) }
+                        .onFailure { Timber.e(it, "Failed to persist playback") }
+                }
+            return finalPlaybackPersistence
+        }
 
         internal fun playbackPersistenceRevision(): Long = playbackPersistenceWriter.currentRevision()
 
@@ -529,11 +546,12 @@ class MusicService :
 
     private var pendingRadioJob: Job? = null
 
-    private lateinit var audioManager: AudioManager
     private val connectedAudioOutputs = mutableSetOf<Int>()
-    private val audioDeviceCallback =
+
+    private fun audioDeviceCallback(observer: Job) =
         object : AudioDeviceCallback() {
             override fun onAudioDevicesAdded(addedDevices: Array<out AudioDeviceInfo>) {
+                if (!observer.isActive) return
                 val newOutputs =
                     addedDevices.filter { it.isSink && connectedAudioOutputs.add(it.id) }.filter { device ->
                         device.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
@@ -557,6 +575,7 @@ class MusicService :
             }
 
             override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>) {
+                if (!observer.isActive) return
                 removedDevices.forEach { connectedAudioOutputs.remove(it.id) }
                 if (pendingBluetoothResume?.outputs?.none { it in connectedAudioOutputs } == true) pendingBluetoothResume = null
             }
@@ -614,15 +633,6 @@ class MusicService :
     }
 
     private val pauseOnMute = PauseOnMuteController()
-    private val volumeMuteObserver =
-        object : ContentObserver(Handler(Looper.getMainLooper())) {
-            override fun onChange(
-                selfChange: Boolean,
-                uri: Uri?,
-            ) {
-                handleDeviceVolumeChanged()
-            }
-        }
 
     inner class MusicBinder : Binder() {
         fun getService(): MusicService = this@MusicService
@@ -832,7 +842,6 @@ class MusicService :
         ScrobbleSessions
             .restorePersistedAccounts()
 
-        registerVolumeMuteObserver()
         observeAndroidAutoConnection()
         setupMediaSession()
         observePlaybackEvents()
@@ -855,9 +864,6 @@ class MusicService :
         running.value = true
         observeServiceLifetime()
         observeListenTogetherForegroundDemand()
-        // Registration reports existing devices too; only a later connection should resume playback.
-        audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).mapTo(connectedAudioOutputs) { it.id }
-        audioManager.registerAudioDeviceCallback(audioDeviceCallback, mainHandler)
         Timber.tag(TAG).d("MusicService created backend=Media3")
     }
 
@@ -1028,25 +1034,53 @@ class MusicService :
         pauseOnMute.cancelResume()
     }
 
-    private fun registerVolumeMuteObserver() {
-        audioManager = getSystemService(AudioManager::class.java)
-        contentResolver.registerContentObserver(
-            AndroidSettings.System.CONTENT_URI,
-            true,
-            volumeMuteObserver,
-        )
-        handleDeviceVolumeChanged()
-    }
+    private suspend fun observeBluetoothOutputs(): Unit =
+        withContext(Dispatchers.IO) {
+            val audioManager = getSystemService(AudioManager::class.java)
+            // Registration reports existing devices too. Only a later connection should resume playback.
+            val outputs = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+            withContext(Dispatchers.Main) {
+                outputs.mapTo(connectedAudioOutputs) { it.id }
+            }
+            val callback = audioDeviceCallback(coroutineContext.job)
+            audioManager.registerAudioDeviceCallback(callback, mainHandler)
+            try {
+                awaitCancellation()
+            } finally {
+                audioManager.unregisterAudioDeviceCallback(callback)
+            }
+        }
 
-    private fun handleDeviceVolumeChanged() {
+    private suspend fun observeDeviceMute() =
+        withContext(Dispatchers.IO) {
+            val audioManager = getSystemService(AudioManager::class.java)
+            val changes = Channel<Unit>(Channel.CONFLATED)
+            val observer =
+                object : ContentObserver(null) {
+                    override fun onChange(selfChange: Boolean) {
+                        changes.trySend(Unit)
+                    }
+                }
+            contentResolver.registerContentObserver(AndroidSettings.System.CONTENT_URI, true, observer)
+            try {
+                changes.trySend(Unit)
+                for (change in changes) {
+                    val muted =
+                        audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) == 0 ||
+                            audioManager.isStreamMute(AudioManager.STREAM_MUSIC)
+                    withContext(Dispatchers.Main) { handleDeviceVolumeChanged(muted) }
+                }
+            } finally {
+                contentResolver.unregisterContentObserver(observer)
+            }
+        }
+
+    private fun handleDeviceVolumeChanged(muted: Boolean) {
         fun ownsLocalPlayback() =
             !castManager.state.value.isConnected &&
                 !AndroidDeviceConnect.manager.remote.isFollowing &&
                 !AndroidListenTogetherManager.isGuestPlaybackLocked
 
-        val muted =
-            audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) == 0 ||
-                audioManager.isStreamMute(AudioManager.STREAM_MUSIC)
         pauseOnMute.onVolumeChanged(
             muted = muted,
             enabled = Settings.shared.pauseOnMute,
@@ -1191,9 +1225,16 @@ class MusicService :
                     return@launch
                 }
                 val previousCastState = castManager.state.value.takeIf { it.isConnected }
-                val position = previousCastState?.positionMs ?: player.getRealtimePositionMs()
+                val queue = player.queueState.value
+                val entry = queue.entries.getOrNull(queue.currentIndex)
+                // Removing a duplicate can change the queue key without starting a new playback request.
+                val currentCast =
+                    previousCastState?.takeIf {
+                        entry != null && !player.queueRequestPending.value &&
+                            (it.forQueueEntry(queue) != null || it.queueEntry?.song === entry.song)
+                    }
+                val position = currentCast?.positionMs ?: player.getRealtimePositionMs()
                 val playing = previousCastState?.isPlaying ?: player.isPlaying.value
-                val duration = previousCastState?.durationMs?.takeIf { it > 0L } ?: player.duration.value
                 val volume = previousCastState?.volume ?: player.volume.value
                 if (previousCastState == null && playing) player.pause()
                 previousCastState?.let { castDisconnectSuppression.beginReplacement() }
@@ -1207,10 +1248,8 @@ class MusicService :
                                     song,
                                     song.previewThumbnailUrl,
                                     resource,
-                                    duration,
-                                    player.queueState.value.let {
-                                        it.entries.getOrNull(it.currentIndex)
-                                    },
+                                    player.duration.value,
+                                    entry,
                                 ),
                             positionMs = position,
                             autoplay = playing,
@@ -1474,9 +1513,16 @@ class MusicService :
 
     private fun observeSettingsChanges() {
         serviceScope.launch {
-            snapshotFlow { Settings.shared.pauseOnMute }.collect {
+            snapshotFlow { Settings.shared.resumeOnBluetoothConnect }.collectLatest { enabled ->
+                connectedAudioOutputs.clear()
+                pendingBluetoothResume = null
+                if (enabled) observeBluetoothOutputs()
+            }
+        }
+        serviceScope.launch {
+            snapshotFlow { Settings.shared.pauseOnMute }.collectLatest { enabled ->
                 pauseOnMute.reset()
-                handleDeviceVolumeChanged()
+                if (enabled) observeDeviceMute()
             }
         }
         serviceScope.launch {
@@ -2320,6 +2366,7 @@ class MusicService :
                             )
                     )
             }
+        if (request.song.isPodcast) finalPodcastWrite?.join()
         podcastProgress.flush()?.join()
         if (stagedShouldCommit == null && !isCurrentRequest()) return false
         val requestedPosition =
@@ -2998,9 +3045,11 @@ class MusicService :
         startId: Int,
     ): Int {
         val foregroundStart = requiresPlaybackForegroundStart(intent)
-        if (foregroundStart) {
+        // Media3 promotes synchronously before Android delivers its actionless self-start.
+        val alreadyPromoted = foregroundStart && intent?.action == null && ::player.isInitialized && isPlaybackOngoing
+        if (foregroundStart && !alreadyPromoted) {
             try {
-                setupNotificationChannel()
+                if (!::player.isInitialized) setupNotificationChannel()
                 // Media buttons and paused notification actions can arrive before a queue is restored.
                 promotePlaybackServiceStart(mediaNotificationProvider?.latestNotification)
             } catch (error: RuntimeException) {
@@ -3223,9 +3272,7 @@ class MusicService :
     }
 
     private suspend fun updateWidgetProgress() {
-        val power = requireNotNull(getSystemService(PowerManager::class.java))
-        val keyguard = requireNotNull(getSystemService(KeyguardManager::class.java))
-        if (!power.isInteractive || keyguard.isKeyguardLocked || !widgetManager.hasProgressWidgets.value) return
+        if (!widgetManager.hasProgressWidgets.value) return
         val song = player.currentSong.value ?: return
         val duration = widgetDuration()
         if (duration <= 0) return
@@ -3382,15 +3429,6 @@ class MusicService :
         return launchFinalPersistence(playbackPersistenceWriter.requestClear())
     }
 
-    private fun launchFinalPersistence(request: PlaybackPersistenceWriter.Request): Job? {
-        finalPlaybackPersistence =
-            CoroutineScope(Dispatchers.IO).launch {
-                runCatching { playbackPersistenceWriter.write(request) }
-                    .onFailure { Timber.e(it, "Failed to persist playback") }
-            }
-        return finalPlaybackPersistence
-    }
-
     internal suspend fun awaitPlaybackRestore() = playbackRestoreJob.join()
 
     private suspend fun restorePersistedPlayback() {
@@ -3401,7 +3439,7 @@ class MusicService :
         }
         val expectedQueueSessionId = queueCoordinator.queueSessionId
         try {
-            finalPlaybackPersistence?.join()
+            awaitFinalPlaybackState()
             val raw = withContext(Dispatchers.IO) { Settings.shared.persistentPlaybackState }
             if (raw.isBlank()) {
                 Settings.shared.pendingContinuePlayback = false
@@ -3794,7 +3832,6 @@ class MusicService :
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         if (::player.isInitialized) {
-            widgetManager.refreshProgressDemand()
             updateWidgetsNow()
         }
     }
@@ -3818,7 +3855,6 @@ class MusicService :
             return
         }
         try {
-            if (::audioManager.isInitialized) audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)
             playbackBenchmark.cancel()
             releasePlaybackState()
         } finally {
@@ -3833,16 +3869,14 @@ class MusicService :
     }
 
     private fun releasePlaybackState() {
-        val checkpoint = saveFinalPlaybackState()
-        updatePodcastProgress()
-        val podcastWrite = podcastProgress.flush()
+        // These writers outlive serviceScope. Only readers need to wait for their writes.
+        saveFinalPlaybackState()
+        val podcastWrite = flushPodcastProgress()
+        if (podcastWrite != null) finalPodcastWrite = podcastWrite
         if (podcastWrite == null) podcastWriterScope.cancel() else podcastWrite.invokeOnCompletion { podcastWriterScope.cancel() }
         // A fading-out song's scrobble is queued before the scope that would finish it is cancelled.
         scrobbleManager.finishFadingOutSession()
-        val historyWrite = listeningHistory.flush()
-        runBlocking {
-            awaitFinalPlaybackCheckpoints(checkpoint, historyWrite, podcastWrite)
-        }
+        listeningHistory.flush()
         isRunning = false
         running.value = false
         if (Settings.shared.enableDiscordIntegration) {
@@ -3852,7 +3886,6 @@ class MusicService :
         AndroidDeviceConnect.manager.remote.detach(syncPlayback.port)
         castManager.closeImmediately()
         serviceScope.cancel()
-        contentResolver.unregisterContentObserver(volumeMuteObserver)
     }
 
     private data class PlaybackFetchResult(

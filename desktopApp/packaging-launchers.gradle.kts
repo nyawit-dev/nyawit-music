@@ -85,23 +85,27 @@ MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;
     }
 
     doLast {
+        val updateArguments =
+            updateInformation?.takeIf { it.isNotBlank() }?.let { listOf("--updateinformation", it) }.orEmpty()
         val processBuilder =
             ProcessBuilder(
-                appImageTool.absolutePath,
-                "--appimage-extract-and-run",
-                "--comp",
-                "zstd",
-                "--mksquashfs-opt",
-                "-b",
-                "--mksquashfs-opt",
-                "1048576",
-                "--mksquashfs-opt",
-                "-Xcompression-level",
-                "--mksquashfs-opt",
-                "19",
-                appDir.absolutePath,
-                outFile.absolutePath,
+                listOf(
+                    appImageTool.absolutePath,
+                    "--appimage-extract-and-run",
+                    "--comp",
+                    "zstd",
+                    "--mksquashfs-opt",
+                    "-b",
+                    "--mksquashfs-opt",
+                    "1048576",
+                    "--mksquashfs-opt",
+                    "-Xcompression-level",
+                    "--mksquashfs-opt",
+                    "19",
+                ) + updateArguments + listOf(appDir.absolutePath, outFile.absolutePath),
             )
+        // appimagetool writes its zsync to the working directory.
+        processBuilder.directory(outFile.parentFile)
         processBuilder.environment().remove("SOURCE_DATE_EPOCH")
         val process = processBuilder.inheritIO().start()
 
@@ -109,6 +113,8 @@ MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;
         if (exitCode != 0) {
             throw GradleException("appimagetool failed with exit code $exitCode")
         }
+        // The zsync names the unpublished file; releases regenerate it for the published name.
+        File("${outFile.absolutePath}.zsync").delete()
 
         outFile.setExecutable(true, false)
     }
