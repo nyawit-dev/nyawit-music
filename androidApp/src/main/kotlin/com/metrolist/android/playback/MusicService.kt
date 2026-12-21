@@ -68,7 +68,9 @@ import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
 import com.metrolist.android.models.PersistPlayerState
 import com.metrolist.android.models.PlaybackPersistenceWriter
-import com.metrolist.android.models.decodePersistPlayerState
+import com.metrolist.android.models.readPersistPlayerState
+import com.metrolist.android.models.restorePlayerState
+import com.metrolist.android.models.writePersistPlayerState
 import com.metrolist.android.utils.isAndroidTv
 import com.metrolist.android.widget.EXTRA_WIDGET_COMMAND_TOKEN
 import com.metrolist.android.widget.MetrolistWidgetManager
@@ -228,6 +230,9 @@ import com.metrolist.shared.generated.resources.start_radio as sharedStartRadio
 
 private const val QUEUE_RESOLVE_RETRY_DELAY_MS = 350L
 private const val CONTENT_METADATA_TIMEOUT_MS = 2_000L
+
+// How long a start command that arrives during a cold start waits for startup before the service gives it up.
+private const val STARTUP_START_TIMEOUT_MS = 10_000L
 private const val MAX_CAST_STAGED_BYTES = 512L * 1024 * 1024
 private const val MIN_CAST_FREE_BYTES = 16L * 1024 * 1024
 
@@ -317,7 +322,7 @@ class MusicService :
         private val playbackPersistenceWriter =
             PlaybackPersistenceWriter(
                 writePosition = { Settings.shared.persistentPlaybackPosition = it },
-                writeStoredValue = { Settings.shared.persistentPlaybackState = it },
+                writeStoredValue = ::writePersistPlayerState,
             )
         private var finalPlaybackPersistence: Job? = null
         private var finalPodcastWrite: Job? = null
@@ -367,7 +372,7 @@ class MusicService :
             playbackPersistenceWriter.consumePlayWhenReady(
                 expectedWriterRevision = expectedWriterRevision,
                 expectedStateRevision = expectedStateRevision,
-                readState = { Settings.shared.persistentPlaybackState },
+                readState = ::readPersistPlayerState,
                 readPosition = { Settings.shared.persistentPlaybackPosition },
                 shouldCommit = { !isRunning && !running.value && shouldCommit() },
             )
@@ -639,6 +644,7 @@ class MusicService :
     }
 
     override fun onBind(intent: Intent?): IBinder? {
+        if (!(application as App).ensureBoundServiceInfrastructure()) return null
         initializePlaybackIfNeeded()
         if (!::player.isInitialized) return null
         return if (intent?.getBooleanExtra("internal_bind", false) == true) binder else super.onBind(intent)
@@ -791,7 +797,7 @@ class MusicService :
                 mediaItemResolver = automotiveLibrary::resolveCachedSong,
                 queueTitle = queueCoordinator.queueTitle,
                 automotivePlaybackRequestGate = automotivePlaybackRequestGate,
-                deviceConnectInterceptor = AndroidDeviceConnect::intercept,
+                deviceConnectInterceptor = { command, queue -> AndroidDeviceConnect.intercept(command, queue) },
                 isDeviceConnectFollowing = { AndroidDeviceConnect.manager.remote.isFollowing },
                 scope = serviceScope,
                 awaitLikes = { (application as App).startup.await() },
@@ -3039,6 +3045,8 @@ class MusicService :
         }
     }
 
+    // super.onStartCommand runs in handleStartCommand, which waits for startup when the process starts cold.
+    @SuppressLint("MissingSuperCall")
     override fun onStartCommand(
         intent: Intent?,
         flags: Int,
@@ -3058,11 +3066,43 @@ class MusicService :
                 return START_NOT_STICKY
             }
         }
+        val app = application as App
+        if (!app.startup.isReady && !app.restoringBackup && !app.recovery.isRecovering) {
+            serviceScope.launch(start = CoroutineStart.UNDISPATCHED) {
+                val ready =
+                    try {
+                        withTimeoutOrNull(STARTUP_START_TIMEOUT_MS) { app.startup.await() } != null
+                    } catch (error: CancellationException) {
+                        if (!isActive) throw error
+                        false
+                    }
+                if (ready) {
+                    handleStartCommand(intent, flags, startId, foregroundStart)
+                } else {
+                    // Do not stay foreground for a command that startup will never let us handle.
+                    if (foregroundStart && !::player.isInitialized) {
+                        ServiceCompat.stopForeground(this@MusicService, ServiceCompat.STOP_FOREGROUND_REMOVE)
+                    }
+                    stopSelf(startId)
+                }
+            }
+        } else {
+            handleStartCommand(intent, flags, startId, foregroundStart)
+        }
+        return START_NOT_STICKY
+    }
+
+    private fun handleStartCommand(
+        intent: Intent?,
+        flags: Int,
+        startId: Int,
+        foregroundStart: Boolean,
+    ) {
         initializePlaybackIfNeeded(notificationChannelReady = foregroundStart)
         if (!::player.isInitialized) {
             if (foregroundStart) ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf(startId)
-            return START_NOT_STICKY
+            return
         }
         if (foregroundStart) {
             foregroundStartCleanupJob?.cancel()
@@ -3119,7 +3159,6 @@ class MusicService :
                 }
             }
         }
-        return START_NOT_STICKY
     }
 
     private fun toggleFavorite() {
@@ -3440,17 +3479,16 @@ class MusicService :
         val expectedQueueSessionId = queueCoordinator.queueSessionId
         try {
             awaitFinalPlaybackState()
-            val raw = withContext(Dispatchers.IO) { Settings.shared.persistentPlaybackState }
-            if (raw.isBlank()) {
+            val saved = withContext(Dispatchers.IO) { restorePlayerState() }
+            if (saved == null) {
                 Settings.shared.pendingContinuePlayback = false
                 return
             }
             val restoreModes = Settings.shared.rememberShuffleAndRepeat
             val blocked = queueBlockFilter()
-            val position = withContext(Dispatchers.IO) { Settings.shared.persistentPlaybackPosition }
             val (state, restoredQueue) =
                 withContext(Dispatchers.Default) {
-                    decodePersistPlayerState(raw, position).restoredPlaybackState(restoreModes, blocked)
+                    saved.restoredPlaybackState(restoreModes, blocked)
                 }
             val restoredSongs = restoredQueue.displayedItems
             if (restoredSongs.isEmpty()) {

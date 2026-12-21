@@ -15,7 +15,7 @@ import com.metrolist.android.R
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.deviceconnect.toDeviceConnectRepeatMode
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
-import com.metrolist.android.models.decodePersistPlayerState
+import com.metrolist.android.models.restorePlayerState
 import com.metrolist.shared.api.PlaylistPage
 import com.metrolist.shared.cast.CastDevice
 import com.metrolist.shared.cast.CastState
@@ -587,10 +587,8 @@ class PlayerConnection(
                 val restored =
                     withContext(Dispatchers.IO) {
                         runCatching {
-                            val raw = Settings.shared.persistentPlaybackState
-                            if (raw.isBlank()) return@runCatching null
-                            decodePersistPlayerState(raw, Settings.shared.persistentPlaybackPosition)
-                                .restoredPlaybackState(Settings.shared.rememberShuffleAndRepeat, queueBlockFilter())
+                            restorePlayerState()
+                                ?.restoredPlaybackState(Settings.shared.rememberShuffleAndRepeat, queueBlockFilter())
                         }.onFailure { Timber.w(it, "Could not restore playback preview") }.getOrNull()
                     } ?: return@launch
                 if (bindingRequested || musicService != null || MusicService.running.value) return@launch
@@ -891,12 +889,12 @@ class PlayerConnection(
         playWhenConnected(generation) { playSongInternal(song, url, startPositionMs, startVideo) }
     }
 
-    private fun localSongChangeStartsPlayback(): Boolean =
+    private fun localSongChangeStartsPlayback(sessionPlaying: Boolean? = null): Boolean =
         _castState.value.isConnected ||
             shouldPlayAfterSongChange(
                 keepPaused = Settings.shared.keepPausedOnSongChange,
-                hasCurrentSong = _currentSong.value != null,
-                playbackRequested = musicService?.player?.wantsPlayback == true,
+                hasCurrentSong = sessionPlaying != null || _currentSong.value != null,
+                playbackRequested = sessionPlaying ?: (musicService?.player?.wantsPlayback == true),
             )
 
     private fun playSongInternal(
@@ -1494,8 +1492,11 @@ class PlayerConnection(
         player.skipToQueueItem(if (toIndex >= 0) toIndex else index, resumePlayback = localSongChangeStartsPlayback())
     }
 
-    override fun skipToQueueEntry(entryKey: Long) {
-        if (deferUntilConnected { skipToQueueEntry(entryKey) }) return
+    override fun skipToQueueEntry(
+        entryKey: Long,
+        backward: Boolean,
+    ) {
+        if (deferUntilConnected { skipToQueueEntry(entryKey, backward) }) return
         if (AndroidListenTogetherManager.isGuestPlaybackLocked) return
         val player = musicService?.player ?: return
         val state = player.queueState.value
@@ -1510,14 +1511,18 @@ class PlayerConnection(
                     index = index,
                     toIndex = targetIndex,
                     promoteSuggestion = updatedSong != null,
+                    preservePlaying = backward && Settings.shared.keepPausedOnSongChange,
+                    startPlaying =
+                        if (backward) localSongChangeStartsPlayback(AndroidDeviceConnect.manager.remote.sessionPlaying) else null,
                 ),
                 expectedQueue = expectedQueue,
+                requireActiveSession = backward,
             )
         ) {
             return
         }
         if (updatedSong != null) player.moveQueueItem(index, targetIndex, updatedSong)
-        player.skipToQueueItem(targetIndex, resumePlayback = localSongChangeStartsPlayback())
+        player.skipToQueueItem(targetIndex, resumePlayback = localSongChangeStartsPlayback(), backward = backward)
     }
 
     fun setPlaybackPitch(pitch: Float) {
