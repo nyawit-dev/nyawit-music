@@ -305,7 +305,6 @@ fun LyricsView(
     isLiquidBackground: Boolean = Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.LIQUID,
 ) {
     val compactLines = LocalCompactPlayerLyrics.current
-    val itemGap = if (compactLines) 2.dp else 16.dp
     val textColor = resolveLyricsTextColor(textColor)
     val translationShimmer = rememberTranslationShimmer(translationProgress.isTranslating && isVisible)
     val shimmerColor = MaterialTheme.colorScheme.primary
@@ -758,7 +757,7 @@ fun LyricsView(
         val bottomPaddingDp = with(density) { (viewportHeightPx - anchorY).toDp() } + keepAliveZoneDp
         val anchorPx = anchorY.toInt()
 
-        val gapPx = with(density) { itemGap.roundToPx() }
+        val gapPx = with(density) { LYRICS_ITEM_GAP_DP.roundToPx() }
         val latestAnchorPx by rememberUpdatedState(anchorPx)
         val latestKeepAliveZonePx by rememberUpdatedState(keepAliveZonePx)
         val latestViewportHeightPx by rememberUpdatedState(viewportHeightPx)
@@ -1589,7 +1588,7 @@ fun LyricsView(
                                                     }
 
                                                 Box(
-                                                    modifier = Modifier.fillMaxWidth().padding(bottom = itemGap),
+                                                    modifier = Modifier.fillMaxWidth().padding(bottom = LYRICS_ITEM_GAP_DP),
                                                     contentAlignment = Alignment.Center,
                                                 ) {
                                                     CompositionLocalProvider(LocalLyricsAnimationVisible provides isVisible) {
