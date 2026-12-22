@@ -10,6 +10,7 @@ import com.metrolist.shared.model.SortDirection
 import com.russhwolf.settings.MapSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import com.russhwolf.settings.Settings as MultiplatformSettings
@@ -129,6 +130,32 @@ class LegacySettingsMigrationTest {
     }
 
     @Test
+    fun restoreSkipsSettingsThisVersionNoLongerReads() {
+        val backup =
+            PortableSettings(
+                entries =
+                    listOf(
+                        PortableSetting("uiEnhancements", SettingType.BOOLEAN, "true"),
+                        PortableSetting("dynamicTheme", SettingType.STRING, "retyped"),
+                        PortableSetting("keepScreenOn", SettingType.BOOLEAN, "true"),
+                        PortableSetting("hideExplicit", SettingType.BOOLEAN, "true"),
+                    ),
+            )
+        val backing = MapSettings()
+        val settings = Settings(backing)
+        settings.importBackupSettings(backup)
+        assertTrue(settings.hideExplicit)
+        assertEquals(KeepScreenOnMode.PLAYER_AND_LYRICS, settings.keepScreenOnMode)
+        assertFalse(backing.hasKey("uiEnhancements"))
+        assertFalse(backing.hasKey("dynamicTheme"))
+        assertFailsWith<IllegalArgumentException> {
+            settings
+                .importBackupSettings(PortableSettings(entries = listOf(PortableSetting("hideExplicit", SettingType.BOOLEAN, "damaged"))))
+        }
+        assertTrue(settings.hideExplicit)
+    }
+
+    @Test
     fun changingAudioFocusLeavesPortableBackupsCompatibleWithOlderReaders() {
         val settings = Settings(MapSettings())
         val original = settings.exportBackupSettings()
@@ -170,12 +197,26 @@ class LegacySettingsMigrationTest {
                 LyricsProvider.PAXSENIX,
                 LyricsProvider.LRCRED,
                 LyricsProvider.LIMUSIC,
+                LyricsProvider.YOUTUBESUBTITLE,
+                LyricsProvider.YOUTUBE,
+                LyricsProvider.SIMPMUSIC,
             )
         val order = LyricsProvider.parseUserOrderFromStoredCsv(settings.lyricsProviderOrder)
         assertEquals(expected, order)
         assertEquals(
             setOf(LyricsProvider.LRCLIB, LyricsProvider.KUGOU),
             LyricsProvider.parseEnabledFromStoredCsv(settings.lyricsEnabledProviders),
+        )
+        // Stored lists predate the YouTube and SimpMusic switches and must not turn those sources off.
+        assertEquals(
+            listOf(
+                LyricsProvider.KUGOU,
+                LyricsProvider.LRCLIB,
+                LyricsProvider.YOUTUBESUBTITLE,
+                LyricsProvider.YOUTUBE,
+                LyricsProvider.SIMPMUSIC,
+            ),
+            settings.lyricsFetchProviders,
         )
         assertFalse(backing.hasKey("enableLyricsPlus"))
         settings.lyricsProviderOrder = order.joinToString(",") { it.name }

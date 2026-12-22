@@ -1263,6 +1263,12 @@
     <string name="lyrics_provider_paxsenix_description">Paxsenix searches Apple Music and retrieves word-synced lyrics, background vocals and transliterations</string>
     <!-- Translators: Supporting text beneath the provider Lyprio option in the lyrics. -->
     <string name="lyrics_provider_lyrics_plus_description">Multi-backend source with word or line timing, singer roles, background vocals, and transliterations</string>
+    <!-- Translators: Supporting text beneath the YouTube Captions option in the lyrics sources. -->
+    <string name="lyrics_provider_youtube_captions_description">Captions of the exact YouTube video, with word timing when available</string>
+    <!-- Translators: Supporting text beneath the YouTube Music option in the lyrics sources. -->
+    <string name="lyrics_provider_youtube_music_description">Line-synced or plain lyrics from YouTube Music</string>
+    <!-- Translators: Supporting text beneath the SimpMusic option in the lyrics sources. -->
+    <string name="lyrics_provider_simpmusic_description">Community lyrics matched by YouTube ID. Automatic lookup uses this source only for music videos.</string>
     <!-- Translators: Supporting text beneath the provider unknown option in the lyrics. -->
     <string name="lyrics_provider_unknown_description">Additional lyric source</string>
     <!-- Translators: Label for text position left in the lyrics. -->
@@ -2156,6 +2162,7 @@
     <string name="brand_google_translate" translatable="false">Google Translate</string>
     <!-- Translators: Option or section label for Lyprio in the settings. -->
     <string name="brand_lyprio" translatable="false">Lyprio</string>
+    <string name="brand_simpmusic" translatable="false">SimpMusic</string>
     <!-- Translators: Option or section label for better lyrics in the settings. -->
     <string name="brand_better_lyrics" translatable="false">BetterLyrics</string>
     <string name="brand_limusic" translatable="false">Limusic</string>
@@ -4298,6 +4305,8 @@
     <!-- Translators: Label for done editing; retained for translation compatibility but not currently referenced by app code. -->
     <!-- Translators: Imperative action label for edit sidebar in the desktop app. -->
     <string name="edit_sidebar">Edit sidebar</string>
+    <!-- Translators: Supporting text beneath the edit sidebar action in the desktop Appearance settings. -->
+    <string name="edit_sidebar_summary">Show, hide or reorder sidebar items</string>
     <!-- Translators: Label for exit fullscreen in the connected-player controls and player menu. -->
     <string name="exit_fullscreen">Exit fullscreen</string>
     <!-- Translators: Label for fullscreen in the connected-player controls and player menu. -->
@@ -4939,8 +4948,6 @@
     <!-- Translators: Error message about failed to export logs in the desktop app. -->
     <string name="failed_to_export_logs">Failed to export logs</string>
     <!-- Translators: Imperative action label for collapse sidebar in the desktop app. -->
-    <!-- Translators: Imperative action label for expand sidebar in the app navigation. -->
-    <string name="expand_sidebar">Expand sidebar</string>
     <!-- Translators: Label for imported playlist in the playlist import and Backup & Restore. -->
     <string name="imported_playlist">Imported playlist</string>
     <!-- Translators: Label for song type in the media cards and search. -->

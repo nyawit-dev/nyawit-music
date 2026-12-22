@@ -1,18 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Imported from the official Metrolist Android translations. -->
-<!-- Source revision: 6ee482cbe3a076092436a3cb1b53571ffead3097 -->
-<!-- See docs/translation-attribution.md for credits and licensing. -->
-<resources>
+<!-- Upstream InnerTune strings -->
+<!-- Do not add new features here -->
+<!-- Try to re-use strings here, but be careful on its usage e.g. verb vs noun -->
+<!-- "InnerTune" is replaced with "Metrolist" -->
+<!-- Imported from the official Metrolist Android translations. --><!-- Source revision: 6ee482cbe3a076092436a3cb1b53571ffead3097 --><!-- See docs/translation-attribution.md for credits and licensing. --><resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Bottom navigation -->
+    <!-- Top bar -->
+    <!-- Home -->
     <string name="forgotten_favorites">Forgotten favourites</string>
     <string name="audio_boost">Preamp</string>
     <string name="equalizer_usage_warning">The Nyawit Music team assumes no responsibility for your use of MetroEQ.</string>
     <string name="song_cache_location_custom">Custom folder</string>
     <string name="song_cache_location_custom_desc">Folder selected with the Storage Access Framework</string>
     <string name="lyrics_text_position_center">Centre</string>
-    <string name="sentry_reporting">Crash and performance reports</string>
-    <string name="sentry_reporting_desc">Send crashes, errors, performance data and playback details such as track info to Sentry. The app removes credentials.</string>
-    <string name="equalizer_create_custom">Create custom EQ</string>
-    <string name="equalizer_band_gain">%1$s Hz · %2$s dB</string>
+    <!-- Privacy Settings -->
+    <!-- Settings: Android Auto -->
+    <!-- Settings: Backup & Restore -->
+    <!-- Settings: Content Filters -->
+    <!-- Settings: Listen Together -->
+    <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
+    <!-- Settings: Player Style -->
     <string name="lyrics_timing_unsynced">Unsynced lyrics</string>
     <string name="lyrics_timing_line_synced">Line-synced lyrics</string>
     <string name="lyrics_timing_word_synced">Word-synced lyrics</string>
@@ -54,43 +61,9 @@
     <string name="no_compatible_devices">No compatible Google Cast, FCast, DLNA, or Nyawit Music device found.</string>
     <string name="show_player_cast_button">Show Cast button</string>
     <string name="show_player_video_button">Show audio/video picker</string>
-    <string name="onboarding_language_lyrics_description">Choose the app language and how lyrics appear.</string>
-    <string name="onboarding_playback_description">Choose whether to play music on TVs and speakers.</string>
-    <string name="ai_translation_enable">Translate lyrics</string>
-    <string name="ai_translation_enable_description">Show lyrics in your language below the original words</string>
-    <string name="lyrics_romanization_enable">Show lyrics in Latin letters</string>
-    <string name="lyrics_romanization_enable_description">Show how lyrics sound in Latin letters, for languages such as Japanese, Korean or Russian</string>
-    <string name="cast">Play on TVs and speakers</string>
-    <string name="play_music_videos_description">Show the video for songs that have one (uses more data)</string>
-    <string name="cast_description">Play music on your TV, Chromecast or Sonos speakers using the same Wi-Fi</string>
-    <string name="app_language">App language</string>
-    <string name="hide_from_library_local">Hide locally</string>
-    <string name="collection_sort_most_played">Most played</string>
-    <string name="artist_play_all">Play all</string>
-    <string name="subscribed_to_artist">Subscribed to %1$s</string>
-    <string name="add_to_playlist">Add to playlist</string>
-    <string name="action_like">Like</string>
-    <string name="subscribe">Subscribe</string>
-    <string name="unsubscribe">Unsubscribe</string>
-    <string name="menu_controls">Controls</string>
-    <string name="add_to_favorites">Add to favourites</string>
-    <string name="remove_from_favorites">Remove from favourites</string>
-    <string name="error_occurred">An error occurred</string>
-    <string name="mini_player_subscribe_artist">Subscribe to artist</string>
-    <string name="mini_player_unsubscribe_artist">Unsubscribe from artist</string>
-    <string name="animated_artwork_cache">Animated artwork cache</string>
-    <string name="max_animated_artwork_cache_size">Maximum animated artwork cache size</string>
-    <string name="clear_animated_artwork_cache">Clear animated artwork cache</string>
-    <string name="clear_animated_artwork_cache_dialog">Clear all cached animated covers and Canvas videos? They will need to load again when you are online.</string>
-    <string name="file_size_unit_byte">B</string>
-    <string name="file_size_unit_kilobyte">kB</string>
-    <string name="file_size_unit_megabyte">MB</string>
-    <string name="file_size_unit_gigabyte">GB</string>
-    <string name="file_size_unit_terabyte">TB</string>
-    <string name="partial_song_count">≥ %1$s</string>
-    <string name="http_status_code">HTTP %1$d</string>
-    <string name="playlist_add_progress">Processed %1$d of %2$d tracks</string>
-    <string name="upload_sign_in_required">Sign in to YouTube Music before uploading songs.</string>
+    <!-- Statistics chart units and legend. -->
+    <!-- Music Recognition screen -->
+    <!-- About screen -->
     <string name="upload_unsupported_type">Unsupported file type. Use mp3, m4a, wma, flac, or ogg.</string>
     <string name="upload_empty_file">The selected file is empty or its size is unavailable.</string>
     <string name="upload_too_large">YouTube Music uploads must be smaller than 300 MB.</string>
@@ -324,6 +297,7 @@
     <string name="settings_thumbnail_shape_summary">Choose the shape of artwork in the expanded player</string>
     <string name="settings_audio_quality_summary">Higher quality uses more data and storage</string>
     <string name="settings_resume_prompt_summary">Ask before resuming the saved queue when the app starts</string>
-    <string name="settings_player_layout_summary">Change the arrangement of artwork and playback controls</string>
-    <string name="settings_filter_q_summary">Q controls the width or resonance of the selected filter</string>
+    <!-- Raw template tokens are not translated: the same text is inserted into the template. -->
+    <!-- Support diagnostics stay in English so reports are readable across locales. -->
+    <!-- Remote API (HTTP endpoints for scripts, with an optional MCP adapter for AI assistants) -->
 </resources>
