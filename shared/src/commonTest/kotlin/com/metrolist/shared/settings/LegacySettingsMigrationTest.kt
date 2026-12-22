@@ -1,9 +1,11 @@
 package com.metrolist.shared.settings
 
 import com.metrolist.shared.constants.AutoDownloadPlaylistAdditionsKey
+import com.metrolist.shared.constants.AutoInstallUpdatesKey
 import com.metrolist.shared.constants.DownloadedCollectionSortDirectionKey
 import com.metrolist.shared.constants.DownloadedCollectionSortKey
 import com.metrolist.shared.constants.KeepDownloadedPlaylistsJsonKey
+import com.metrolist.shared.constants.UpdateInstallMethodKey
 import com.metrolist.shared.model.CollectionSort
 import com.metrolist.shared.model.LyricsProvider
 import com.metrolist.shared.model.SortDirection
@@ -166,6 +168,20 @@ class LegacySettingsMigrationTest {
     }
 
     @Test
+    fun restoredEndpointReachesOnlyProvidersWithAnEditableOne() {
+        val settings = Settings(MapSettings())
+        val endpoint = "http://192.168.1.10:11434/v1/chat/completions"
+        settings.importBackupSettings(
+            PortableSettings(entries = listOf(PortableSetting("lyricsAiBaseUrl", SettingType.STRING, endpoint))),
+        )
+        for (provider in listOf("OpenAI", "Anthropic", "OpenAI-compatible")) settings.setLyricsAiApiKey(provider, "key")
+
+        assertEquals("key" to "https://api.openai.com/v1/chat/completions", settings.lyricsAiCredentials("OpenAI"))
+        assertEquals("key" to "https://api.anthropic.com/v1/messages", settings.lyricsAiCredentials("Anthropic"))
+        assertEquals("key" to endpoint, settings.lyricsAiCredentials("OpenAI-compatible"))
+    }
+
+    @Test
     fun rollbackKeepsTheExactLocaleAndSessionSnapshot() {
         val backing = MapSettings()
         val settings = Settings(backing)
@@ -176,6 +192,26 @@ class LegacySettingsMigrationTest {
         settings.restoreBackupSettingsSnapshot(snapshot)
         assertEquals("SYSTEM_DEFAULT", settings.contentLanguage)
         assertEquals("null", settings.visitorData)
+    }
+
+    @Test
+    fun restoringBackupsKeepsTheUpdateInstallerOfThisDevice() {
+        val settings = Settings(MapSettings())
+        val original = settings.exportBackupSettings()
+        settings.updateInstallMethod = "SHIZUKU"
+        assertEquals(original, settings.exportBackupSettings())
+
+        settings.importBackupSettings(
+            PortableSettings(
+                entries =
+                    listOf(
+                        PortableSetting(UpdateInstallMethodKey, SettingType.STRING, "ROOT"),
+                        PortableSetting(AutoInstallUpdatesKey, SettingType.BOOLEAN, "true"),
+                    ),
+            ),
+        )
+        assertEquals("SHIZUKU", settings.updateInstallMethod)
+        assertFalse(settings.autoInstallUpdates)
     }
 
     @Test
