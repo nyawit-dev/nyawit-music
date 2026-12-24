@@ -72,6 +72,30 @@ class AppRunTest(unittest.TestCase):
         self.launch()
         self.assertFalse(self.data.exists())
 
+    def test_replaces_only_its_own_legacy_entry(self):
+        applications = self.data / 'applications'
+        applications.mkdir(parents=True)
+        legacy = applications / 'Metrolist.desktop'
+        stable = applications / 'com.metrolist.desktop.desktop'
+        nightly = applications / 'com.metrolist.desktop.nightly.desktop'
+        other = 'Exec=env "/opt/stable.AppImage" %u\nX-Metrolist-AppImage=true\n'
+
+        legacy.write_text('user entry')
+        self.launch()
+        self.assertEqual('user entry', legacy.read_text())
+        self.assertFalse(stable.exists())
+        legacy.write_text(other)
+        self.launch()
+        self.assertFalse(legacy.exists())
+        legacy.write_text(other)
+        (self.app / 'com.metrolist.desktop.desktop').rename(self.app / nightly.name)
+        self.launch()
+        self.assertTrue(legacy.exists())
+        self.assertTrue(stable.exists())
+        legacy.write_text(nightly.read_text())
+        self.launch()
+        self.assertFalse(legacy.exists())
+
     def test_extracted_packages_do_not_install_an_appimage_entry(self):
         del self.env['APPIMAGE']
         self.launch()

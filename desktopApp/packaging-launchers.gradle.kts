@@ -6,6 +6,8 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 
 val appVersion = providers.gradleProperty("appVersion").get()
+val linuxAppId = extra["linuxAppId"] as String
+val linuxAppName = if (linuxAppId.endsWith(".nightly")) "Metrolist (nightly)" else "Metrolist"
 
 // Metrolist Manager installs a portable ZIP only when this matches its own architecture.
 val windowsManifestArchitecture =
@@ -64,15 +66,17 @@ MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;
             """.trimIndent(),
         )
         Files.createSymbolicLink(
-            file("${appDir.absolutePath}/com.metrolist.desktop.desktop").toPath(),
-            File("usr/share/applications/com.metrolist.desktop.desktop").toPath(),
+            file("${appDir.absolutePath}/$linuxAppId.desktop").toPath(),
+            File("usr/share/applications/$linuxAppId.desktop").toPath(),
         )
-        val metainfoFile = file("${appDir.absolutePath}/usr/share/metainfo/com.metrolist.desktop.metainfo.xml")
+        val metainfoFile = file("${appDir.absolutePath}/usr/share/metainfo/$linuxAppId.metainfo.xml")
         metainfoFile.parentFile.mkdirs()
         metainfoFile.writeText(
             rootProject
                 .file("flatpak/com.metrolist.desktop.metainfo.xml")
                 .readText()
+                .replace("com.metrolist.desktop", linuxAppId)
+                .replace("<name>Metrolist</name>", "<name>$linuxAppName</name>")
                 .replace("@VERSION@", appVersion)
                 .replace("@DATE@", LocalDate.now(ZoneOffset.UTC).toString()),
         )
