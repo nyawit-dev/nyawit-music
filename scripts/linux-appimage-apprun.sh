@@ -8,7 +8,7 @@ export MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-131072}"
 
 # Entries the user or another tool created stay alone.
 is_own_entry() {
-    [ -f "$1" ] && grep -qx 'X-Metrolist-AppImage=true' "$1"
+    [ -f "$1" ] && grep -Eqx 'X-(Metrolist|NyawitMusic)-AppImage=true' "$1"
 }
 
 install_desktop_entry() {
@@ -68,9 +68,8 @@ install_desktop_entry() {
         rm -f "$entry"
         return 1
     fi
-    # The nightly removes only an entry that starts itself, because the other one belongs to the stable AppImage.
-    if is_own_entry "$legacy" &&
-        { [ "$app_id" = com.metrolist.desktop ] || grep -qxF "Exec=env \"$launcher\" %u" "$legacy"; }; then
+    # Remove the legacy Metrolist entry when it was installed by an AppImage; user entries stay alone.
+    if is_own_entry "$legacy"; then
         rm -f "$legacy"
     fi
 }
