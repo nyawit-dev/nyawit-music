@@ -29,17 +29,13 @@ install_desktop_entry() {
         done
     fi
     app_id="$(basename "$source" .desktop)"
-    target="$data_home/applications/NyawitMusic.desktop"
-    # AppImages up to 14.2.0 named the entry Metrolist.desktop in both channels, and packages still may.
-    legacy="$data_home/applications/Metrolist.desktop"
+    # A system package entry wins over the AppImage.
     old_ifs="$IFS"
     IFS=:
     for directory in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
-        if [ -f "$directory/applications/NyawitMusic.desktop" ]; then
+        [ "${directory%/}" != "${data_home%/}" ] || continue
+        if [ -f "$directory/applications/NyawitMusic.desktop" ] || [ -f "$directory/applications/$app_id.desktop" ]; then
             IFS="$old_ifs"
-            # A leftover per-user entry of the same name would hide the installed package or Flatpak.
-            if is_own_entry "$target"; then rm -f "$target"; fi
-            if [ "$app_id" = com.metrolist.desktop ] && is_own_entry "$legacy"; then rm -f "$legacy"; fi
             return 0
         fi
     done
@@ -49,32 +45,35 @@ install_desktop_entry() {
         *'
 '*|*"$cr"*) return 1 ;;
     esac
-    target="$data_home/applications/NyawitMusic.desktop"
-    # Leave entries the user or another tool created alone.
-    if [ -f "$target" ] && ! grep -qx 'X-NyawitMusic-AppImage=true' "$target"; then
-        return 0
-    fi
     icon="$data_home/icons/hicolor/512x512/apps/NyawitMusic.png"
     mkdir -p "$data_home/applications" "$(dirname "$icon")" || return 1
     cp "$APPDIR/NyawitMusic.png" "$icon" || return 1
     # Desktop entries unescape strings before parsing quoted Exec arguments.
-    launcher="$(printf '%s' "$APPIMAGE" | sed -e 's/\\/\\\\\\\\/g' -e 's/["`$]/\\\\&/g' -e 's/%/%%/g')"
+    launcher="$(printf '%s' "$APPIMAGE" | sed -e 's/\\/\\\\/g' -e 's/["`$]/\\&/g' -e 's/%/%%/g')"
     icon="$(printf '%s' "$icon" | sed 's/\\/\\\\/g')"
-    entry="$(mktemp "$data_home/applications/.NyawitMusic.XXXXXX")" || return 1
-    if ! {
-        while IFS= read -r line || [ -n "$line" ]; do
-            case "$line" in
-                Exec=*) printf 'Exec=env "%s" %%u\n' "$launcher" ;;
-                Icon=*) printf 'Icon=%s\n' "$icon" ;;
-                *) printf '%s\n' "$line" ;;
-            esac
-        done < "$APPDIR/NyawitMusic.desktop" > "$entry" &&
-            printf '%s\n' 'X-NyawitMusic-AppImage=true' >> "$entry"
-    } || ! chmod 644 "$entry" || ! mv -f "$entry" "$target"; then
-        rm -f "$entry"
-        return 1
-    fi
-    # Remove the legacy entry when the AppImage is stable, or when it starts the same launcher; nightly stays.
+    marker='X-Metrolist-AppImage=true'
+    [ "$app_id" = com.metrolist.desktop ] || marker='X-NyawitMusic-AppImage=true'
+    # Install the canonical entry plus the NyawitMusic alias used by the fork.
+    for target in "$data_home/applications/$app_id.desktop" "$data_home/applications/NyawitMusic.desktop"; do
+        if [ -f "$target" ] && ! grep -Eqx 'X-(Metrolist|NyawitMusic)-AppImage=true' "$target"; then
+            continue
+        fi
+        entry="$(mktemp "$data_home/applications/.NyawitMusic.XXXXXX")" || return 1
+        if ! {
+                while IFS= read -r line || [ -n "$line" ]; do
+                    case "$line" in
+                        Exec=*) printf 'Exec=env "%s" %%u\n' "$launcher" ;;
+                        Icon=*) printf 'Icon=%s\n' "$icon" ;;
+                        *) printf '%s\n' "$line" ;;
+                    esac
+                done < "$source" > "$entry" && printf '%s\n' "$marker" >> "$entry"
+            } || ! chmod 644 "$entry" || ! mv -f "$entry" "$target"; then
+            rm -f "$entry"
+            return 1
+        fi
+    done
+    # Remove the legacy Metrolist entry when the AppImage is stable, or when it starts the same launcher; nightly stays.
+    legacy="$data_home/applications/Metrolist.desktop"
     if is_own_entry "$legacy" && {
             [ "$app_id" = com.metrolist.desktop ] || [ "$app_id" = NyawitMusic ] ||
             grep -qxF "Exec=env \"$launcher\" %u" "$legacy"
