@@ -6305,4 +6305,35 @@
     <string name="remote_api_revoke">Revoke</string>
     <!-- Translators: %1$s is the name of a client. -->
     <string name="remote_api_revoke_message">%1$s is disconnected and can no longer connect. This cannot be undone.</string>
+
+<string name="account_keyring_save_required">Unlock or create a system keyring to store your account details securely.</string>
+<string name="account_unlock_keyring">Unlock keyring</string>
+<string name="app_name_debug" translatable="false">Nyawit Music Debug</string>
+<string name="audio_output_device">Audio output device</string>
+<string name="audio_output_disconnected">%1$s (not connected)</string>
+<string name="audio_output_system_default">System default</string>
+<string name="crash_app_version" translatable="false">Nyawit Music %1$s</string>
+<string name="crash_clear_description" translatable="false">This deletes every saved crash log on this device.</string>
+<string name="crash_clear_title" translatable="false">Delete crash logs?</string>
+<string name="crash_continue" translatable="false">Continue</string>
+<string name="crash_copy_link" translatable="false">Copy link</string>
+<string name="crash_delete" translatable="false">Delete</string>
+<string name="crash_description_continue" translatable="false">Continue to keep listening. To help us fix this, share the log, not a screenshot.</string>
+<string name="crash_description_save" translatable="false">Restart to keep listening. To help us fix this, save the log and share it, not a screenshot.</string>
+<string name="crash_log" translatable="false">Crash log</string>
+<string name="crash_logs_empty" translatable="false">No crash logs</string>
+<string name="crash_logs_empty_description" translatable="false">If Nyawit Music crashes, its log is saved here.</string>
+<string name="crash_save_log" translatable="false">Save log</string>
+<string name="crash_share_link" translatable="false">Share link</string>
+<string name="crash_today" translatable="false">Today, %1$s</string>
+<string name="crash_updates_available" translatable="false">Update available</string>
+<string name="crash_updates_nightly_hint" translatable="false">The nightly may fix this crash</string>
+<string name="crash_updates_release_hint" translatable="false">Nyawit Music %1$s may fix this crash</string>
+<string name="crash_upload_failed_hint" translatable="false">Tap to try again, or share the log instead.</string>
+<string name="crash_uploaded" translatable="false">Log uploaded</string>
+<string name="crash_yesterday" translatable="false">Yesterday, %1$s</string>
+<string name="desktop_wayland_unavailable">Nyawit Music could not open its window on Wayland, and X11 is not available as a fallback. Update your graphics drivers, or sign in to an X11 session.</string>
+<string name="desktop_wayland_unavailable_flatpak">Nyawit Music could not open its window on Wayland, and this Flatpak cannot use X11 as a fallback. To allow X11, run this command in a terminal and start Nyawit Music again:\n\n%1$s</string>
+<string name="discord_error_activity_rejected">Discord could not read this activity. Change your Rich Presence settings, then refresh.</string>
+<string name="discord_example_playlist_name">Road trip</string>
 </resources>
