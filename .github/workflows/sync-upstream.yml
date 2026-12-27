@@ -81,10 +81,10 @@ jobs:
           for f in \
             "shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/DefaultStreamResolver.kt" \
             "shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/SabrPlaybackStreams.kt" \
-            "shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/SabrStreamingToken.kt" \
+            "shared/src/androidMain/kotlin/com/metrolist/shared/youtube/playback/MetrolistPoTokenService.kt" \
             "shared/src/commonMain/kotlin/com/metrolist/shared/playback/TokenlessStreamRenewal.kt" \
-            "shared/src/androidMain/kotlin/com/metrolist/shared/youtube/playback/BotGuardPoTokenMinter.kt" \
-            "androidApp/src/main/assets/po_token.html"; do
+            "shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/WebPoTokenHealth.kt" \
+            "shared/src/desktopMain/kotlin/com/metrolist/shared/youtube/playback/DesktopPoTokenJavaScriptRuntime.kt"; do
             if [ ! -f "$f" ]; then
               echo "::error::Missing required streaming file after merge: $f"
               missing=1
