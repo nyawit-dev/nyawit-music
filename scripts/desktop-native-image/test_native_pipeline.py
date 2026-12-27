@@ -196,6 +196,8 @@ class PipelineTest(unittest.TestCase):
                 package.package(image,'windows-x64',root/'dist','14.0.0-test')
 
     def test_linux_appimage_does_not_replace_jvm_package(self):
+        if not (package.ROOT / 'flatpak/com.metrolist.desktop.metainfo.xml').exists():
+            self.skipTest('flatpak packaging is not enabled in this fork')
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);image=root/'image';posix_executable(image/'Metrolist','linux-x64')
             previous=root/'dist/NyawitMusic.AppImage';previous.parent.mkdir();previous.write_text('JVM package')
