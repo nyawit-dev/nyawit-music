@@ -1336,9 +1336,7 @@
     <string name="tap_to_play">Klikkaa avataksesi Nyawit Musicin</string>
     <string name="play_pause">Toista/pysäytä</string>
     <string name="next">Seuraava</string>
-    <string name="not_playing">Mikään ei soi</string>
-    <string name="tap_to_play">Klikkaa avataksesi Metrolistin</string>
-    <string name="widget_description">Musiikkisoitinwidgetti ohjaimilla</string>
+    <string name="not_playing">Mikään ei soi</string>    <string name="widget_description">Musiikkisoitinwidgetti ohjaimilla</string>
     <string name="turntable_widget_description">Pyöreä kansikuvawidgetti ohjaimilla</string>
     <string name="widget_music_player">Soitin</string>
     <string name="widget_turntable">Levylautanen</string>
@@ -1403,19 +1401,9 @@
     <string name="ai_target_language">Kohdekieli</string>
     <string name="ai_deepl_formality">Muodollisuus</string>
     <string name="ai_deepl_formality_default">Oletus</string>
-    <string name="ai_deepl_formality_more">Muodollisempi</string>
-    <string name="ai_deepl_formality_less">Rennompi</string>
-    <!-- Crash Handler -->
+    <string name="ai_deepl_formality_more">Muodollisempi</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
-    <string name="recognize_music">Tunnista musiikkia</string>
-    <string name="listening">Kuunnellaan…</string>
-    <string name="recognition_history">Tunnistushistoria</string>
-    <string name="recognition_notification_no_match">Vastaavuuksia ei löytynyt</string>
-    <string name="continue_action">Jatka</string>
-    <!-- Discord Integration Redesign -->
-    <string name="discord_button_1">Painike 1</string>
-    <string name="discord_button_2">Painike 2</string>
-    <string name="discord_activity_type">Toiminnan tyyppi</string>
+    <string name="recognize_music">Tunnista musiikkia</string>    <string name="discord_activity_type">Toiminnan tyyppi</string>
     <string name="discord_activity_playing">Pelaaminen</string>
     <string name="discord_activity_listening">Kuunteleminen</string>
     <string name="discord_activity_watching">Katsominen</string>
@@ -1447,18 +1435,11 @@
     <string name="onboarding_begin_setup">Aloita käyttöönotto</string>
     <string name="onboarding_migrate_library">Tuo kirjastosi</string>
     <string name="onboarding_sentry_opt_in">Sentryn käyttäminen on vapaaehtoista, ja on käytössä vain, jos valitset Kyllä.</string>
-    <string name="onboarding_sentry_diagnostics">Lokit auttavat meitä diagnosoimaan kaatumisia, sovellusvirheitä ja toiston ongelmia.</string>
-    <string name="onboarding_sentry_private">Kirjautumistiedot, tokenit, evästeet ja allekirjoitetut URL-osoitteet eivät sisälly raportteihin.</string>
-    <string name="onboarding_privacy_policy">Lue yksityisyyskäytäntömme</string>
-    <string name="onboarding_notification_downloads">Latausten eteneminen</string>
+    <string name="onboarding_sentry_diagnostics">Lokit auttavat meitä diagnosoimaan kaatumisia, sovellusvirheitä ja toiston ongelmia.</string>    <string name="onboarding_notification_downloads">Latausten eteneminen</string>
     <string name="onboarding_notification_playback">Luotettava taustatoisto</string>
     <string name="onboarding_step_of">Askel %1$d/%2$d</string>
     <string name="onboarding_finish_title">Kaikki valmista</string>
-    <string name="onboarding_finish_description">Käyttöönotto valmistui. Ala kuuntelemaan tai tuo ensin tilisi ja tietosi.</string>
-    <string name="finish">Lopeta</string>
-    <string name="onboarding_restore_backup">Tuo varmuuskopio</string>
-    <string name="onboarding_settings_hint">Muuta Metrolistin asetuksia oikean yläkulman valikosta.</string>
-    <string name="onboarding_no_saved_accounts">Yhdistettyjä tilejä ei löytynyt.</string>
+    <string name="onboarding_finish_description">Käyttöönotto valmistui. Ala kuuntelemaan tai tuo ensin tilisi ja tietosi.</string>    <string name="onboarding_restore_backup">Tuo varmuuskopio</string>    <string name="onboarding_no_saved_accounts">Yhdistettyjä tilejä ei löytynyt.</string>
     <string name="onboarding_account_picture">%1$s-profiilikuva</string>
     <string name="migrated">Tuotu</string>
     <string name="ready_to_migrate">Valmiina tuomaan</string>
@@ -1513,16 +1494,8 @@
     <string name="spotify_import_loading_playlists">Ladataan Spotify-soittolistoja</string>
     <string name="spotify_import_error_no_playlists">Spotify-soittolistoja ei löytynyt.</string>
     <string name="spotify_import_error_sign_in_failed">Spotify-kirjautuminen epäonnistui.</string>
-    <string name="spotify_import_error_load_playlists">Valittuja Spotify-soittolistoja ei voitu ladata.</string>
-    <string name="new_episodes">Uusia jaksoja</string>
-    <string name="listen_together_sync_volume">Synkronoi ylläpitäjän äänenvoimakkuus</string>
-    <string name="error_title">Virhe</string>
-    <string name="listen_together_error">Yhteysongelma</string>
-    <string name="lyrics_offset">Sanoitusten poikkeama</string>
-    <string name="startup_error_title">Nyawit Musicin käynnistysvirhe</string>
-    <string name="top_tracks">Suosikkikappaleet</string>
-    <string name="device_connect_signed_out_pairing">Et ole kirjautunut: Vertaa kahden laitteen liittämiskoodeja ennen hyväksymistä</string>
-    <string name="device_connect_pair">Yhdistä</string>
+    <string name="spotify_import_error_load_playlists">Valittuja Spotify-soittolistoja ei voitu ladata.</string>    <string name="startup_error_title">Nyawit Musicin käynnistysvirhe</string>
+    <string name="top_tracks">Suosikkikappaleet</string>    <string name="device_connect_pair">Yhdistä</string>
     <string name="device_connect_paired">Yhdistetty</string>
     <string name="device_connect_pairing">Yhdistetään…</string>
     <string name="device_connect_waiting_approval">Odotetaan hyväksyntää…</string>
@@ -1844,9 +1817,7 @@
     <string name="listenbrainz_connect_failed">Yhdistäminen epäonnistui</string>
     <!-- Desktop: history screen -->
     <!-- Desktop: artist screen -->
-    <string name="monthly_audience_short">kuukausittainen yleisö</string>
-    <string name="top_tracks">Suosikkikappaleet</string>
-    <string name="artist_actions">Artistin toiminnot</string>
+    <string name="monthly_audience_short">kuukausittainen yleisö</string>    <string name="artist_actions">Artistin toiminnot</string>
     <!-- Desktop: library screen -->
     <string name="create_playlist_dialog_title">Luo soittolista</string>
     <string name="playlist_create_action">Luo</string>
@@ -2066,12 +2037,7 @@
     <string name="canvas_content_order_desc">Valitse, mitä animoitujen taustakuvien lähdettä kokeillaan ensin</string>
     <string name="canvas_source_youtube_music_video">Youtube-musiikkivideot</string>
     <string name="tempo_and_pitch">Tempo ja sävelkorkeus</string>
-    <string name="playback_pitch">Sävelkorkeus (puolisävelaskeleet)</string>
-    <string name="history_playlist_monthly">Kuukauden suosikkikappaleet</string>
-    <string name="settings_history_playlists">Soittolistat kuunteluhistoriasta</string>
-    <string name="settings_history_playlists_desc">Luo viikoittaisia ja kuukausittaisia soittolistoja kuunteluhistoriastasi. Ne päivittyvät automaattisesti ja ilmestyvät kirjastoosi.</string>
-    <string name="history_playlist_weekly">Viikon suosikkikappaleet</string>
-    <string name="connected_devices">Yhdistetyt laitteet</string>
+    <string name="playback_pitch">Sävelkorkeus (puolisävelaskeleet)</string>    <string name="connected_devices">Yhdistetyt laitteet</string>
     <string name="available_devices">Verkon muut laitteet</string>
     <string name="no_device_connected">Ei yhdistettyjä laitteita</string>
     <string name="no_device_found">Laitteita ei löytynyt</string>
@@ -2087,37 +2053,7 @@
     <string name="statistics_chart_more">Enemmän</string>
     <string name="statistics_chart_hour">Tunti</string>
     <string name="collection_sort_most_played">Eniten toistetut</string>
-    <string name="artist_play_all">Toista kaikki</string>
-    <plurals name="downloads_failed_banner">
-        <item quantity="one">%1$d lataus epäonnistui</item>
-        <item quantity="other">%1$d latausta epäonnistui</item>
-    </plurals>
-    <plurals name="equalizer_profile_count">
-        <item quantity="one">%1$d profiili</item>
-        <item quantity="other">%1$d profiilia</item>
-    </plurals>
-    <string name="eq_disabled">Ei käytössä</string>
-    <string name="no_profiles">Ei taajuuskorjainprofiileja</string>
-    <string name="import_profile">Tuo profiili</string>
-    <string name="system_equalizer">Järjestelmän taajuuskorjain</string>
-    <string name="eq_wizard">AutoEQ-haku</string>
-    <string name="import_from_file">Tuo tiedostosta</string>
-    <string name="wizard_no_models">Mallia ei löytynyt</string>
-    <string name="wizard_multiple_variants">Useampia versioita saatavilla</string>
-    <string name="equalizer_invalid_profile">Tämä tiedosto ei ole parametrinen taajuuskorjaintiedosto</string>
-    <string name="equalizer_autoeq_unavailable">AutoEQ-profiilien lataaminen epäonnistui</string>
-    <string name="skip_silence_instant">Ohita hiljaisuus välittömästi</string>
-    <string name="skip_silence_instant_desc">2 sekunnin hiljaisuuden jälkeen hyppää jopa 15 sekuntia eteenpäin. Hiljainen audio saatetaan ohittaa.</string>
-    <string name="widget_recognizer_name">Musiikintunnistus</string>
-    <string name="widget_recognizer_description">Tunnista ympärilläsi soivat kappaleet kotinäytöltäsi</string>
-    <string name="widget_recognizer_tap_to_search">Napauta tunnistaaksesi</string>
-    <string name="widget_recognizer_processing">Tunnistetaan…</string>
-    <string name="widget_recognizer_no_match">Vastaavuuksia ei löytynyt. Yritä uudestaan</string>
-    <string name="widget_recognizer_mic_desc">Tunnista kappale</string>
-    <string name="widget_recognizer_channel_name">Musiikintunnistus</string>
-    <string name="widget_recognizer_channel_desc">Ilmoitus näytetään tunnistaessa musiikkia widgetistä</string>
-    <string name="widget_recognizer_notification_text">Tallennetaan ääntä tunnistusta varten…</string>
-    <string name="share_lyrics">Jaa sanoitukset</string>
+    <string name="artist_play_all">Toista kaikki</string>    <string name="share_lyrics">Jaa sanoitukset</string>
     <string name="share_as_text">Jaa teksti</string>
     <string name="customize_colors">Muokkaa värejä</string>
     <string name="background_color">Taustaväri</string>
@@ -2155,29 +2091,8 @@
     <string name="lyrics_share_text_size">Tekstin koko: %1$d%</string>
     <string name="lyrics_share_content_scale">Sisällön skaalaus: %1$d%</string>
     <string name="lyrics_share_auto_fit">Palaa automaattiseen</string>
-    <string name="lyrics_share_scroll_options">Vieritä esikatselun alle mukauttaaksesi kuvaa.</string>
-    <string name="connected_devices">Yhdistetyt laitteet</string>
-    <string name="available_devices">Verkon muut laitteet</string>
-    <string name="no_device_connected">Ei yhdistettyjä laitteita</string>
-    <string name="no_other_devices_nearby">Lähistöltä ei löydetty muita laitteita</string>
-    <string name="no_device_found">Laitteita ei löytynyt</string>
-    <string name="playlist_order_original">Soittolistan järjestys</string>
-    <string name="show_player_cast_button">Suoratoistopainike</string>
-    <string name="show_player_video_button">Äänen ja videon valitsin</string>
-    <string name="onboarding_language_lyrics_description">Valitse sovelluksen kieli ja sanoitusten ulkonäkö.</string>
-    <string name="onboarding_playback_description">Valitse, toistetaanko musiikkia televisiossa tai kaiuttimilla.</string>
-    <string name="play_music_videos_description">Näytä musiikkivideo kappaleissa joilla sellainen on (käyttää enemmän dataa)</string>
-    <string name="cast_description">Toista musiikkia samassa verkossa olevissa televisioissa, Chromecasteissa tai Sonos-kaiuttimissa</string>
-    <!-- Statistics chart units and legend. -->
-    <string name="statistics_chart_listens">Kuuntelut</string>
-    <string name="statistics_chart_less">Vähemmän</string>
-    <string name="statistics_chart_more">Enemmän</string>
-    <string name="statistics_chart_hour">Tunti</string>
-    <string name="collection_sort_most_played">Eniten toistetut</string>
-    <string name="small">Pieni</string>
-    <string name="big">Suuri</string>
-    <string name="artist_play_all">Toista kaikki</string>
-    <!-- Music Recognition screen -->
+    <string name="lyrics_share_scroll_options">Vieritä esikatselun alle mukauttaaksesi kuvaa.</string>    <string name="no_other_devices_nearby">Lähistöltä ei löydetty muita laitteita</string>    <string name="playlist_order_original">Soittolistan järjestys</string>    <string name="small">Pieni</string>
+    <string name="big">Suuri</string>    <!-- Music Recognition screen -->
     <string name="tap_to_recognize">Klikkaa tunnistaaksesi</string>
     <string name="processing">Käsitellään…</string>
     <string name="no_match_found">Vastaavuuksia ei löytynyt</string>
@@ -2323,23 +2238,7 @@
     <string name="sponsorblock_podcasts_description">Ohita sponsorit, oma mainonta ja vuorovaikutuspyynnöt vain podcast-jaksoissa. (https://sponsor.ajay.app)</string>
     <string name="sponsorblock_skipped">Mainosjakso ohitettu</string>
     <string name="episode_played">Toistettu</string>
-    <string name="lastfm_service_error">Last.fm-kirjautuminen ei ole käytettävissä. Yritä myöhemmin uudelleen.</string>
-    <string name="no_other_devices_nearby">Lähistöltä ei löydetty muita laitteita</string>
-    <string name="playlist_order_original">Soittolistan järjestys</string>
-    <string name="tap_to_recognize">Klikkaa tunnistaaksesi</string>
-    <string name="processing">Käsitellään…</string>
-    <string name="no_match_found">Vastaavuuksia ei löytynyt</string>
-    <string name="recognition_error">Tunnistusvirhe</string>
-    <string name="try_again">Yritä uudelleen</string>
-    <string name="play_on_app">Toista Nyawit Musicillä</string>
-    <string name="re_listen">Nauhoita uudelleen</string>
-    <string name="stands_with_palestine">Tämä projekti tukee Palestiinaa</string>
-    <string name="recognition_match_found">Vastaavuus löydettiin</string>
-    <string name="recognition_listening_hint">Pidä mikrofoni lähellä soivaa kappaletta</string>
-    <string name="no_recognized_songs_hint">Tunnistamasi kappaleet ilmestyvät tänne.</string>
-    <string name="recognition_history_earlier">Aikaisemmat</string>
-    <string name="recognition_no_match_message">Kappaleen tunnistaminen ei onnistunut.</string>
-    <string name="settings_appearance_overview">Teema, fontit ja soittimen ulkoasu</string>
+    <string name="lastfm_service_error">Last.fm-kirjautuminen ei ole käytettävissä. Yritä myöhemmin uudelleen.</string>    <string name="settings_appearance_overview">Teema, fontit ja soittimen ulkoasu</string>
     <string name="settings_android_auto_overview">Auton soittolistat ja pikalisäyksen kohde</string>
     <string name="settings_about_overview">Tekijät, yhteisön linkit ja lisenssit</string>
     <string name="settings_supported_links_overview">Valitse, mitkä YouTube-linkit avataan Nyawit Musicissä</string>

@@ -233,57 +233,7 @@
     <string name="youtube_canvas_quality_desc">Ανάλυση των μουσικών βίντεο YouTube που εμφανίζονται ως φόντο καμβά</string>
     <string name="youtube_video_canvas">Καμβάς βίντεο YouTube</string>
     <string name="play_music_videos">Αναπαραγωγή μουσικών βίντεο</string>
-    <string name="enable_animated_covers">Ενεργοποίηση κινούμενων εξώφυλλων</string>
-    <string name="enable_animated_covers_desc">Εμφάνιση κινούμενων εξωφύλλων από το Spotify και το Apple Music όταν είναι διαθέσιμα. Χρησιμοποιεί περισσότερο χώρο αποθήκευσης και δεδομένα κινητής.</string>
-    <string name="pause_listen_history">Παύση ιστορικού ακρόασης</string>
-    <string name="search_history">Ιστορικό αναζήτησης</string>
-    <string name="pause_search_history">Παύση ιστορικού αναζήτησης</string>
-    <string name="clear_search_history">Εκκαθάριση ιστορικού αναζήτησης</string>
-    <string name="hide_from_library_local">Απόκρυψη τοπικά</string>
-    <string name="hide_explicit">Απόκρυψη ρητού περιεχομένου</string>
-    <string name="action_backup">Αντίγραφο ασφαλείας</string>
-    <string name="action_restore">Επαναφορά</string>
-    <string name="backup_create_success">Το αντίγραφο ασφαλείας δημιουργήθηκε</string>
-    <string name="backup_create_failed">Αδυναμία δημιουργίας αντιγράφων ασφαλείας</string>
-    <string name="restore_failed">Αποτυχία επαναφοράς αντιγράφου ασφαλείας</string>
-    <string name="dismiss">Απόρριψη</string>
-    <string name="preview">Προεπισκόπηση</string>
-    <string name="about">Σχετικά</string>
-    <!-- Discord Settings -->
-    <!-- Integrations Screen -->
-    <!-- Settings Screen -->
-    <string name="settings_content_title">Περιεχόμενο</string>
-    <!-- Appearance Settings -->
-    <string name="appearance_title">Εμφάνιση</string>
-    <string name="appearance_theme">Θέμα</string>
-    <string name="app_font_system">Προεπιλογή συστήματος</string>
-    <string name="appearance_player">Aναπαραγωγέας</string>
-    <string name="appearance_misc">Διάφορα</string>
-    <string name="appearance_default_open_tab">Προεπιλεγμένη ανοικτή καρτέλα</string>
-    <!-- Player Settings -->
-    <string name="player_settings_title">Αναπαραγωγέας και ήχος</string>
-    <!-- Lyrics Settings -->
-    <string name="lyrics_text_position_left">Αριστερά</string>
-    <string name="lyrics_text_position_center">Κέντρο</string>
-    <string name="lyrics_text_position_right">Δεξιά</string>
-    <!-- Privacy Settings -->
-    <string name="privacy_settings_title">Απόρρητο</string>
-    <string name="sentry_reporting">Αναφορές σφαλμάτων και απόδοσης</string>
-    <string name="sentry_reporting_desc">Στέλνει στο Sentry σφάλματα, κολλήματα, δεδομένα απόδοσης και λεπτομέρειες αναπαραγωγής, όπως πληροφορίες κομματιού. Αφαιρεί τα διαπιστευτήρια.</string>
-    <!-- Settings: Android Auto -->
-    <!-- Settings: Backup & Restore -->
-    <string name="backup_restore_title">Αντίγραφα ασφαλείας και επαναφορά</string>
-    <string name="import_playlist">Εισαγωγή λίστας</string>
-    <string name="playlist_name">Όνομα λίστας</string>
-    <!-- Settings: Content Filters -->
-    <!-- Settings: Listen Together -->
-    <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
-    <!-- Settings: Player Style -->
-    <string name="equalizer">Ισοσταθμιστής</string>
-    <string name="lyrics_timing_unsynced">Μη συγχρονισμένοι στίχοι</string>
-    <string name="lyrics_timing_line_synced">Στίχοι συγχρονισμένοι ανά γραμμή</string>
-    <string name="lyrics_timing_word_synced">Στίχοι συγχρονισμένοι ανά λέξη</string>
-    <!-- Settings: Updates -->
+    <string name="enable_animated_covers">Ενεργοποίηση κινούμενων εξώφυλλων</string>    <string name="hide_from_library_local">Απόκρυψη τοπικά</string>    <!-- Settings: Updates -->
     <!-- Release date and platform-localized relative age; no translatable text. -->
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
@@ -294,44 +244,21 @@
     <string name="add_to_favorites">Προσθήκη στα αγαπημένα</string>
     <string name="openrouter_auth_instruction">Επικολλήστε τον κωδικό εξουσιοδότησης που εμφανίζει το OpenRouter στο πρόγραμμα περιήγησής σας.</string>
     <string name="openrouter_auth_code">Κωδικός εξουσιοδότησης</string>
-    <string name="ai_translation_enable">Μετάφραση στίχων</string>
-    <string name="artist">Καλλιτέχνης</string>
-    <string name="artist_latest_release">Τελευταία κυκλοφορία</string>
-    <string name="error_occurred">Παρουσιάστηκε σφάλμα</string>
+    <string name="ai_translation_enable">Μετάφραση στίχων</string>    <string name="error_occurred">Παρουσιάστηκε σφάλμα</string>
     <string name="remove_from_favorites">Αφαίρεση από τα αγαπημένα</string>
-    <string name="start_typing_to_search_music">Αρχίστε να πληκτρολογείτε για αναζήτηση στο YouTube Music</string>
-    <string name="subscribers">Συνδρομητές</string>
-    <string name="video">Βίντεο</string>
+    <string name="start_typing_to_search_music">Αρχίστε να πληκτρολογείτε για αναζήτηση στο YouTube Music</string>    <string name="video">Βίντεο</string>
     <!-- Shared Compose UI -->
     <string name="top_period_all_time">Όλο το διάστημα</string>
     <string name="top_period_past_24_hours">Τελευταίες 24 ώρες</string>
     <string name="top_period_past_week">Τελευταία εβδομάδα</string>
     <string name="top_period_past_month">Τελευταίος μήνας</string>
-    <string name="top_period_past_year">Τελευταίο έτος</string>
-    <plurals name="song_count">
-        <item quantity="one">%1$d τραγούδι</item>
-        <item quantity="other">%1$d τραγούδια</item>
-    </plurals>
-    <string name="liked">Αγαπημένα</string>
-    <!-- Artist about section -->
+    <string name="top_period_past_year">Τελευταίο έτος</string>    <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">Εγγραφή</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">Εμφάνιση μεταφράσεων</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">Εγγραφή</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">Μουσική σε τηλεόραση και ηχεία</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">Αναπαραγωγέας μουσικής</string>
-    <!-- Listen Together -->
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">Προεπιλογή</string>
-    <!-- Crash Handler -->
+    <string name="cast">Μουσική σε τηλεόραση και ηχεία</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <!-- Discord Integration Redesign -->
     <!-- Restore confirmation dialog -->
@@ -382,47 +309,8 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">Επαναφορά αντιγράφου ασφαλείας του Metrolist</string>
     <string name="onboarding_backup_picker_error">Δεν ήταν δυνατό το άνοιγμα της επιλογής αντιγράφου ασφαλείας: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Η επαναφορά απέτυχε: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">Γίνεται λήψη</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">Αφαίρεση από λίστα</string>
-    <string name="unsubscribe">Κατάργηση εγγραφής</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">Κορυφαία κομμάτια</string>
-    <string name="radio">Ραδιόφωνο</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">Έγινε εισαγωγή της λίστας</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">Πρόοδος εισαγωγής λίστας αναπαραγωγής</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d kbit/s</string>
-    <string name="import_error_unsupported_playlist_entries">Αυτή η λίστα αναπαραγωγής περιέχει τοπικά αρχεία ή άμεσους συνδέσμους στους οποίους δεν έχει πρόσβαση το Android. Εισαγάγετε μια λίστα με συνδέσμους YouTube ή επιλέξτε τα τοπικά αρχεία σε υπολογιστή.</string>
-    <string name="import_error_local_files_require_local_playlist">Τα τοπικά αρχεία ήχου μπορούν να εισαχθούν μόνο σε τοπική λίστα αναπαραγωγής.</string>
-    <string name="import_error_file_read_failed">Δεν ήταν δυνατή η ανάγνωση του αρχείου λίστας αναπαραγωγής. Επιλέξτε το ξανά και παραχωρήστε πρόσβαση στο αρχείο.</string>
-    <string name="canvas_content_order">Σειρά περιεχομένου καμβά</string>
+    <string name="onboarding_backup_restore_failed">Η επαναφορά απέτυχε: %1$s</string>    <string name="unsubscribe">Κατάργηση εγγραφής</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">Πρόοδος εισαγωγής λίστας αναπαραγωγής</string>    <string name="canvas_content_order">Σειρά περιεχομένου καμβά</string>
     <string name="canvas_content_order_desc">Επιλέξτε ποια πηγή κινούμενων έργων τέχνης θα δοκιμαστεί πρώτα.</string>
     <string name="canvas_source_youtube_music_video">Μουσικό βίντεο YouTube</string>
     <string name="tempo_and_pitch">Τέμπο και ύψος τόνου</string>
@@ -566,43 +454,7 @@
     <string name="backup_unsupported_database">Η έκδοση της βάσης δεδομένων σε αυτό το αντίγραφο ασφαλείας δεν υποστηρίζεται από αυτή την έκδοση του Nyawit Music.</string>
     <string name="backup_too_large">Το αντίγραφο ασφαλείας υπερβαίνει το υποστηριζόμενο όριο μεγέθους ή πλήθους καταχωρίσεων.</string>
     <string name="backup_invalid_data">Δεν ήταν δυνατή η ανάγνωση ή η επικύρωση του αντιγράφου ασφαλείας. Ενδέχεται να είναι κατεστραμμένο ή να περιέχει μη υποστηριζόμενα δεδομένα.</string>
-    <string name="search_history_removal_failed">Δεν ήταν δυνατή η εκκαθάριση του ιστορικού αναζήτησης του λογαριασμού. Δοκιμάστε ξανά όταν συνδεθείτε.</string>
-    <string name="top_period_all_time">Όλο το διάστημα</string>
-    <string name="top_period_past_24_hours">Τελευταίες 24 ώρες</string>
-    <string name="top_period_past_week">Τελευταία εβδομάδα</string>
-    <string name="top_period_past_month">Τελευταίος μήνας</string>
-    <string name="top_period_past_year">Τελευταίο έτος</string>
-    <string name="onboarding_welcome_description">Ρυθμίστε το απόρρητο και τις άδειες συστήματος πριν ακούσετε για πρώτη φορά.</string>
-    <string name="onboarding_migration_title">Η βιβλιοθήκη σας από την v13 είναι εδώ</string>
-    <string name="onboarding_migration_description">Βρήκαμε μια ανεξάρτητη βάση δεδομένων του Nyawit Music. Μεταφέρετε επιτόπου τις λίστες αναπαραγωγής, το ιστορικό, τις επισημάνσεις «Μου αρέσει» και τα δεδομένα της βιβλιοθήκης. Μπορείτε να ανακτήσετε την αρχική βάση δεδομένων αν η μεταφορά αποτύχει.</string>
-    <string name="onboarding_migration_complete_title">Ο λογαριασμός σας μεταφέρθηκε</string>
-    <string name="onboarding_migration_complete_description">Ο λογαριασμός σας, οι λίστες αναπαραγωγής, το ιστορικό, οι επισημάνσεις «Μου αρέσει» και τα δεδομένα της βιβλιοθήκης σας είναι έτοιμα σε αυτή την έκδοση του Nyawit Music.</string>
-    <string name="onboarding_crash_reports_title">Βοηθήστε στη βελτίωση του Nyawit Music</string>
-    <string name="onboarding_crash_reports_description">Μοιραστείτε προαιρετικά διαγνωστικά δεδομένα μέσω του Sentry για να μας βοηθήσετε να εντοπίζουμε και να διορθώνουμε προβλήματα. Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή στις Ρυθμίσεις.</string>
-    <string name="onboarding_notifications_title">Να επιτρέπονται οι ειδοποιήσεις</string>
-    <string name="onboarding_notifications_description">Ενεργοποιήστε ειδοποιήσεις για αναπαραγωγή και λήψεις.</string>
-    <string name="onboarding_begin_setup">Έναρξη ρύθμισης</string>
-    <string name="onboarding_migrate_library">Μεταφορά της βιβλιοθήκης μου</string>
-    <string name="onboarding_sentry_opt_in">Η αποστολή αναφορών μέσω Sentry είναι προαιρετική και ενεργοποιείται μόνο όταν επιλέξετε Ναι.</string>
-    <string name="onboarding_sentry_diagnostics">Οι αναφορές μάς βοηθούν να διαγνώσουμε καταρρεύσεις, σφάλματα της εφαρμογής και αποτυχίες αναπαραγωγής.</string>
-    <string name="onboarding_sentry_private">Τα διαπιστευτήρια, τα διακριτικά, τα cookie και οι υπογεγραμμένες διευθύνσεις URL εξαιρούνται από τις αναφορές.</string>
-    <string name="onboarding_privacy_policy">Διαβάστε την πολιτική απορρήτου μας</string>
-    <string name="onboarding_notification_downloads">Πρόοδος λήψης</string>
-    <string name="onboarding_notification_playback">Αξιόπιστη αναπαραγωγή στο παρασκήνιο</string>
-    <string name="onboarding_step_of">Βήμα %1$d από %2$d</string>
-    <string name="onboarding_finish_title">Όλα είναι έτοιμα</string>
-    <string name="onboarding_finish_description">Η ρύθμιση ολοκληρώθηκε. Ξεκινήστε να ακούτε ή μεταφέρετε πρώτα τον λογαριασμό και τα δεδομένα σας.</string>
-    <string name="onboarding_restore_backup">Επαναφορά από αντίγραφο ασφαλείας</string>
-    <string name="onboarding_settings_hint">Ανοίξτε τις Ρυθμίσεις από το μενού επάνω δεξιά για να προσαρμόσετε το Nyawit Music.</string>
-    <string name="onboarding_no_saved_accounts">Δεν βρέθηκαν συνδεδεμένοι λογαριασμοί.</string>
-    <string name="onboarding_account_picture">Εικόνα προφίλ του χρήστη %1$s</string>
-    <string name="onboarding_backup_picker_title">Επαναφορά αντιγράφου ασφαλείας του Nyawit Music</string>
-    <string name="onboarding_backup_picker_error">Δεν ήταν δυνατό το άνοιγμα της επιλογής αντιγράφου ασφαλείας: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Η επαναφορά απέτυχε: %1$s</string>
-    <string name="new_badge">Νέο</string>
-    <string name="start_typing_to_search_music">Αρχίστε να πληκτρολογείτε για αναζήτηση στο YouTube Music</string>
-    <string name="filter_episodes">Επεισόδια</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
+    <string name="search_history_removal_failed">Δεν ήταν δυνατή η εκκαθάριση του ιστορικού αναζήτησης του λογαριασμού. Δοκιμάστε ξανά όταν συνδεθείτε.</string>    <string name="metroeq_q_value">Q: %1$s</string>
     <string name="metroeq_frequency_value">%1$s Hz</string>
     <string name="sponsorblock_podcasts">SponsorBlock (podcast)</string>
     <string name="sponsorblock_podcasts_description">Παράλειψη χορηγών, αυτοπροβολής και προτροπών αλληλεπίδρασης μόνο σε επεισόδια podcast. (https://sponsor.ajay.app)</string>

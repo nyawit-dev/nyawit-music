@@ -569,72 +569,7 @@
     <string name="sample_rate_value">%1$d Hz</string>
     <string name="import_error_unsupported_playlist_entries">Tento playlist obsahuje miestne súbory alebo priame odkazy, ku ktorým Android nemá prístup. Importujte playlist s odkazmi na YouTube alebo vyberte miestne súbory v počítači.</string>
     <string name="import_error_local_files_require_local_playlist">Miestne zvukové súbory možno importovať iba do miestneho playlistu.</string>
-    <string name="import_error_file_read_failed">Súbor playlistu sa nepodarilo prečítať. Vyberte ho znova a povoľte prístup k súboru.</string>
-    <string name="lyrics_source_preference">Preferovaný zdroj textov piesní</string>
-    <string name="discord_refresh_rpc">Obnoviť RPC</string>
-    <string name="discord_refresh_rate_limited">Pred opätovným obnovením stránky chvíľu počkajte</string>
-    <string name="app_font_installed">Nainštalované · Kliknutím použijete</string>
-    <string name="app_font_import_custom">Importovať súbor TTF alebo OTF</string>
-    <string name="appearance_mini_player">Mini prehrávač</string>
-    <string name="immersive_player_description">Skryť systémové lišty, keď je prehrávač rozšírený</string>
-    <string name="appearance_slim_bottom_nav_description">Odstráňte štítky z navigačného panela</string>
-    <string name="appearance_show_downloaded_playlist">Zobraziť stiahnutý playlist</string>
-    <string name="lyrics_behavior">Správanie sa textov</string>
-    <string name="app_font_download_and_use">Kliknutím stiahnete a použijete</string>
-    <string name="theme_palette_tonal_spot">Tónovaná škvrna</string>
-    <string name="app_font_reset_description">Použiť systémové písmo a odstrániť importované písmo</string>
-    <string name="app_font_download_error">Nepodarilo sa stiahnuť %1$s. Skontrolujte pripojenie a skúste to znova.</string>
-    <string name="progress_bar">Ukazovateľ priebehu</string>
-    <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">Prehrávať videá v mini prehrávači</string>
-    <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">Zobrazovať hudobné videá, keď je mini-prehrávač minimalizovaný</string>
-    <string name="appearance_show_search_tab">Zobraziť kartu Hľadať</string>
-    <string name="appearance_show_library_tab">Zobraziť kartu Knižnica</string>
-    <string name="appearance_player_style">Štýl prehrávača</string>
-    <string name="appearance_mini_player_type">Typ mini prehrávača</string>
-    <string name="immersive_player">Imerzívny prehrávač</string>
-    <string name="appearance_slim_bottom_nav">Úzky spodný navigačný panel</string>
-    <string name="appearance_swipe_song_gesture_playlists">Gesto potiahnutia skladby v playlistoch</string>
-    <string name="appearance_enable_haptic_feedback_description">Vibrácie pri stlačení tlačidiel a interakciách</string>
-    <string name="appearance_swipe_song_gesture">Gesto potiahnutia skladby</string>
-    <string name="appearance_swipe_song_gesture_description">Potiahnite skladbu doľava a pridajte ju do radu, alebo doprava a prehrajte ju ako ďalšiu</string>
-    <string name="appearance_swipe_song_gesture_playlists_description">Potiahnutím skladbu odstránite zo playlistu</string>
-    <string name="appearance_auto_playlists">Auto playlist</string>
-    <string name="appearance_show_liked_playlist">Zobraziť playlist obľúbených skladieb</string>
-    <string name="lyrics_change_on_tap">Zmeniť text piesne po kliknutí</string>
-    <string name="lyrics_auto_scroll_desc">Automaticky posúvajte synchronizované texty spolu s prehrávaním</string>
-    <string name="lyrics_show_on_player">Zobraziť text skladby v prehrávači</string>
-    <string name="lyrics_show_on_player_desc">Zobrazte aktívny riadok textu pod obalom albumu</string>
-    <string name="lyrics_hide_status_bar_fullscreen">Skryť ovládanie médií v režime celej obrazovky</string>
-    <string name="lyrics_change_on_tap_desc">Keď je táto funkcia zapnutá, klepnutie na riadok presunie kurzor na jeho začiatok. Keď je vypnutá, klepnutia nemajú žiadny účinok.</string>
-    <string name="mysterious_fourth_tab">Záhadná štvrtá karta</string>
-    <string name="appearance_player_style_description">Prehrávač, obal, pozadia, posuvník, farby tlačidiel</string>
-    <string name="appearance_navigation_tabs">Navigačné karty</string>
-    <string name="appearance_enable_swipe_to_change_track">Potiahnutím po obrázku albumu zmeníte skladbu</string>
-    <string name="lyrics_respect_agent_positioning_desc">Zoraďte texty podľa úlohy interpreta (napr. sprievodné vokály)</string>
-    <string name="blocked_artists_desc">Interpreti vylúčení z radov, odporúčaní a štatistík</string>
-    <string name="android_auto_pinned_playlists">Pripnuté autové playlisty</string>
-    <string name="android_auto_choose_pinned_playlists">Vyberte si autové playlisty</string>
-    <string name="voice_search_setting_desc">Na hlasové vyhľadávanie použite tlačidlo mikrofónu. Podržaním rozpoznáte hudbu hrajúcu v okolí.</string>
-    <string name="scrobble_max_delay">Maximálne oneskorenie</string>
-    <string name="appearance_show_top_playlist">Zobraziť najlepšie playlisty</string>
-    <string name="android_auto_no_playlists">Nie sú k dispozícii žiadne playlisty.</string>
-    <string name="spotify_choose_playlists_supporting">Vyberte si playlisty, ktoré chcete preniesť do Nyawit Music.</string>
-    <string name="backup_sensitive_message">Zálohy obsahujú vaše kľúče API, prihlasovacie údaje k účtu, overovacie súbory cookie, tokeny relácie a ďalšie citlivé informácie. Ktokoľvek s týmto súborom bude mať prístup k vašim účtom. Uschovajte si ho bezpečne a nikdy ho nezdieľajte.</string>
-    <string name="scrobble_delay_description">Percentuálny podiel dĺžky skladby, ktorý treba počkať pred scrobblingom</string>
-    <string name="scrobble_delay">Oneskorenie scrobblovania</string>
-    <string name="app_font_applied">Používanie %1$s</string>
-    <string name="app_font_picker_desc">Vyberte súbor TTF alebo OTF. Aplikácia Nyawit Music ho skopíruje do svojho súkromného úložiska.</string>
-    <string name="android_auto_pinned_playlist_mode">Prehrávanie playlistov</string>
-    <string name="restore_in_progress">Obnovovanie zálohy…\nNyawit Music sa automaticky reštartuje.</string>
-    <string name="privacy_blocklists">Blocklisty</string>
-    <string name="appearance_show_home_tab">Zobraziť kartu Domov</string>
-    <string name="appearance_show_uploaded_playlist">Zobraziť nahraný playlist</string>
-    <string name="appearance_show_cached_playlist">Zobraziť Medzipamäťový playlist</string>
-    <string name="app_font_choose">Vybrať súbor fontu</string>
-    <string name="spotify_track_limit_warning">Import zo Spotify je obmedzený na prvých 5 000 skladieb v každom playliste.</string>
-    <string name="backup_restore_busy">Pracujem…</string>
-    <string name="lyrics_alignment">Zarovnanie textu piesne</string>
-    <string name="startup_error_title">Chyba pri spustení aplikácie Nyawit Music</string>
+    <string name="import_error_file_read_failed">Súbor playlistu sa nepodarilo prečítať. Vyberte ho znova a povoľte prístup k súboru.</string>    <string name="startup_error_title">Chyba pri spustení aplikácie Nyawit Music</string>
     <string name="lyrics_show_translations">Preklady</string>
     <string name="top_tracks">Najobľúbenejšie skladby</string>
     <string name="subscribers">Odberatelia</string>
@@ -664,13 +599,7 @@
     <string name="settings_swap_player_controls_description">Umiestnite ovládacie prvky prehrávania do stredu a informácie o skladbe vľavo</string>
     <string name="settings_theme_color_description">Vyberte farbu použitú na vygenerovanie palety aplikácie</string>
     <string name="video">Video</string>
-    <string name="use_suggestion">Odporúčanie na použitie</string>
-    <string name="lyrics_hide_status_bar_fullscreen_desc">Skryť ovládanie prehrávania, keď je aktívny režim celej obrazovky pre texty piesní</string>
-    <string name="android_auto_driving_playlists">Jazdný playlist</string>
-    <string name="spotify_login_page_failed">Nepodarilo sa načítať prihlásenie do Spotify: %1$s</string>
-    <string name="backup_restore_export_desc">Exportujte nastavenia, databázu knižnice, playlisty, obľúbené skladby a históriu do súboru zip</string>
-    <string name="backup_restore_import_desc">Obnovte zálohu Nyawit Music. Po úspešnom obnovení sa aplikácia reštartuje.</string>
-    <string name="restore_error_unknown">Nie sú k dispozícii žiadne ďalšie podrobnosti.</string>
+    <string name="use_suggestion">Odporúčanie na použitie</string>    <string name="restore_error_unknown">Nie sú k dispozícii žiadne ďalšie podrobnosti.</string>
     <string name="restore_stage_reading_backup">Pozeranie záložného súboru</string>
     <string name="restore_stage_reading_settings">Načítavanie starších nastavení</string>
     <string name="restore_stage_validating_database">Kontrola záložnej databázy</string>
@@ -727,63 +656,19 @@
     <string name="player_type_classic">Classický</string>
     <string name="player_background_style">Pozadie</string>
     <string name="themed">Tematický</string>
-    <string name="slider_style">Štýl posuvníka</string>
-    <string name="discord_error_missing_code">V odpovedi od Discordu chýba autorizačný kód.</string>
-    <string name="theme_palette_rainbow">Dúha</string>
-    <string name="theme_palette_fruit_salad">Ovocný šalát</string>
-    <string name="theme_palette_monochrome">Monochromatická</string>
-    <string name="theme_palette_neutral">Neutrálna</string>
-    <string name="app_icon_static">Statický</string>
-    <string name="mysterious_fourth_tab_description">Ostatné karty sú skryté. Otvorte ponuku účtu, prejdite do Nastavení a znova ich pridajte.</string>
-    <string name="backup_sensitive_title">Citlivá záloha</string>
-    <string name="scrobble_max_delay_description">Maximálny počet sekúnd pred vynúteným scrobbleom</string>
-    <string name="lastfm_enable_description">Scrobblujte prehraté skladby do svojho účtu na Last.fm</string>
-    <string name="restore_failed_detail">Zálohu sa nepodarilo obnoviť počas %1$s.\n\nDôvod: %2$s</string>
-    <string name="choose_something_below">Vyberte si niečo z nižšie uvedeného</string>
-    <string name="hide_podcasts_desc">Skryť podcasty a epizódy pred prehliadaním, vyhľadávaním a prehrávaním</string>
-    <string name="hide_short_songs">Skryť krátke skladby</string>
-    <string name="hide_short_songs_desc">Skryť ukážky, zvuk videí Shorts a ďalšie stopy pod stanovenou hranicou dĺžky</string>
-    <string name="animated_cover_resolution_desc">Klipy s jedným rozlíšením používajú svoje pôvodné rozlíšenie</string>
-    <string name="apple_music_artist_images_title">Obrázky interpretov Apple Music</string>
-    <string name="apple_music_artist_images_description">Na stránkach interpretov používajte obrázky profilu Apple Music vo vysokom rozlíšení</string>
-    <string name="apple_music_artist_videos_title">Videá profilu interpreta Apple Music</string>
-    <string name="apple_music_artist_videos_description">Prehrávajte animované videá profilu Apple Music na stránkach interpretov, ak sú k dispozícii</string>
-    <string name="apple_music_artist_video_quality_title">Kvalita videa profilu interpreta</string>
-    <string name="apple_music_artist_video_quality_description">Vyberte maximálne rozlíšenie pre animované videá profilu interpreta</string>
-    <string name="youtube_canvas_quality">Kvalita plátna YouTube</string>
-    <string name="youtube_canvas_quality_desc">Rozlíšenie používané pre hudobné videá YouTube zobrazené ako pozadie plátna</string>
-    <string name="youtube_video_canvas">Videoplátno YouTube</string>
-    <string name="play_music_videos">Prehrávať hudobné videá</string>
-    <string name="canvas_content_order">Poradie obsahu plátna</string>
+    <string name="slider_style">Štýl posuvníka</string>    <string name="restore_failed_detail">Zálohu sa nepodarilo obnoviť počas %1$s.\n\nDôvod: %2$s</string>    <string name="canvas_content_order">Poradie obsahu plátna</string>
     <string name="canvas_content_order_desc">Vyberte, ktorý zdroj animovaných obrázkov sa vyskúša ako prvý</string>
-    <string name="canvas_source_youtube_music_video">Hudobné video na YouTube</string>
-    <string name="queue_youtube_history_when_offline_desc">Uložte si prehľady o počúvaní do tohto zariadenia a skúste to znova po opätovnom pripojení, keď je aplikácia spustená. Pozastavená história sa nezaznamenáva.</string>
-    <string name="theme_palette_style">Paletový štyl</string>
-    <string name="theme_palette_vibrant">Vibrant</string>
-    <string name="lyrics_provider_paxsenix_description">Vyhľadáva v Apple Music a získava texty synchronizované so slovami, sprievodné vokály a transliterácie</string>
-    <string name="lyrics_provider_lrclib_description">Komunitná databáza s textami synchronizovanými po riadkoch alebo v obyčajnom texte</string>
-    <string name="or_choose_existing_playlist">Alebo si vyberte existujúci playlist</string>
-    <string name="scrobble_min_duration_description">Minimálna dĺžka skladby v sekundách pre scrobblovanie</string>
-    <string name="restore_database_incompatible">Táto záloha používa verziu databázy %1$d, ale táto aplikácia podporuje verziu maximálne %2$d. Aktualizujte Nyawit Music a skúste to znova.</string>
-    <string name="widget_playlists_description">Skratky playlistu s ovládacími prvkami miniprehrávača</string>
-    <string name="listen_together_guest_choice_message">Pridať túto skladbu do radi v miestnosti, alebo ukončiť režim Spoločné počúvanie a počúvať samostatne?</string>
-    <string name="wavy">Vlnitý</string>
+    <string name="canvas_source_youtube_music_video">Hudobné video na YouTube</string>    <string name="theme_palette_vibrant">Vibrant</string>    <string name="restore_database_incompatible">Táto záloha používa verziu databázy %1$d, ale táto aplikácia podporuje verziu maximálne %2$d. Aktualizujte Nyawit Music a skúste to znova.</string>    <string name="wavy">Vlnitý</string>
     <string name="slim">Tenký</string>
     <string name="slider_track_thickness">Hrúbka jazdca</string>
-    <string name="playback_speed">Rýchlosť prehrávania</string>
-    <string name="equalizer">Ekvalizér</string>
-    <string name="adjust_audio_equalizer">Upravte zvukový ekvalizér</string>
+    <string name="playback_speed">Rýchlosť prehrávania</string>    <string name="adjust_audio_equalizer">Upravte zvukový ekvalizér</string>
     <string name="eq_disabled">Vypnuté</string>
     <string name="no_profiles">Žiadne profily ekvalizéra</string>
     <string name="import_profile">Importovať profil</string>
     <string name="system_equalizer">Systémový ekvalizér</string>
     <string name="import_from_file">Import zo súboru</string>
     <string name="queue_current_playing">Aktuálna skladba, prehráva sa</string>
-    <string name="queue_current_paused">Aktuálna skladba, pozastavená</string>
-    <string name="lyrics_timing_unsynced">Nesynchronizovaný text</string>
-    <string name="lyrics_timing_line_synced">Text synchronizovaný po riadkoch</string>
-    <string name="lyrics_timing_word_synced">Text synchronizovaný po slovách</string>
-    <string name="lyrics_providers_loading">Vyhľadávanie poskytovateľov textov piesní…</string>
+    <string name="queue_current_paused">Aktuálna skladba, pozastavená</string>    <string name="lyrics_providers_loading">Vyhľadávanie poskytovateľov textov piesní…</string>
     <!-- Settings: Updates -->
     <string name="updates_title">Aktualizácia aplikácie</string>
     <string name="updates_check">Skontrolovať aktualizácie</string>
@@ -824,9 +709,7 @@
     <string name="device_connect_name_hint">Ako sa toto zariadenie zobrazuje ostatným vo vašej sieti</string>
     <string name="device_connect_no_devices">V sieti zatiaľ neboli nájdené žiadne zariadenia.</string>
     <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
-    <string name="device_connect_rescan">Znovu naskenovať</string>
-    <string name="device_connect_account_mismatch">Iný účet</string>
-    <string name="device_connect_permission_needed">Na vyhľadanie zariadení a pripojenie k nim sa vyžaduje povolenie na prístup k miestnej sieti.</string>
+    <string name="device_connect_rescan">Znovu naskenovať</string>    <string name="device_connect_permission_needed">Na vyhľadanie zariadení a pripojenie k nim sa vyžaduje povolenie na prístup k miestnej sieti.</string>
     <string name="device_connect_grant_permission">Udeliť povolenie</string>
     <string name="device_connect_pair">Spárovať</string>
     <string name="device_connect_paired">Spárované</string>
@@ -841,51 +724,22 @@
     <string name="device_connect_forget_message">Toto zariadenie sa musí znova spárovať, skôr než sa bude môcť znova pripojiť.</string>
     <string name="device_connect_device_type_android_phone">Telefón s Androidom</string>
     <string name="device_connect_device_type_desktop">Počítač</string>
-    <string name="device_connect_available">K dispozícii</string>
-    <!-- Crash report -->
-    <!-- Side Menu -->
-    <string name="side_menu_welcome">Vítaj v Metrolist</string>
-    <!-- Android UI strings -->
-    <string name="add">Pridaj</string>
-    <string name="add_a_song">Pridaj skladbu</string>
-    <string name="added_song">Pridané: %1$s</string>
-    <string name="add_to_favorites">Pridaj do obľúbených</string>
-    <string name="ai_connection">Pripojenie</string>
+    <string name="device_connect_available">K dispozícii</string>    <string name="ai_connection">Pripojenie</string>
     <string name="openrouter_auth_instruction">Vložte autorizačný kód, ktorý OpenRouter zobrazuje v prehliadači.</string>
     <string name="openrouter_auth_code">Autorizačný kód</string>
-    <string name="ai_runtime">Čas behu</string>
-    <string name="ai_translation_enable">Prekladať texty piesní</string>
-    <string name="ai_translation_mode_literal">Preklad</string>
+    <string name="ai_runtime">Čas behu</string>    <string name="ai_translation_mode_literal">Preklad</string>
     <string name="ai_translation_mode_transcribed">Prepis</string>
-    <string name="ai_translation_trigger">Spúšť</string>
-    <string name="artist">Interpret</string>
-    <string name="artist_latest_release">Najnovšie vydanie</string>
-    <string name="automatic">Automaticky</string>
-    <string name="block">Zablokovať</string>
+    <string name="ai_translation_trigger">Spúšť</string>    <string name="block">Zablokovať</string>
     <string name="liquid">Kvapalina</string>
     <string name="browse">Prehliadať</string>
     <string name="client">Klient</string>
-    <string name="configured">Konfigurovaný</string>
-    <string name="delete_downloaded_audio">Vymazať stiahnuté audio</string>
-    <string name="delete_failed">Vymazanie zlyhalo</string>
-    <string name="delete_playlist">Vymazať playlist</string>
-    <string name="delete_playlist_question">Vymazať playlist?</string>
-    <string name="device_connect_discovered">Objavené</string>
-    <string name="device_has_no_microphone">Toto zariadenie nemá mikrofón.</string>
-    <string name="done">Hotovo</string>
-    <string name="duration">Dĺžka</string>
-    <string name="episode">Episoda</string>
+    <string name="configured">Konfigurovaný</string>    <string name="episode">Episoda</string>
     <string name="error_occurred">Vyskytla sa chyba</string>
     <string name="expand">Zváčšiť</string>
     <string name="collapse">Zmenšiť</string>
     <string name="expanded">Zväčšene</string>
     <string name="collapsed">Zminimalizované</string>
-    <string name="explicit">Explicitne</string>
-    <string name="export_collection">Exportovať %1$s</string>
-    <string name="hidden_item_type_other">Ostatné</string>
-    <string name="history_also_delete_from_youtube">Vymazať aj z YouTube</string>
-    <string name="history_just_now">Len teraz</string>
-    <string name="language_arabic">Arabčina</string>
+    <string name="explicit">Explicitne</string>    <string name="language_arabic">Arabčina</string>
     <string name="language_belarusian">Bieloruský</string>
     <string name="language_bulgarian">Bulharčina</string>
     <string name="language_chinese">Čínština</string>
@@ -895,13 +749,9 @@
     <string name="language_kyrgyz">Kirgiz</string>
     <string name="language_macedonian">Macedónsky</string>
     <string name="language_punjabi">Pandžábčina</string>
-    <string name="language_russian">Ruský</string>
-    <string name="languages">Jazyky</string>
-    <string name="language_serbian">Srbský</string>
+    <string name="language_russian">Ruský</string>    <string name="language_serbian">Srbský</string>
     <string name="language_thai">Thajský</string>
-    <string name="language_ukrainian">Ukrajinský</string>
-    <string name="less_than_one_minute">Menej ako jedna minúta</string>
-    <string name="listen_together_servers">Servery</string>
+    <string name="language_ukrainian">Ukrajinský</string>    <string name="listen_together_servers">Servery</string>
     <string name="listen_together_users">Používatelia</string>
     <string name="loading">Načítava sa…</string>
     <string name="local">Lokálne</string>
@@ -922,104 +772,48 @@
     <string name="source">Zdroj</string>
     <string name="start_typing_to_search_music">Začnite písať a vyhľadávajte v YouTube Music</string>
     <string name="statistics_activity">Aktivita</string>
-    <string name="statistics_time">Čas</string>
-    <string name="stored_search_songs">Vyhľadať uložené skladby</string>
-    <string name="subscribers">Odberatelia</string>
-    <string name="suggest">Navrhnúť</string>
-    <string name="suggested_to_host">Navrhnuté hostiteľovi</string>
-    <string name="suggestions">Návrhy</string>
-    <string name="track">Skladba</string>
+    <string name="statistics_time">Čas</string>    <string name="track">Skladba</string>
     <string name="tracks">Skladby</string>
     <string name="theme_mode_dark">Temná</string>
-    <string name="theme_mode_light">Svetlá</string>
-    <string name="unavailable">Nedostupné</string>
-    <string name="upload">Nahrať</string>
-    <string name="use_suggestion">Odporúčanie na použitie</string>
-    <string name="song">Skladba</string>
+    <string name="theme_mode_light">Svetlá</string>    <string name="upload">Nahrať</string>    <string name="song">Skladba</string>
     <string name="you">Ty</string>
     <!-- Shared Compose UI -->
-    <string name="library_sort_updated">Aktualizované</string>
-    <string name="library_empty">Vaša knižnica je prázdna</string>
-    <string name="new_label">Nové</string>
+    <string name="library_sort_updated">Aktualizované</string>    <string name="new_label">Nové</string>
     <string name="grid_view">Mriežka</string>
     <string name="top_period_all_time">Za celý čas</string>
     <string name="top_period_past_24_hours">Posledných 24 hodín</string>
     <string name="top_period_past_week">Posledný týždeň</string>
     <string name="top_period_past_month">Posledný mesiac</string>
-    <string name="top_period_past_year">Posledný rok</string>
-    <string name="playlist_reorder">Zmeniť poradie</string>
-    <string name="repeat">Opakovať</string>
-    <plurals name="song_count">
-        <item quantity="one">%1$d skladba</item>
-        <item quantity="few">%1$d skladby</item>
-        <item quantity="many">%1$d skladieb</item>
-        <item quantity="other">%1$d skladieb</item>
-    </plurals>
-    <string name="fonts">Fonty</string>
-    <string name="liked">Obľúbené</string>
-    <string name="cached_playlist">Uložené v pamäti</string>
-    <string name="cancel">Zrušiť</string>
-    <!-- Artist about section -->
-    <string name="show_less">Ukázať menej</string>
-    <!-- Menu descriptions -->
-    <string name="token_login_show_token">Zobraziť token</string>
-    <string name="statistics">Štatistika</string>
+    <string name="top_period_past_year">Posledný rok</string>    <string name="repeat">Opakovať</string>    <string name="cached_playlist">Uložené v pamäti</string>
+    <string name="cancel">Zrušiť</string>    <string name="statistics">Štatistika</string>
     <string name="general">Všeobecné</string>
     <string name="disable">Zakázať</string>
     <string name="information">Informácie</string>
     <string name="description">Popis</string>
     <string name="views">Zhliadnutia</string>
-    <string name="subscribe">Odoberať</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">Preklady</string>
-    <string name="lyrics_romanize_title">Romanizácia</string>
+    <string name="subscribe">Odoberať</string>    <string name="lyrics_romanize_title">Romanizácia</string>
     <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
     <string name="cast">Prehrávať na TV a reproduktoroch</string>
     <string name="disconnect_cast">Odpojiť</string>
-    <string name="username">Používateľské meno</string>
-    <string name="password">Heslo</string>
-    <!-- Lyrics Animation Styles -->
+    <string name="username">Používateľské meno</string>    <!-- Lyrics Animation Styles -->
     <string name="none">Žiadne</string>
     <string name="expressive_style">Expresívny</string>
     <string name="simple_style">Jenoduchý</string>
     <string name="error_title">Chyba</string>
     <!-- Widget strings -->
-    <string name="previous">Minulý</string>
-    <string name="next">Ďalšie</string>
-    <string name="widget_music_player">Prehrávač hudby</string>
-    <string name="widget_recognizer_processing">Identifikovanie…</string>
+    <string name="previous">Minulý</string>    <string name="widget_recognizer_processing">Identifikovanie…</string>
     <!-- Listen Together -->
-    <string name="listen_together_connected">Pripojené</string>
-    <string name="listen_together_reconnecting">Opätovné pripájanie…</string>
-    <string name="listen_together_disconnected">Odpojené</string>
-    <string name="listen_together_error">Chyba pripojenia</string>
-    <string name="mute">Vypnúť zvuk</string>
-    <string name="unmute">Zapnúť zvuk</string>
-    <string name="listen_together_room_created">Miestnosť vytvorená: %1$s</string>
-    <string name="invalid_room_code">Neplatný kód miestnosti</string>
-    <string name="connect">Pripojiť</string>
-    <string name="approve">Schváliť</string>
-    <string name="reject">Odmietnuť</string>
-    <string name="copy">Kopírovať</string>
-    <string name="kick_user">Vyhodiť</string>
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">Predvolené</string>
-    <!-- Crash Handler -->
+    <string name="listen_together_connected">Pripojené</string>    <string name="listen_together_disconnected">Odpojené</string>    <string name="kick_user">Vyhodiť</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <string name="listening">Počúvam…</string>
     <string name="continue_action">Pokračovat</string>
     <!-- Discord Integration Redesign -->
     <string name="discord_activity_playing">Hraje</string>
     <string name="discord_activity_listening">Počuva</string>
-    <string name="discord_activity_watching">Pozera</string>
-    <!-- Restore confirmation dialog -->
-    <string name="restore_confirm_title">Obnoviť zálohu?</string>
-    <!-- Upload songs -->
+    <string name="discord_activity_watching">Pozera</string>    <!-- Upload songs -->
     <string name="uploading">Nahrávanie…</string>
     <!-- Temporary onboarding design lab -->
     <string name="onboarding_welcome_description">Pred prvým počúvaním nastavte súkromie a systémové povolenia.</string>
@@ -1036,30 +830,16 @@
     <string name="onboarding_migrate_library">Preniesť moju knižnicu</string>
     <string name="onboarding_sentry_opt_in">Odosielanie hlásení cez Sentry je voliteľné a zapne sa len vtedy, keď vyberiete Áno.</string>
     <string name="onboarding_sentry_diagnostics">Hlásenia nám pomáhajú diagnostikovať pády, chyby aplikácie a zlyhania prehrávania.</string>
-    <string name="onboarding_sentry_private">Prihlasovacie údaje, tokeny, súbory cookie a podpísané adresy URL sa do hlásení nezahŕňajú.</string>
-    <string name="onboarding_privacy_policy">Prečítajte si naše zásady ochrany osobných údajov</string>
-    <string name="onboarding_notification_downloads">Priebeh sťahovania</string>
+    <string name="onboarding_sentry_private">Prihlasovacie údaje, tokeny, súbory cookie a podpísané adresy URL sa do hlásení nezahŕňajú.</string>    <string name="onboarding_notification_downloads">Priebeh sťahovania</string>
     <string name="onboarding_notification_playback">Spoľahlivé prehrávanie na pozadí</string>
     <string name="onboarding_step_of">Krok %1$d z %2$d</string>
     <string name="onboarding_finish_title">Všetko je pripravené</string>
-    <string name="onboarding_finish_description">Nastavenie je dokončené. Začnite počúvať alebo najprv preneste svoj účet a údaje.</string>
-    <string name="finish">Dokončiť</string>
-    <string name="onboarding_restore_backup">Obnoviť zo zálohy</string>
-    <string name="onboarding_settings_hint">Ak chcete prispôsobiť Metrolist, otvorte Nastavenia z ponuky vpravo hore.</string>
-    <string name="onboarding_no_saved_accounts">Nenašli sa žiadne prepojené účty.</string>
-    <string name="onboarding_account_picture">Profilový obrázok používateľa %1$s</string>
-    <string name="migrated">Migrované</string>
-    <!-- Discord Rich Presence (Gateway) -->
-    <string name="discord_logout">Odhlásiť</string>
-    <!-- Last.fm Activity -->
+    <string name="onboarding_finish_description">Nastavenie je dokončené. Začnite počúvať alebo najprv preneste svoj účet a údaje.</string>    <string name="onboarding_settings_hint">Ak chcete prispôsobiť Metrolist, otvorte Nastavenia z ponuky vpravo hore.</string>    <string name="onboarding_account_picture">Profilový obrázok používateľa %1$s</string>
+    <string name="migrated">Migrované</string>    <!-- Last.fm Activity -->
     <string name="filter_episodes">Epizódy</string>
     <!-- Shared desktop strings -->
     <string name="app_language">Jazyk aplikácie</string>
-    <string name="account_user_icon">Použivateľ</string>
-    <!-- Shared settings UI -->
-    <string name="settings_swap_player_controls_description">Umiestnite ovládacie prvky prehrávania do stredu a informácie o skladbe vľavo</string>
-    <string name="settings_theme_color_description">Vyberte farbu použitú na vygenerovanie palety aplikácie</string>
-    <!-- macOS Application Menu Bar strings -->
+    <string name="account_user_icon">Použivateľ</string>    <!-- macOS Application Menu Bar strings -->
     <string name="menu_controls">Ovládacie prvky</string>
     <string name="menu_account">Učet</string>
     <string name="menu_view">Pozrieť</string>
@@ -1068,9 +848,7 @@
     <string name="menu_copy">Kopírovať</string>
     <string name="menu_paste">Prilepiť</string>
     <string name="menu_next">Ďalšie</string>
-    <string name="menu_previous">Predchádzajúci</string>
-    <string name="menu_shuffle">Zamiešať</string>
-    <string name="menu_repeat">Opakovať</string>
+    <string name="menu_previous">Predchádzajúci</string>    <string name="menu_repeat">Opakovať</string>
     <string name="menu_repeat_off">Vypnuť</string>
     <string name="menu_repeat_all">Všetky</string>
     <string name="menu_repeat_one">Jeden</string>
@@ -1090,61 +868,23 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">Obnoviť zálohu Metrolist</string>
     <string name="onboarding_backup_picker_error">Nepodarilo sa otvoriť výber zálohy: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Obnovenie zlyhalo: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">Sťahuje sa</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">Odstrániť z playlistu</string>
-    <string name="sleep_label">Spanok</string>
+    <string name="onboarding_backup_restore_failed">Obnovenie zlyhalo: %1$s</string>    <string name="sleep_label">Spanok</string>
     <string name="unsubscribe">Zrušiť odber</string>
     <!-- Desktop media details dialog -->
     <!-- Desktop queue / context menu descriptions -->
     <!-- Desktop: misc additions for i18n -->
     <!-- Desktop: Listen Together settings -->
     <!-- Desktop: integrations overlay -->
-    <string name="discord_disconnected">Odpojené</string>
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">Najobľúbenejšie skladby</string>
-    <string name="radio">Rádio</string>
-    <!-- Desktop: library screen -->
+    <string name="discord_disconnected">Odpojené</string>    <!-- Desktop: library screen -->
     <!-- Desktop: local playlist screens -->
     <!-- Desktop: podcast screen -->
     <!-- Desktop: overlay scaffold -->
     <!-- Desktop: tray menu / system (limited: requires @Composable) -->
     <string name="tray_unknown">Neznáme</string>
     <string name="tray_pause">Pauza</string>
-    <string name="tray_settings">Nastavenia</string>
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="error_with_message">Chyba: %1$s</string>
-    <string name="imported_playlist">Importovaný zoznam skladieb</string>
-    <string name="song_type">Skladba</string>
+    <string name="tray_settings">Nastavenia</string>    <string name="song_type">Skladba</string>
     <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">Priebeh importu playlistov</string>
-    <!-- Player control button labels -->
-    <string name="subtitles">Titulky</string>
-    <!-- Video stats for nerds labels -->
-    <string name="video_stats_resolution">Rozlíšenie</string>
-    <string name="video_stats_date">Dátum</string>
-    <!-- Album / item type fallbacks -->
-    <string name="music_video_type">Hudobné video</string>
-    <string name="bitrate_value">%1$d kbit/s</string>
-    <string name="import_error_unsupported_playlist_entries">Tento playlist obsahuje miestne súbory alebo priame odkazy, ku ktorým Android nemá prístup. Importujte playlist s odkazmi na YouTube alebo vyberte miestne súbory v počítači.</string>
-    <string name="import_error_local_files_require_local_playlist">Miestne zvukové súbory možno importovať iba do miestneho playlistu.</string>
-    <string name="import_error_file_read_failed">Súbor playlistu sa nepodarilo prečítať. Vyberte ho znova a povoľte prístup k súboru.</string>
-    <string name="canvas_content_order">Poradie obsahu plátna</string>
-    <string name="canvas_content_order_desc">Vyberte, ktorý zdroj animovaných obrázkov sa vyskúša ako prvý</string>
-    <string name="canvas_source_youtube_music_video">Hudobné video na YouTube</string>
-    <string name="tempo_and_pitch">Tempo a výška tónu</string>
+    <string name="import_notification_progress_channel_name">Priebeh importu playlistov</string>    <string name="tempo_and_pitch">Tempo a výška tónu</string>
     <string name="playback_pitch">Výška tónu (poltóny)</string>
     <string name="lyrics_share_selected_count">Vybrané %1$d / %2$d</string>
     <string name="lyrics_share_text_size">Veľkosť textu: %1$d\u0025</string>
@@ -1311,63 +1051,13 @@
     <string name="backup_unsupported_database">Táto verzia Nyawit Music nepodporuje verziu databázy v tejto zálohe.</string>
     <string name="backup_too_large">Záloha prekračuje podporovanú veľkosť alebo počet položiek.</string>
     <string name="backup_invalid_data">Zálohu sa nepodarilo prečítať alebo overiť. Môže byť poškodená alebo obsahovať nepodporované údaje.</string>
-    <string name="search_history_removal_failed">Históriu vyhľadávania účtu sa nepodarilo vymazať. Skúste to znova po pripojení.</string>
-    <string name="top_period_all_time">Za celý čas</string>
-    <string name="top_period_past_24_hours">Posledných 24 hodín</string>
-    <string name="top_period_past_week">Posledný týždeň</string>
-    <string name="top_period_past_month">Posledný mesiac</string>
-    <string name="top_period_past_year">Posledný rok</string>
-    <string name="onboarding_welcome_description">Pred prvým počúvaním nastavte súkromie a systémové povolenia.</string>
-    <string name="onboarding_migration_title">Vaša knižnica z verzie v13 je tu</string>
-    <string name="onboarding_migration_description">Našli sme samostatnú databázu Nyawit Music. Preneste playlisty, históriu, obľúbené skladby a údaje knižnice na mieste. Ak prenos zlyhá, môžete obnoviť pôvodnú databázu.</string>
-    <string name="onboarding_migration_complete_title">Váš účet bol prenesený</string>
-    <string name="onboarding_migration_complete_description">Váš účet, playlisty, história, obľúbené skladby a údaje knižnice sú pripravené v tejto verzii Nyawit Music.</string>
-    <string name="onboarding_crash_reports_title">Pomôžte zlepšiť Nyawit Music</string>
-    <string name="onboarding_crash_reports_description">Dobrovoľne zdieľajte diagnostické údaje cez Sentry a pomôžte nám nájsť a opraviť problémy. Túto voľbu môžete kedykoľvek zmeniť v Nastaveniach.</string>
-    <string name="onboarding_notifications_title">Povoliť upozornenia</string>
-    <string name="onboarding_notifications_description">Zapnite upozornenia na prehrávanie a sťahovanie.</string>
-    <string name="onboarding_begin_setup">Začať nastavenie</string>
-    <string name="onboarding_migrate_library">Preniesť moju knižnicu</string>
-    <string name="onboarding_sentry_opt_in">Odosielanie hlásení cez Sentry je voliteľné a zapne sa len vtedy, keď vyberiete Áno.</string>
-    <string name="onboarding_sentry_diagnostics">Hlásenia nám pomáhajú diagnostikovať pády, chyby aplikácie a zlyhania prehrávania.</string>
-    <string name="onboarding_sentry_private">Prihlasovacie údaje, tokeny, súbory cookie a podpísané adresy URL sa do hlásení nezahŕňajú.</string>
-    <string name="onboarding_notification_downloads">Priebeh sťahovania</string>
-    <string name="onboarding_notification_playback">Spoľahlivé prehrávanie na pozadí</string>
-    <string name="onboarding_step_of">Krok %1$d z %2$d</string>
-    <string name="onboarding_finish_title">Všetko je pripravené</string>
-    <string name="onboarding_finish_description">Nastavenie je dokončené. Začnite počúvať alebo najprv preneste svoj účet a údaje.</string>
-    <string name="onboarding_settings_hint">Ak chcete prispôsobiť Nyawit Music, otvorte Nastavenia z ponuky vpravo hore.</string>
-    <string name="onboarding_account_picture">Profilový obrázok používateľa %1$s</string>
-    <string name="onboarding_backup_picker_title">Obnoviť zálohu Nyawit Music</string>
-    <string name="onboarding_backup_picker_error">Nepodarilo sa otvoriť výber zálohy: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Obnovenie zlyhalo: %1$s</string>
-    <string name="new_badge">Nové</string>
-    <string name="start_typing_to_search_music">Začnite písať a vyhľadávajte v YouTube Music</string>
-    <string name="filter_episodes">Epizódy</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
+    <string name="search_history_removal_failed">Históriu vyhľadávania účtu sa nepodarilo vymazať. Skúste to znova po pripojení.</string>    <string name="metroeq_q_value">Q: %1$s</string>
     <string name="metroeq_frequency_value">%1$s Hz</string>
     <string name="sponsorblock_podcasts">SponsorBlock (podcasty)</string>
     <string name="sponsorblock_podcasts_description">Preskakovať sponzorov, vlastnú propagáciu a výzvy na interakciu iba v epizódach podcastov. (https://sponsor.ajay.app)</string>
     <string name="sponsorblock_skipped">Propagačný úsek preskočený</string>
     <string name="episode_played">Prehrané</string>
-    <string name="lastfm_service_error">Prihlásenie do Last.fm nie je dostupné. Skúste to znova neskôr.</string>
-    <plurals name="download_notification_progress">
-        <item quantity="one">Stiahnutá %1$d z %2$d skladby, %3$d zlyhalo</item>
-        <item quantity="few">Stiahnuté %1$d z %2$d skladieb, %3$d zlyhali</item>
-        <item quantity="many">Stiahnutých %1$d z %2$d skladieb, %3$d zlyhalo</item>
-        <item quantity="other">Stiahnutých %1$d z %2$d skladieb, %3$d zlyhalo</item>
-    </plurals>
-    <string name="recognition_no_match_message">Túto skladbu sa nám nepodarilo identifikovať.</string>
-    <string name="recognition_history_earlier">Skôr</string>
-    <string name="no_recognized_songs_hint">Skladby, ktoré rozpoznáte, sa zobrazia tu.</string>
-    <string name="recognition_listening_hint">Podržte telefón blízko hudby</string>
-    <string name="play_on_app">Hrať na Nyawit Musice</string>
-    <string name="try_again">Skúste to znova</string>
-    <string name="playlist_order_original">Poradie playlistu</string>
-    <string name="lyrics_share_content_scale">Mierka obsahu: %1$d\u0025</string>
-    <string name="lyrics_share_text_size">Veľkosť textu: %1$d\u0025</string>
-    <string name="lyrics_share_selected_count">Vybrané %1$d / %2$d</string>
-    <string name="keep_paused_on_song_change">Pri zmene skladieb ponechať pozastavené</string>
+    <string name="lastfm_service_error">Prihlásenie do Last.fm nie je dostupné. Skúste to znova neskôr.</string>    <string name="playlist_order_original">Poradie playlistu</string>    <string name="keep_paused_on_song_change">Pri zmene skladieb ponechať pozastavené</string>
     <string name="playback_reconnecting">Opätovné pripájanie...</string>
     <string name="token_login_saved">Token overený a uložený.</string>
     <string name="token_login_save_failed">Token sa nepodarilo overiť a uložiť. Skontrolujte svoje pripojenie a token, potom to skúste znova.</string>
@@ -1375,15 +1065,7 @@
     <string name="error_audio_output_unavailable">Pri Zvukový výstup nie je k dispozícii. Skontrolujte nastavenia zvuku v systéme a potom skúste prehrávanie znova.zmene skladieb ponechať pozastavené.</string>
     <string name="keep_paused_on_song_change_description">Zostaňte na pauze pri preskakovaní alebo výbere inej skladby na tomto zariadení</string>
     <string name="artist_similar_artists">Podobní interpreti na Last.fm</string>
-    <string name="token_login_saving">Overovanie tokenu…</string>
-    <string name="token_login_saved">Token overený a uložený.</string>
-    <string name="token_login_save_failed">Token sa nepodarilo overiť a uložiť. Skontrolujte svoje pripojenie a token, potom to skúste znova.</string>
-    <string name="playback_reconnecting">Opätovné pripájanie...</string>
-    <string name="keep_paused_on_song_change">Pri zmene skladieb ponechať pozastavené</string>
-    <string name="keep_paused_on_song_change_description">Zostaňte na pauze pri preskakovaní alebo výbere inej skladby na tomto zariadení</string>
-    <string name="error_audio_output_unavailable">Pri Zvukový výstup nie je k dispozícii. Skontrolujte nastavenia zvuku v systéme a potom skúste prehrávanie znova.zmene skladieb ponechať pozastavené.</string>
-    <string name="playlist_removed_from_youtube">Tento playlist už nie je v službe YouTube Music k dispozícii a bol odstránený z vašej knižnice. Stiahnuté skladby sú naďalej k dispozícii.</string>
-    <!-- Settings page contents and explanations for controls. -->
+    <string name="token_login_saving">Overovanie tokenu…</string>    <!-- Settings page contents and explanations for controls. -->
     <string name="settings_appearance_overview">Motív, písma a vzhľad prehrávača</string>
     <string name="settings_android_auto_overview">Playlisty v aute a cieľ rýchleho pridávania</string>
     <string name="settings_about_overview">Prispievatelia, odkazy komunity a licencie</string>

@@ -1652,24 +1652,7 @@
     <string name="bitrate_value">%1$d kbit/s</string>
     <string name="import_error_unsupported_playlist_entries">Den här spellistan innehåller lokala filer eller direktlänkar som Android inte kan komma åt. Importera en spellista med YouTube-länkar eller välj de lokala filerna på datorn.</string>
     <string name="import_error_local_files_require_local_playlist">Lokala ljudfiler kan bara importeras till en lokal spellista.</string>
-    <string name="import_error_file_read_failed">Det gick inte att läsa spellistefilen. Välj den igen och ge åtkomst till filen.</string>
-    <string name="lyrics_offset">Låttextförskjutning</string>
-    <string name="downloading_percent">Ladda ner... %1$d%2$s</string>
-    <string name="startup_error_title">Fel vid start av Nyawit Music</string>
-    <string name="lyrics_show_translations">Visa översättningar</string>
-    <string name="top_tracks">Topplåtar</string>
-    <string name="animated_cover_resolution_desc">Klipp med enkel upplösning använder sin ursprungliga upplösning</string>
-    <string name="apple_music_artist_images_title">Artistbilder från Apple Music</string>
-    <string name="apple_music_artist_images_description">Använd högupplösta Apple Music-profilbilder på artistsidor</string>
-    <string name="apple_music_artist_videos_title">Artistprofilvideor från Apple Music</string>
-    <string name="apple_music_artist_videos_description">Spela upp animerade Apple Music-profilvideor på artistsidor när det är tillgängligt</string>
-    <string name="apple_music_artist_video_quality_title">Artistprofilens videokvalitet</string>
-    <string name="apple_music_artist_video_quality_description">Välj maximal upplösning för animerade artistprofilvideor</string>
-    <string name="youtube_canvas_quality">Canvaskvalitet för YouTube</string>
-    <string name="youtube_canvas_quality_desc">Upplösning för YouTube-musikvideor som visas som canvasbakgrunder</string>
-    <string name="youtube_video_canvas">YouTube-videokanvas</string>
-    <string name="play_music_videos">Spela upp musikvideor</string>
-    <string name="canvas_content_order">Ordning för canvasinnehåll</string>
+    <string name="import_error_file_read_failed">Det gick inte att läsa spellistefilen. Välj den igen och ge åtkomst till filen.</string>    <string name="startup_error_title">Fel vid start av Nyawit Music</string>    <string name="canvas_content_order">Ordning för canvasinnehåll</string>
     <string name="canvas_content_order_desc">Välj vilken animerad bildkälla som testas först</string>
     <string name="canvas_source_youtube_music_video">YouTube-musikvideo</string>
     <string name="tempo_and_pitch">Tempo och tonhöjd</string>
@@ -1808,17 +1791,7 @@
     <string name="backup_unsupported_database">Databasversionen i den här säkerhetskopian stöds inte av den här versionen av Nyawit Music.</string>
     <string name="backup_too_large">Säkerhetskopian överskrider den tillåtna storleken eller gränsen för antal poster.</string>
     <string name="backup_invalid_data">Det gick inte att läsa eller validera säkerhetskopian. Den kan vara skadad eller innehålla data som inte stöds.</string>
-    <string name="search_history_removal_failed">Det gick inte att rensa kontots sökhistorik. Försök igen när du är ansluten.</string>
-    <string name="top_period_all_time">Hela tiden</string>
-    <string name="top_period_past_24_hours">Senaste 24 timmarna</string>
-    <string name="top_period_past_week">Senaste veckan</string>
-    <string name="top_period_past_month">Senaste månaden</string>
-    <string name="top_period_past_year">Senaste året</string>
-    <string name="onboarding_backup_picker_title">Återställ Nyawit Music-säkerhetskopia</string>
-    <string name="onboarding_backup_picker_error">Kunde inte öppna väljaren för säkerhetskopior: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Återställning misslyckades: %1$s</string>
-    <string name="new_badge">Nytt</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
+    <string name="search_history_removal_failed">Det gick inte att rensa kontots sökhistorik. Försök igen när du är ansluten.</string>    <string name="metroeq_q_value">Q: %1$s</string>
     <string name="metroeq_frequency_value">%1$s Hz</string>
     <string name="sponsorblock_podcasts">SponsorBlock (poddar)</string>
     <string name="sponsorblock_podcasts_description">Hoppa över sponsorer, egenreklam och uppmaningar till interaktion endast i poddavsnitt. (https://sponsor.ajay.app)</string>

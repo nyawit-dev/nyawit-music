@@ -87,13 +87,9 @@
     <string name="add_to_favorites">Pievienot izlasei</string>
     <string name="openrouter_auth_instruction">Ielīmējiet autorizācijas kodu, ko OpenRouter parāda pārlūkprogrammā.</string>
     <string name="openrouter_auth_code">Autorizācijas kods</string>
-    <string name="ai_translation_enable">Tulkot dziesmu vārdus</string>
-    <string name="artist_latest_release">Jaunākais izdevums</string>
-    <string name="error_occurred">Radās kļūda</string>
+    <string name="ai_translation_enable">Tulkot dziesmu vārdus</string>    <string name="error_occurred">Radās kļūda</string>
     <string name="remove_from_favorites">Noņemt no izlases</string>
-    <string name="start_typing_to_search_music">Sāciet rakstīt, lai meklētu pakalpojumā YouTube Music</string>
-    <string name="subscribers">Abonenti</string>
-    <!-- Shared Compose UI -->
+    <string name="start_typing_to_search_music">Sāciet rakstīt, lai meklētu pakalpojumā YouTube Music</string>    <!-- Shared Compose UI -->
     <string name="top_period_all_time">Visā laikā</string>
     <string name="top_period_past_24_hours">Pēdējās 24 stundas</string>
     <string name="top_period_past_week">Pēdējā nedēļa</string>
@@ -106,12 +102,7 @@
     </plurals>
     <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">Abonēt</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">Rādīt tulkojumus</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">Abonēt</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
@@ -178,16 +169,7 @@
     <!-- Desktop: keyboard shortcuts sheet -->
     <!-- Desktop player & lyrics menu -->
     <string name="remove_from_playlist">Noņemt no atskaņošanas saraksta</string>
-    <string name="unsubscribe">Atcelt abonementu</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">Populārākie ieraksti</string>
-    <!-- Desktop: library screen -->
+    <string name="unsubscribe">Atcelt abonementu</string>    <!-- Desktop: library screen -->
     <!-- Desktop: local playlist screens -->
     <!-- Desktop: podcast screen -->
     <!-- Desktop: overlay scaffold -->
@@ -200,15 +182,7 @@
     <!-- Playback errors -->
     <!-- Desktop state / cache / update / sidebar / logs -->
     <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">Atskaņošanas sarakstu importēšanas norise</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d kbit/s</string>
-    <string name="import_error_unsupported_playlist_entries">Šajā atskaņošanas sarakstā ir lokāli faili vai tiešas saites, kam Android nevar piekļūt. Importējiet sarakstu ar YouTube saitēm vai izvēlieties lokālos failus datorā.</string>
-    <string name="import_error_local_files_require_local_playlist">Lokālus audiofailus var importēt tikai lokālā atskaņošanas sarakstā.</string>
-    <string name="import_error_file_read_failed">Neizdevās nolasīt atskaņošanas saraksta failu. Izvēlieties to vēlreiz un piešķiriet piekļuvi failam.</string>
-    <string name="canvas_content_order">Kanvas satura secība</string>
+    <string name="import_notification_progress_channel_name">Atskaņošanas sarakstu importēšanas norise</string>    <string name="canvas_content_order">Kanvas satura secība</string>
     <string name="canvas_content_order_desc">Izvēlieties, kuru animēto attēlu avotu izmēģināt vispirms</string>
     <string name="canvas_source_youtube_music_video">YouTube mūzikas video</string>
     <string name="tempo_and_pitch">Temps un skaņas augstums</string>
@@ -349,43 +323,7 @@
     <string name="backup_unsupported_database">Šī Nyawit Music versija neatbalsta šajā dublējumā esošo datubāzes versiju.</string>
     <string name="backup_too_large">Dublējums pārsniedz atbalstīto lielumu vai ierakstu skaita ierobežojumu.</string>
     <string name="backup_invalid_data">Neizdevās nolasīt vai pārbaudīt dublējumu. Tas var būt bojāts vai saturēt neatbalstītus datus.</string>
-    <string name="search_history_removal_failed">Neizdevās notīrīt konta meklēšanas vēsturi. Mēģiniet vēlreiz, kad ir savienojums ar internetu.</string>
-    <string name="top_period_all_time">Visā laikā</string>
-    <string name="top_period_past_24_hours">Pēdējās 24 stundas</string>
-    <string name="top_period_past_week">Pēdējā nedēļa</string>
-    <string name="top_period_past_month">Pēdējais mēnesis</string>
-    <string name="top_period_past_year">Pēdējais gads</string>
-    <string name="onboarding_welcome_description">Pirms pirmās klausīšanās iestatiet privātumu un sistēmas atļaujas.</string>
-    <string name="onboarding_migration_title">Jūsu v13 bibliotēka ir šeit</string>
-    <string name="onboarding_migration_description">Mēs atradām atsevišķu Nyawit Music datubāzi. Pārvietojiet atskaņošanas sarakstus, vēsturi, atzīmes Patīk un bibliotēkas datus uz vietas. Ja pārvietošana neizdodas, varat atjaunot sākotnējo datubāzi.</string>
-    <string name="onboarding_migration_complete_title">Jūsu konts ir pārvietots</string>
-    <string name="onboarding_migration_complete_description">Jūsu konts, atskaņošanas saraksti, vēsture, atzīmes Patīk un bibliotēkas dati ir gatavi lietošanai šajā Nyawit Music versijā.</string>
-    <string name="onboarding_crash_reports_title">Palīdziet uzlabot Nyawit Music</string>
-    <string name="onboarding_crash_reports_description">Pēc izvēles kopīgojiet diagnostikas datus, izmantojot Sentry, lai palīdzētu mums atrast un novērst problēmas. To jebkurā laikā var mainīt iestatījumos.</string>
-    <string name="onboarding_notifications_title">Atļaut paziņojumus</string>
-    <string name="onboarding_notifications_description">Iespējojiet paziņojumus par atskaņošanu un lejupielādēm.</string>
-    <string name="onboarding_begin_setup">Sākt iestatīšanu</string>
-    <string name="onboarding_migrate_library">Pārvietot manu bibliotēku</string>
-    <string name="onboarding_sentry_opt_in">Sentry pārskatu sūtīšana nav obligāta un tiek ieslēgta tikai tad, ja izvēlaties Jā.</string>
-    <string name="onboarding_sentry_diagnostics">Pārskati palīdz mums diagnosticēt avārijas, lietotnes kļūdas un atskaņošanas kļūmes.</string>
-    <string name="onboarding_sentry_private">Pieteikšanās dati, pilnvaras, sīkdatnes un parakstītie URL netiek iekļauti pārskatos.</string>
-    <string name="onboarding_privacy_policy">Lasīt mūsu privātuma politiku</string>
-    <string name="onboarding_notification_downloads">Lejupielādes norise</string>
-    <string name="onboarding_notification_playback">Uzticama atskaņošana fonā</string>
-    <string name="onboarding_step_of">%1$d. darbība no %2$d</string>
-    <string name="onboarding_finish_title">Viss ir gatavs</string>
-    <string name="onboarding_finish_description">Iestatīšana ir pabeigta. Sāciet klausīties vai vispirms pārvietojiet savu kontu un datus.</string>
-    <string name="onboarding_restore_backup">Atjaunot no dublējuma</string>
-    <string name="onboarding_settings_hint">Lai pielāgotu Nyawit Music, atveriet iestatījumus izvēlnē augšējā labajā stūrī.</string>
-    <string name="onboarding_no_saved_accounts">Netika atrasts neviens saistīts konts.</string>
-    <string name="onboarding_account_picture">Lietotāja %1$s profila attēls</string>
-    <string name="onboarding_backup_picker_title">Atjaunot Nyawit Music dublējumu</string>
-    <string name="onboarding_backup_picker_error">Neizdevās atvērt dublējuma atlasītāju: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Atjaunošana neizdevās: %1$s</string>
-    <string name="new_badge">Jauns</string>
-    <string name="start_typing_to_search_music">Sāciet rakstīt, lai meklētu pakalpojumā YouTube Music</string>
-    <string name="filter_episodes">Sērijas</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
+    <string name="search_history_removal_failed">Neizdevās notīrīt konta meklēšanas vēsturi. Mēģiniet vēlreiz, kad ir savienojums ar internetu.</string>    <string name="metroeq_q_value">Q: %1$s</string>
     <string name="metroeq_frequency_value">%1$s Hz</string>
     <string name="sponsorblock_podcasts">SponsorBlock (raidieraksti)</string>
     <string name="sponsorblock_podcasts_description">Izlaist sponsorus, pašreklāmu un aicinājumus iesaistīties tikai raidierakstu epizodēs. (https://sponsor.ajay.app)</string>

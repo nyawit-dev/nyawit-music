@@ -224,57 +224,7 @@
     <string name="youtube_canvas_quality_desc">A vászonháttérként megjelenített YouTube zenei videók felbontása</string>
     <string name="youtube_video_canvas">YouTube-videovászon</string>
     <string name="play_music_videos">Zenei videók lejátszása</string>
-    <string name="enable_animated_covers">Animált borítók engedélyezése</string>
-    <string name="enable_animated_covers_desc">Animált borítók megjelenítése a Spotifyból és az Apple Musicból, ha elérhetők. Több tárhelyet és mobiladatot használ.</string>
-    <string name="pause_listen_history">A hallgatási előzmények szüneteltetése</string>
-    <string name="search_history">Keresési előzmények</string>
-    <string name="pause_search_history">Keresési előzmények szüneteltetése</string>
-    <string name="clear_search_history">Keresési előzmények ürítése</string>
-    <string name="hide_from_library_local">Elrejtés helyileg</string>
-    <string name="hide_explicit">Felnőtt tartalom elrejtése</string>
-    <string name="action_backup">Biztonsági mentés</string>
-    <string name="action_restore">Visszaállítás</string>
-    <string name="backup_create_success">A biztonsági mentés elkészült</string>
-    <string name="backup_create_failed">Sikertelen biztonsági mentés</string>
-    <string name="restore_failed">Sikertelen visszaállítás</string>
-    <string name="dismiss">Elrejtés</string>
-    <string name="preview">Előnézet</string>
-    <string name="about">Névjegy</string>
-    <!-- Discord Settings -->
-    <!-- Integrations Screen -->
-    <!-- Settings Screen -->
-    <string name="settings_content_title">Tartalom</string>
-    <!-- Appearance Settings -->
-    <string name="appearance_title">Megjelenés</string>
-    <string name="appearance_theme">Téma</string>
-    <string name="app_font_system">Rendszer alapérték</string>
-    <string name="appearance_player">Lejátszó</string>
-    <string name="appearance_misc">Egyéb</string>
-    <string name="appearance_default_open_tab">Alapértelmezett megjelenő lap</string>
-    <!-- Player Settings -->
-    <string name="player_settings_title">Lejátszó és hang</string>
-    <!-- Lyrics Settings -->
-    <string name="lyrics_text_position_left">Balra</string>
-    <string name="lyrics_text_position_center">Középre</string>
-    <string name="lyrics_text_position_right">Jobbra</string>
-    <!-- Privacy Settings -->
-    <string name="privacy_settings_title">Adatvédelem</string>
-    <string name="sentry_reporting">Összeomlási és teljesítményjelentések</string>
-    <string name="sentry_reporting_desc">Elküldi a Sentrynek az összeomlásokat, hibákat, teljesítményadatokat és a lejátszás részleteit, például a szám adatait. Eltávolítja a hitelesítő adatokat.</string>
-    <!-- Settings: Android Auto -->
-    <!-- Settings: Backup & Restore -->
-    <string name="backup_restore_title">Biztonsági mentés és visszaállítás</string>
-    <string name="import_playlist">Lejátszási lista importálása</string>
-    <string name="playlist_name">Lejátszási lista neve</string>
-    <!-- Settings: Content Filters -->
-    <!-- Settings: Listen Together -->
-    <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
-    <!-- Settings: Player Style -->
-    <string name="equalizer">Hangszínszabályzó</string>
-    <string name="lyrics_timing_unsynced">Nem szinkronizált dalszöveg</string>
-    <string name="lyrics_timing_line_synced">Soronként szinkronizált dalszöveg</string>
-    <string name="lyrics_timing_word_synced">Szavanként szinkronizált dalszöveg</string>
-    <!-- Settings: Updates -->
+    <string name="enable_animated_covers">Animált borítók engedélyezése</string>    <string name="hide_from_library_local">Elrejtés helyileg</string>    <!-- Settings: Updates -->
     <!-- Release date and platform-localized relative age; no translatable text. -->
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
@@ -285,41 +235,21 @@
     <string name="add_to_favorites">Hozzáadás a kedvencekhez</string>
     <string name="openrouter_auth_instruction">Illeszd be az OpenRouter által a böngésződben megjelenített engedélyezési kódot.</string>
     <string name="openrouter_auth_code">Engedélyezési kód</string>
-    <string name="ai_translation_enable">Dalszövegek fordítása</string>
-    <string name="artist">Előadó</string>
-    <string name="artist_latest_release">Legújabb kiadvány</string>
-    <string name="error_occurred">Hiba történt</string>
+    <string name="ai_translation_enable">Dalszövegek fordítása</string>    <string name="error_occurred">Hiba történt</string>
     <string name="remove_from_favorites">Eltávolítás a kedvencek közül</string>
-    <string name="start_typing_to_search_music">Kezdj gépelni a YouTube Musicban való kereséshez</string>
-    <string name="subscribers">Feliratkozók</string>
-    <string name="video">Videó</string>
+    <string name="start_typing_to_search_music">Kezdj gépelni a YouTube Musicban való kereséshez</string>    <string name="video">Videó</string>
     <!-- Shared Compose UI -->
     <string name="top_period_all_time">Minden időszak</string>
     <string name="top_period_past_24_hours">Elmúlt 24 óra</string>
     <string name="top_period_past_week">Elmúlt hét</string>
     <string name="top_period_past_month">Elmúlt hónap</string>
-    <string name="top_period_past_year">Elmúlt év</string>
-    <plurals name="song_count">
-        <item quantity="one">%1$d zeneszám</item>
-        <item quantity="other">%1$d zeneszám</item>
-    </plurals>
-    <string name="liked">Kedvelt</string>
-    <!-- Artist about section -->
+    <string name="top_period_past_year">Elmúlt év</string>    <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">Feliratkozás</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">Fordítások megjelenítése</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">Feliratkozás</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">Lejátszás tévén és hangszórókon</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">Zenelejátszó</string>
-    <string name="widget_recognizer_name">Zene felismerő</string>
+    <string name="cast">Lejátszás tévén és hangszórókon</string>    <string name="widget_recognizer_name">Zene felismerő</string>
     <string name="widget_recognizer_description">A hallható dalok felismerése közvetlenül a kezdőképernyődről</string>
     <string name="widget_recognizer_tap_to_search">Koppintson a dal felismeréséhez</string>
     <string name="widget_recognizer_processing">Felismerés…</string>
@@ -327,11 +257,7 @@
     <string name="widget_recognizer_mic_desc">Dal felismerése</string>
     <string name="widget_recognizer_channel_name">Zene felismerés</string>
     <string name="widget_recognizer_channel_desc">Értesítés a widget-ből indított zenefelismerés közben</string>
-    <string name="widget_recognizer_notification_text">Hang rögzítése a zenefelismeréshez…</string>
-    <!-- Listen Together -->
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">Alapbeállítás</string>
-    <!-- Crash Handler -->
+    <string name="widget_recognizer_notification_text">Hang rögzítése a zenefelismeréshez…</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <!-- Discord Integration Redesign -->
     <!-- Restore confirmation dialog -->
@@ -382,47 +308,8 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">Metrolist biztonsági mentésének visszaállítása</string>
     <string name="onboarding_backup_picker_error">Nem sikerült megnyitni a biztonsági mentés kiválasztóját: %1$s</string>
-    <string name="onboarding_backup_restore_failed">A visszaállítás sikertelen: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">Letöltés alatt</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">Eltávolítás lejátszási listáról</string>
-    <string name="unsubscribe">Leiratkozás</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">Legnépszerűbb számok</string>
-    <string name="radio">Rádió</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">Importált lejátszási lista</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">Lejátszásilisták importálásának állapota</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d kbit/s</string>
-    <string name="import_error_unsupported_playlist_entries">Ez a lejátszási lista olyan helyi fájlokat vagy közvetlen hivatkozásokat tartalmaz, amelyekhez az Android nem fér hozzá. Importálj YouTube-hivatkozásokat tartalmazó listát, vagy válaszd ki a helyi fájlokat asztali gépen.</string>
-    <string name="import_error_local_files_require_local_playlist">Helyi hangfájlok csak helyi lejátszási listába importálhatók.</string>
-    <string name="import_error_file_read_failed">A lejátszási lista fájlja nem olvasható. Válaszd ki újra, és engedélyezd a fájl elérését.</string>
-    <string name="canvas_content_order">Vászontartalom sorrendje</string>
+    <string name="onboarding_backup_restore_failed">A visszaállítás sikertelen: %1$s</string>    <string name="unsubscribe">Leiratkozás</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">Lejátszásilisták importálásának állapota</string>    <string name="canvas_content_order">Vászontartalom sorrendje</string>
     <string name="canvas_content_order_desc">Válassza ki, hogy melyik animált grafikai forrást próbálja ki először</string>
     <string name="canvas_source_youtube_music_video">YouTube zenei videó</string>
     <string name="tempo_and_pitch">Tempó és hangmagasság</string>
@@ -567,43 +454,7 @@
     <string name="backup_unsupported_database">A Nyawit Music ezen verziója nem támogatja a biztonsági mentésben lévő adatbázis verzióját.</string>
     <string name="backup_too_large">A biztonsági mentés meghaladja a támogatott méretet vagy bejegyzésszámot.</string>
     <string name="backup_invalid_data">A biztonsági mentés nem olvasható vagy nem ellenőrizhető. Lehet, hogy sérült, vagy nem támogatott adatokat tartalmaz.</string>
-    <string name="search_history_removal_failed">Nem sikerült törölni a fiók keresési előzményeit. Próbáld újra, amikor van internetkapcsolat.</string>
-    <string name="top_period_all_time">Minden időszak</string>
-    <string name="top_period_past_24_hours">Elmúlt 24 óra</string>
-    <string name="top_period_past_week">Elmúlt hét</string>
-    <string name="top_period_past_month">Elmúlt hónap</string>
-    <string name="top_period_past_year">Elmúlt év</string>
-    <string name="onboarding_welcome_description">Állítsd be az adatvédelmet és a rendszerengedélyeket az első zenehallgatás előtt.</string>
-    <string name="onboarding_migration_title">Itt van a v13-as könyvtárad</string>
-    <string name="onboarding_migration_description">Találtunk egy önálló Nyawit Music-adatbázist. Helyben áttelepítheted a lejátszásilistákat, előzményeket, kedveléseket és könyvtáradatokat. Ha az áttelepítés sikertelen, visszaállíthatod az eredeti adatbázist.</string>
-    <string name="onboarding_migration_complete_title">A fiókod áttelepítése megtörtént</string>
-    <string name="onboarding_migration_complete_description">A fiókod, lejátszásilistáid, előzményeid, kedveléseid és könyvtáradataid készen állnak a Nyawit Music ezen verziójában.</string>
-    <string name="onboarding_crash_reports_title">Segíts a Nyawit Music fejlesztésében</string>
-    <string name="onboarding_crash_reports_description">Önkéntesen megoszthatsz diagnosztikai adatokat a Sentryn keresztül, hogy segíts a problémák felderítésében és javításában. Ezt bármikor módosíthatod a Beállításokban.</string>
-    <string name="onboarding_notifications_title">Értesítések engedélyezése</string>
-    <string name="onboarding_notifications_description">Engedélyezd a lejátszásról és letöltésekről szóló értesítéseket.</string>
-    <string name="onboarding_begin_setup">Beállítás megkezdése</string>
-    <string name="onboarding_migrate_library">Könyvtáram áttelepítése</string>
-    <string name="onboarding_sentry_opt_in">A Sentry-jelentések küldése önkéntes, és csak az Igen választásakor kapcsol be.</string>
-    <string name="onboarding_sentry_diagnostics">A jelentések segítenek az összeomlások, alkalmazáshibák és lejátszási hibák okának feltárásában.</string>
-    <string name="onboarding_sentry_private">A jelentések nem tartalmaznak hitelesítő adatokat, tokeneket, sütiket és aláírt URL-eket.</string>
-    <string name="onboarding_privacy_policy">Adatvédelmi tájékoztatónk elolvasása</string>
-    <string name="onboarding_notification_downloads">Letöltés állapota</string>
-    <string name="onboarding_notification_playback">Megbízható lejátszás a háttérben</string>
-    <string name="onboarding_step_of">%1$d. lépés / %2$d</string>
-    <string name="onboarding_finish_title">Minden készen áll</string>
-    <string name="onboarding_finish_description">A beállítás kész. Kezdj el zenét hallgatni, vagy előbb hozd át a fiókodat és az adataidat.</string>
-    <string name="onboarding_restore_backup">Visszaállítás biztonsági mentésből</string>
-    <string name="onboarding_settings_hint">A Nyawit Music testreszabásához nyisd meg a Beállításokat a jobb felső menüből.</string>
-    <string name="onboarding_no_saved_accounts">Nem találhatók összekapcsolt fiókok.</string>
-    <string name="onboarding_account_picture">%1$s profilképe</string>
-    <string name="onboarding_backup_picker_title">Nyawit Music biztonsági mentésének visszaállítása</string>
-    <string name="onboarding_backup_picker_error">Nem sikerült megnyitni a biztonsági mentés kiválasztóját: %1$s</string>
-    <string name="onboarding_backup_restore_failed">A visszaállítás sikertelen: %1$s</string>
-    <string name="new_badge">Új</string>
-    <string name="start_typing_to_search_music">Kezdj gépelni a YouTube Musicban való kereséshez</string>
-    <string name="filter_episodes">Epizódok</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
+    <string name="search_history_removal_failed">Nem sikerült törölni a fiók keresési előzményeit. Próbáld újra, amikor van internetkapcsolat.</string>    <string name="metroeq_q_value">Q: %1$s</string>
     <string name="metroeq_frequency_value">%1$s Hz</string>
     <string name="sponsorblock_podcasts">SponsorBlock (podcastok)</string>
     <string name="sponsorblock_podcasts_description">Szponzorok, önreklámok és interakcióra buzdítások kihagyása kizárólag podcast-epizódokban. (https://sponsor.ajay.app)</string>

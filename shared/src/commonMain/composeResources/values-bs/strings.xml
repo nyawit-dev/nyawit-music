@@ -228,57 +228,7 @@
     <string name="youtube_canvas_quality_desc">Rezolucija YouTube muzičkih videozapisa prikazanih kao pozadine na platnu</string>
     <string name="youtube_video_canvas">YouTube video platno</string>
     <string name="play_music_videos">Reproduciraj muzičke spotove</string>
-    <string name="enable_animated_covers">Omogući animirane naslovnice</string>
-    <string name="enable_animated_covers_desc">Prikaži animirane omote sa Spotifyja i Apple Musica putem Lyprija kada su dostupni. Koristi više prostora i mobilnih podataka.</string>
-    <string name="pause_listen_history">Pauziraj historiju slušanja</string>
-    <string name="search_history">Historija pretrage</string>
-    <string name="pause_search_history">Pauziraj historiju pretrage</string>
-    <string name="clear_search_history">Izbriši historiju pretrage</string>
-    <string name="hide_from_library_local">Sakrij lokalno</string>
-    <string name="hide_explicit">Sakrij eksplicitan sadržaj</string>
-    <string name="action_backup">Rezervna kopija</string>
-    <string name="action_restore">Vrati</string>
-    <string name="backup_create_success">Rezervna kopija je napravljena</string>
-    <string name="backup_create_failed">Nije moguće napraviti rezervnu kopiju</string>
-    <string name="restore_failed">Vraćanje rezervne kopije nije uspjelo</string>
-    <string name="dismiss">Odbaci</string>
-    <string name="preview">Pregled</string>
-    <string name="about">O Metrolist-u</string>
-    <!-- Discord Settings -->
-    <!-- Integrations Screen -->
-    <!-- Settings Screen -->
-    <string name="settings_content_title">Sadržaj</string>
-    <!-- Appearance Settings -->
-    <string name="appearance_title">Izgled</string>
-    <string name="appearance_theme">Tema</string>
-    <string name="app_font_system">Sistemski zadano</string>
-    <string name="appearance_player">Plejer</string>
-    <string name="appearance_misc">Ostalo</string>
-    <string name="appearance_default_open_tab">Zadana otvorena kartica</string>
-    <!-- Player Settings -->
-    <string name="player_settings_title">Plejer i zvuk</string>
-    <!-- Lyrics Settings -->
-    <string name="lyrics_text_position_left">Lijevo</string>
-    <string name="lyrics_text_position_center">Centar</string>
-    <string name="lyrics_text_position_right">Desno</string>
-    <!-- Privacy Settings -->
-    <string name="privacy_settings_title">Privatnost</string>
-    <string name="sentry_reporting">Izvještaji o padovima i performansama</string>
-    <string name="sentry_reporting_desc">Šalje padove, greške, podatke o performansama i detalje reprodukcije, poput informacija o pjesmi, na Sentry. Uklanja pristupne podatke.</string>
-    <!-- Settings: Android Auto -->
-    <!-- Settings: Backup & Restore -->
-    <string name="backup_restore_title">Rezervne kopije i povratak</string>
-    <string name="import_playlist">Uvezi spisku</string>
-    <string name="playlist_name">Ime spiske</string>
-    <!-- Settings: Content Filters -->
-    <!-- Settings: Listen Together -->
-    <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
-    <!-- Settings: Player Style -->
-    <string name="equalizer">Ekvalizator</string>
-    <string name="lyrics_timing_unsynced">Nesinhronizirani tekst</string>
-    <string name="lyrics_timing_line_synced">Tekst sinhroniziran po redovima</string>
-    <string name="lyrics_timing_word_synced">Tekst sinhroniziran po riječima</string>
-    <!-- Settings: Updates -->
+    <string name="enable_animated_covers">Omogući animirane naslovnice</string>    <string name="hide_from_library_local">Sakrij lokalno</string>    <!-- Settings: Updates -->
     <!-- Release date and platform-localized relative age; no translatable text. -->
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
@@ -289,44 +239,20 @@
     <string name="add_to_favorites">Dodaj u omiljene</string>
     <string name="openrouter_auth_instruction">Zalijepite autorizacijski kod koji OpenRouter prikazuje u pregledniku.</string>
     <string name="openrouter_auth_code">Autorizacijski kod</string>
-    <string name="ai_translation_enable">Prevedi tekstove pjesama</string>
-    <string name="artist">Umjetnik</string>
-    <string name="artist_latest_release">Najnovije izdanje</string>
-    <string name="error_occurred">Došlo je do greške</string>
+    <string name="ai_translation_enable">Prevedi tekstove pjesama</string>    <string name="error_occurred">Došlo je do greške</string>
     <string name="remove_from_favorites">Ukloni iz omiljenih</string>
-    <string name="start_typing_to_search_music">Počni pisati za pretragu na YouTube Musicu</string>
-    <string name="subscribers">Pretplatnici</string>
-    <!-- Shared Compose UI -->
+    <string name="start_typing_to_search_music">Počni pisati za pretragu na YouTube Musicu</string>    <!-- Shared Compose UI -->
     <string name="top_period_all_time">Sve vrijeme</string>
     <string name="top_period_past_24_hours">Posljednja 24 sata</string>
     <string name="top_period_past_week">Posljednja sedmica</string>
     <string name="top_period_past_month">Posljednji mjesec</string>
-    <string name="top_period_past_year">Posljednja godina</string>
-    <plurals name="song_count">
-        <item quantity="one">%1$d pjesma</item>
-        <item quantity="few">%1$d pjesme</item>
-        <item quantity="other">%1$d pjesama</item>
-    </plurals>
-    <string name="liked">Sviđa mi se</string>
-    <!-- Artist about section -->
+    <string name="top_period_past_year">Posljednja godina</string>    <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">Pretplati se</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">Prikaži prijevode</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">Pretplati se</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">Slušaj na TV-u i zvučnicima</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">Muzički plejer</string>
-    <!-- Listen Together -->
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">Zadano</string>
-    <!-- Crash Handler -->
+    <string name="cast">Slušaj na TV-u i zvučnicima</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <!-- Discord Integration Redesign -->
     <!-- Restore confirmation dialog -->
@@ -377,46 +303,8 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">Vrati sigurnosnu kopiju Metrolista</string>
     <string name="onboarding_backup_picker_error">Nije moguće otvoriti birač sigurnosne kopije: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Vraćanje nije uspjelo: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">Preuzima se</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">Ukloni iz spiska</string>
-    <string name="unsubscribe">Otkaži pretplatu</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">Najpopularnije pjesme</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">Spiska je uvezena</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">Napredak uvoza spiskova za reprodukciju</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d kbit/s</string>
-    <string name="import_error_unsupported_playlist_entries">Ova plejlista sadrži lokalne datoteke ili direktne veze kojima Android ne može pristupiti. Uvezite plejlistu s YouTube vezama ili odaberite lokalne datoteke na računaru.</string>
-    <string name="import_error_local_files_require_local_playlist">Lokalne audio datoteke mogu se uvesti samo u lokalnu plejlistu.</string>
-    <string name="import_error_file_read_failed">Datoteku plejliste nije moguće pročitati. Odaberite je ponovo i odobrite pristup datoteci.</string>
-    <string name="canvas_content_order">Redosled sadržaja platna</string>
+    <string name="onboarding_backup_restore_failed">Vraćanje nije uspjelo: %1$s</string>    <string name="unsubscribe">Otkaži pretplatu</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">Napredak uvoza spiskova za reprodukciju</string>    <string name="canvas_content_order">Redosled sadržaja platna</string>
     <string name="canvas_content_order_desc">Odaberite koji izvor animiranih slika prvo provjeriti</string>
     <string name="canvas_source_youtube_music_video">YouTube muzički video</string>
     <string name="tempo_and_pitch">Tempo i visina tona</string>
@@ -562,43 +450,7 @@
     <string name="backup_unsupported_database">Ova verzija aplikacije Nyawit Music ne podržava verziju baze podataka u ovoj rezervnoj kopiji.</string>
     <string name="backup_too_large">Rezervna kopija prelazi podržano ograničenje veličine ili broja unosa.</string>
     <string name="backup_invalid_data">Nije moguće pročitati ili provjeriti rezervnu kopiju. Možda je oštećena ili sadrži nepodržane podatke.</string>
-    <string name="search_history_removal_failed">Nije moguće obrisati historiju pretrage računa. Pokušajte ponovo kada se povežete s internetom.</string>
-    <string name="top_period_all_time">Sve vrijeme</string>
-    <string name="top_period_past_24_hours">Posljednja 24 sata</string>
-    <string name="top_period_past_week">Posljednja sedmica</string>
-    <string name="top_period_past_month">Posljednji mjesec</string>
-    <string name="top_period_past_year">Posljednja godina</string>
-    <string name="onboarding_welcome_description">Podesite privatnost i sistemske dozvole prije prvog slušanja.</string>
-    <string name="onboarding_migration_title">Vaša biblioteka iz verzije v13 je ovdje</string>
-    <string name="onboarding_migration_description">Pronašli smo samostalnu Nyawit Music bazu podataka. Prenesite spiskove za reprodukciju, historiju, oznake sviđanja i podatke biblioteke na istom mjestu. Izvornu bazu podataka možete oporaviti ako prijenos ne uspije.</string>
-    <string name="onboarding_migration_complete_title">Vaš račun je prenesen</string>
-    <string name="onboarding_migration_complete_description">Vaš račun, spiskovi za reprodukciju, historija, oznake sviđanja i podaci biblioteke spremni su u ovoj verziji aplikacije Nyawit Music.</string>
-    <string name="onboarding_crash_reports_title">Pomozite poboljšati Nyawit Music</string>
-    <string name="onboarding_crash_reports_description">Po želji podijelite dijagnostičke podatke putem Sentryja kako biste nam pomogli pronaći i riješiti probleme. Ovo možete promijeniti bilo kada u Podešavanjima.</string>
-    <string name="onboarding_notifications_title">Dozvoli obavještenja</string>
-    <string name="onboarding_notifications_description">Omogućite obavještenja za reprodukciju i preuzimanja.</string>
-    <string name="onboarding_begin_setup">Započni podešavanje</string>
-    <string name="onboarding_migrate_library">Prenesi moju biblioteku</string>
-    <string name="onboarding_sentry_opt_in">Slanje izvještaja putem Sentryja nije obavezno i uključuje se samo kada odaberete Da.</string>
-    <string name="onboarding_sentry_diagnostics">Izvještaji nam pomažu dijagnosticirati rušenja, greške aplikacije i probleme s reprodukcijom.</string>
-    <string name="onboarding_sentry_private">Podaci za prijavu, tokeni, kolačići i potpisani URL-ovi izostavljaju se iz izvještaja.</string>
-    <string name="onboarding_privacy_policy">Pročitajte našu politiku privatnosti</string>
-    <string name="onboarding_notification_downloads">Napredak preuzimanja</string>
-    <string name="onboarding_notification_playback">Pouzdana reprodukcija u pozadini</string>
-    <string name="onboarding_step_of">Korak %1$d od %2$d</string>
-    <string name="onboarding_finish_title">Sve je spremno</string>
-    <string name="onboarding_finish_description">Podešavanje je završeno. Počnite slušati ili prvo prenesite svoj račun i podatke.</string>
-    <string name="onboarding_restore_backup">Vrati iz sigurnosne kopije</string>
-    <string name="onboarding_settings_hint">Otvorite Podešavanja iz menija u gornjem desnom uglu da biste prilagodili Nyawit Music.</string>
-    <string name="onboarding_no_saved_accounts">Nisu pronađeni povezani računi.</string>
-    <string name="onboarding_account_picture">Profilna slika korisnika %1$s</string>
-    <string name="onboarding_backup_picker_title">Vrati sigurnosnu kopiju Nyawit Musica</string>
-    <string name="onboarding_backup_picker_error">Nije moguće otvoriti birač sigurnosne kopije: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Vraćanje nije uspjelo: %1$s</string>
-    <string name="new_badge">Novo</string>
-    <string name="start_typing_to_search_music">Počni pisati za pretragu na YouTube Musicu</string>
-    <string name="filter_episodes">Epizode</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
+    <string name="search_history_removal_failed">Nije moguće obrisati historiju pretrage računa. Pokušajte ponovo kada se povežete s internetom.</string>    <string name="metroeq_q_value">Q: %1$s</string>
     <string name="metroeq_frequency_value">%1$s Hz</string>
     <string name="sponsorblock_podcasts">SponsorBlock (podcasti)</string>
     <string name="sponsorblock_podcasts_description">Preskoči sponzore, samopromociju i pozive na interakciju samo u epizodama podcasta. (https://sponsor.ajay.app)</string>

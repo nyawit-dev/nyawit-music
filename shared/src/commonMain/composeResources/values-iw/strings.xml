@@ -235,57 +235,7 @@
     <string name="youtube_canvas_quality_desc">רזולוציית סרטוני המוזיקה מ-YouTube המוצגים כרקע קנבס</string>
     <string name="youtube_video_canvas">קנבס וידאו של YouTube</string>
     <string name="play_music_videos">נגן סרטוני מוזיקה</string>
-    <string name="enable_animated_covers">אפשר עטיפות מונפשות</string>
-    <string name="enable_animated_covers_desc">הצגת עטיפות מונפשות מ-Spotify ומ-Apple Music כשהן זמינות. צורך יותר שטח אחסון ונתונים סלולריים.</string>
-    <string name="pause_listen_history">השהיית היסטוריית ההאזנה</string>
-    <string name="search_history">היסטוריית חיפוש</string>
-    <string name="pause_search_history">השהיית היסטוריית החיפוש</string>
-    <string name="clear_search_history">…נקה את היסטוריית החיפוש</string>
-    <string name="hide_from_library_local">הסתרה מקומית</string>
-    <string name="hide_explicit">הסתר תוכן בוטה</string>
-    <string name="action_backup">גיבוי</string>
-    <string name="action_restore">שחזור</string>
-    <string name="backup_create_success">גיבוי נוצר בהצלחה</string>
-    <string name="backup_create_failed">לא ניתן היה ליצור גיבוי</string>
-    <string name="restore_failed">שחזור הגיבוי נכשל</string>
-    <string name="dismiss">התעלמות</string>
-    <string name="preview">תצוגה מקדימה</string>
-    <string name="about">אודות</string>
-    <!-- Discord Settings -->
-    <!-- Integrations Screen -->
-    <!-- Settings Screen -->
-    <string name="settings_content_title">תוכן</string>
-    <!-- Appearance Settings -->
-    <string name="appearance_title">נראות</string>
-    <string name="appearance_theme">עיצוב</string>
-    <string name="app_font_system">ברירת מחדל מערכת</string>
-    <string name="appearance_player">נגן</string>
-    <string name="appearance_misc">שונות</string>
-    <string name="appearance_default_open_tab">‌כרטיסיית פתיחה כברירת מחדל</string>
-    <!-- Player Settings -->
-    <string name="player_settings_title">נגן ושמע</string>
-    <!-- Lyrics Settings -->
-    <string name="lyrics_text_position_left">שמאל</string>
-    <string name="lyrics_text_position_center">מרכז</string>
-    <string name="lyrics_text_position_right">ימין</string>
-    <!-- Privacy Settings -->
-    <string name="privacy_settings_title">פרטיות</string>
-    <string name="sentry_reporting">דוחות קריסה וביצועים</string>
-    <string name="sentry_reporting_desc">שולח ל-Sentry קריסות, שגיאות, נתוני ביצועים ופרטי השמעה כמו מידע על הטראק. מסיר את פרטי ההתחברות.</string>
-    <!-- Settings: Android Auto -->
-    <!-- Settings: Backup & Restore -->
-    <string name="backup_restore_title">גיבוי ושחזור</string>
-    <string name="import_playlist">ייבוא פלייליסט</string>
-    <string name="playlist_name">שם פלייליסט</string>
-    <!-- Settings: Content Filters -->
-    <!-- Settings: Listen Together -->
-    <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
-    <!-- Settings: Player Style -->
-    <string name="equalizer">אקלוייזר</string>
-    <string name="lyrics_timing_unsynced">מילים לא מסונכרנות</string>
-    <string name="lyrics_timing_line_synced">מילים מסונכרנות לפי שורה</string>
-    <string name="lyrics_timing_word_synced">מילים מסונכרנות לפי מילה</string>
-    <!-- Settings: Updates -->
+    <string name="enable_animated_covers">אפשר עטיפות מונפשות</string>    <string name="hide_from_library_local">הסתרה מקומית</string>    <!-- Settings: Updates -->
     <!-- Release date and platform-localized relative age; no translatable text. -->
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
@@ -296,42 +246,21 @@
     <string name="add_to_favorites">הוספה למועדפים</string>
     <string name="openrouter_auth_instruction">יש להדביק את קוד ההרשאה שמוצג על ידי OpenRouter בדפדפן שלך.</string>
     <string name="openrouter_auth_code">קוד הרשאה</string>
-    <string name="ai_translation_enable">תרגום מילות שירים</string>
-    <string name="artist">אמן</string>
-    <string name="artist_latest_release">ההוצאה האחרונה</string>
-    <string name="error_occurred">אירעה שגיאה</string>
+    <string name="ai_translation_enable">תרגום מילות שירים</string>    <string name="error_occurred">אירעה שגיאה</string>
     <string name="remove_from_favorites">הסרה מהמועדפים</string>
-    <string name="start_typing_to_search_music">יש להתחיל להקליד כדי לחפש ב-YouTube Music</string>
-    <string name="subscribers">מנויים</string>
-    <string name="video">וידאו</string>
+    <string name="start_typing_to_search_music">יש להתחיל להקליד כדי לחפש ב-YouTube Music</string>    <string name="video">וידאו</string>
     <!-- Shared Compose UI -->
     <string name="top_period_all_time">כל הזמנים</string>
     <string name="top_period_past_24_hours">24 השעות האחרונות</string>
     <string name="top_period_past_week">השבוע האחרון</string>
     <string name="top_period_past_month">החודש האחרון</string>
-    <string name="top_period_past_year">השנה האחרונה</string>
-    <plurals name="song_count">
-        <item quantity="one">שיר %1$d</item>
-        <item quantity="two">%1$d שירים</item>
-        <item quantity="other">%1$d שירים</item>
-    </plurals>
-    <string name="liked">אהבתי</string>
-    <!-- Artist about section -->
+    <string name="top_period_past_year">השנה האחרונה</string>    <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">הרשמה כמנוי</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">הצגת תרגומים</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">הרשמה כמנוי</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">השמעה בטלוויזיה וברמקולים</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">נגן מוזיקה</string>
-    <string name="widget_recognizer_name">מזהה מוזיקה</string>
+    <string name="cast">השמעה בטלוויזיה וברמקולים</string>    <string name="widget_recognizer_name">מזהה מוזיקה</string>
     <string name="widget_recognizer_description">זהה שירים שמתנגנים סביבך ישירות ממסך הבית שלך</string>
     <string name="widget_recognizer_tap_to_search">הקש כדי לזהות שיר</string>
     <string name="widget_recognizer_processing">מזהה…</string>
@@ -339,11 +268,7 @@
     <string name="widget_recognizer_mic_desc">זיהוי שיר</string>
     <string name="widget_recognizer_channel_name">זיהוי מוזיקה</string>
     <string name="widget_recognizer_channel_desc">מציג התראה בעת זיהוי שיר מהווידג’ט</string>
-    <string name="widget_recognizer_notification_text">הקלטת אודיו לזיהוי השיר…</string>
-    <!-- Listen Together -->
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">ברירת מחדל</string>
-    <!-- Crash Handler -->
+    <string name="widget_recognizer_notification_text">הקלטת אודיו לזיהוי השיר…</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <!-- Discord Integration Redesign -->
     <!-- Restore confirmation dialog -->
@@ -394,48 +319,8 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">שחזור גיבוי של Metrolist</string>
     <string name="onboarding_backup_picker_error">לא ניתן לפתוח את בורר הגיבוי: %1$s</string>
-    <string name="onboarding_backup_restore_failed">השחזור נכשל: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">מוריד</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">הסר מהפלייליסט</string>
-    <string name="unsubscribe">ביטול המנוי</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">הרצועות המובילות</string>
-    <string name="radio">רדיו</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">רשימת השמעה מיובאת</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">התקדמות ייבוא פלייליסטים</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d קילוביט/שנייה</string>
-    <string name="sample_rate_value">%1$d הרץ</string>
-    <string name="import_error_unsupported_playlist_entries">רשימת ההשמעה הזו מכילה קבצים מקומיים או קישורים ישירים שאין ל-Android גישה אליהם. יש לייבא רשימה עם קישורי YouTube או לבחור את הקבצים המקומיים במחשב.</string>
-    <string name="import_error_local_files_require_local_playlist">אפשר לייבא קובצי שמע מקומיים רק לרשימת השמעה מקומית.</string>
-    <string name="import_error_file_read_failed">לא ניתן לקרוא את קובץ רשימת ההשמעה. יש לבחור אותו שוב ולהעניק גישה לקובץ.</string>
-    <string name="canvas_content_order">סדר תוכן קנבס</string>
+    <string name="onboarding_backup_restore_failed">השחזור נכשל: %1$s</string>    <string name="unsubscribe">ביטול המנוי</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">התקדמות ייבוא פלייליסטים</string>    <string name="canvas_content_order">סדר תוכן קנבס</string>
     <string name="canvas_content_order_desc">בחר איזה מקור לעטיפות מונפשות לנסות קודם</string>
     <string name="canvas_source_youtube_music_video">סרטון מוזיקה ביוטיוב</string>
     <string name="tempo_and_pitch">קצב וגובה צליל</string>
@@ -588,45 +473,7 @@
     <string name="backup_unsupported_database">גרסת מסד הנתונים בגיבוי הזה אינה נתמכת בגרסה הזו של Nyawit Music.</string>
     <string name="backup_too_large">הגיבוי חורג ממגבלת הגודל או מספר הרשומות הנתמכת.</string>
     <string name="backup_invalid_data">לא ניתן לקרוא או לאמת את הגיבוי. ייתכן שהוא פגום או מכיל נתונים שאינם נתמכים.</string>
-    <string name="search_history_removal_failed">לא ניתן למחוק את היסטוריית החיפוש של החשבון. נסה שוב לאחר התחברות לאינטרנט.</string>
-    <string name="top_period_all_time">כל הזמנים</string>
-    <string name="top_period_past_24_hours">24 השעות האחרונות</string>
-    <string name="top_period_past_week">השבוע האחרון</string>
-    <string name="top_period_past_month">החודש האחרון</string>
-    <string name="top_period_past_year">השנה האחרונה</string>
-    <string name="onboarding_welcome_description">יש להגדיר פרטיות והרשאות מערכת לפני ההאזנה הראשונה.</string>
-    <string name="onboarding_migration_title">הספרייה שלך מגרסה 13 כאן</string>
-    <string name="onboarding_migration_description">מצאנו מסד נתונים עצמאי של Nyawit Music. אפשר להעביר את הפלייליסטים, ההיסטוריה, הלייקים ונתוני הספרייה במקום. ניתן לשחזר את מסד הנתונים המקורי אם ההעברה תיכשל.</string>
-    <string name="onboarding_migration_complete_title">החשבון שלך הועבר</string>
-    <string name="onboarding_migration_complete_description">החשבון, הפלייליסטים, ההיסטוריה, הלייקים ונתוני הספרייה שלך מוכנים לשימוש בגרסה הזו של Nyawit Music.</string>
-    <string name="onboarding_crash_reports_title">עזרו לשפר את Nyawit Music</string>
-    <string name="onboarding_crash_reports_description">אפשר לשתף נתוני אבחון דרך Sentry כדי לעזור לנו למצוא ולתקן בעיות. ניתן לשנות זאת בכל עת בהגדרות.</string>
-    <string name="onboarding_notifications_title">אישור התראות</string>
-    <string name="onboarding_notifications_description">אפשר להפעיל התראות על השמעה והורדות.</string>
-    <string name="onboarding_begin_setup">התחלת ההגדרה</string>
-    <string name="onboarding_migrate_library">העברת הספרייה שלי</string>
-    <string name="onboarding_sentry_opt_in">הדיווח ל-Sentry הוא רשות ומופעל רק בבחירה בכן.</string>
-    <string name="onboarding_sentry_diagnostics">הדוחות עוזרים לנו לאבחן קריסות, שגיאות באפליקציה וכשלים בהשמעה.</string>
-    <string name="onboarding_sentry_private">פרטי גישה, אסימונים, עוגיות וכתובות URL חתומות אינם נכללים בדוחות.</string>
-    <string name="onboarding_privacy_policy">קריאת מדיניות הפרטיות שלנו</string>
-    <string name="onboarding_notification_downloads">התקדמות ההורדה</string>
-    <string name="onboarding_notification_playback">השמעה אמינה ברקע</string>
-    <string name="onboarding_step_of">שלב %1$d מתוך %2$d</string>
-    <string name="onboarding_finish_title">הכול מוכן</string>
-    <string name="onboarding_finish_description">ההגדרה הושלמה. אפשר להתחיל להאזין, או להעביר קודם את החשבון והנתונים שלך.</string>
-    <string name="onboarding_restore_backup">שחזור מגיבוי</string>
-    <string name="onboarding_settings_hint">כדי להתאים את Nyawit Music, יש לפתוח את ההגדרות מהתפריט בפינה הימנית העליונה.</string>
-    <string name="onboarding_no_saved_accounts">לא נמצאו חשבונות מקושרים.</string>
-    <string name="onboarding_account_picture">תמונת הפרופיל של %1$s</string>
-    <string name="onboarding_backup_picker_title">שחזור גיבוי של Nyawit Music</string>
-    <string name="onboarding_backup_picker_error">לא ניתן לפתוח את בורר הגיבוי: %1$s</string>
-    <string name="onboarding_backup_restore_failed">השחזור נכשל: %1$s</string>
-    <string name="new_badge">חדש</string>
-    <string name="start_typing_to_search_music">יש להתחיל להקליד כדי לחפש ב-YouTube Music</string>
-    <string name="filter_episodes">פרקים</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
-    <string name="metroeq_frequency_value">%1$s הרץ</string>
-    <string name="sponsorblock_podcasts">SponsorBlock (פודקאסטים)</string>
+    <string name="search_history_removal_failed">לא ניתן למחוק את היסטוריית החיפוש של החשבון. נסה שוב לאחר התחברות לאינטרנט.</string>    <string name="metroeq_q_value">Q: %1$s</string>    <string name="sponsorblock_podcasts">SponsorBlock (פודקאסטים)</string>
     <string name="sponsorblock_podcasts_description">דילוג על חסויות, קידום עצמי ובקשות למעורבות בפרקי פודקאסט בלבד. (https://sponsor.ajay.app)</string>
     <string name="sponsorblock_skipped">קטע קידום דולג</string>
     <string name="episode_played">הושמע</string>

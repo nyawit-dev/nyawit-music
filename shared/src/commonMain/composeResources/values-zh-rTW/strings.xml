@@ -775,9 +775,7 @@
     <string name="import_error_local_files_require_local_playlist">本機音訊檔案只能匯入本機播放清單。</string>
     <string name="import_error_file_read_failed">無法讀取播放清單檔案。請重新選擇並授予檔案存取權限。</string>
     <string name="startup_error_title">Nyawit Music 啟動錯誤</string>
-    <string name="lyrics_show_translations">顯示翻譯</string>
-    <string name="artist_latest_release">最新發行</string>
-    <string name="top_tracks">熱門曲目</string>
+    <string name="lyrics_show_translations">顯示翻譯</string>    <string name="top_tracks">熱門曲目</string>
     <string name="subscribers">訂閱者</string>
     <string name="video">影片</string>
     <!-- Shared Compose UI -->
@@ -789,27 +787,15 @@
     <plurals name="song_count">
         <item quantity="other">%1$d 首歌曲</item>
     </plurals>
-    <string name="fonts">字型</string>
-    <string name="liked">已按讚</string>
-    <!-- Artist about section -->
-    <!-- Menu descriptions -->
-    <string name="information">詳細</string>
-    <string name="subscribe">訂閱</string>
+    <string name="fonts">字型</string>    <string name="subscribe">訂閱</string>
     <!-- Sleep timer -->
     <!-- Player Settings -->
     <string name="resume_on_bluetooth_connect">藍牙連接時恢復</string>
-    <string name="resume_on_bluetooth_connect_desc">當播放器運行時，如果連接藍牙設備，就恢復播放的音樂。</string>
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">顯示翻譯</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="resume_on_bluetooth_connect_desc">當播放器運行時，如果連接藍牙設備，就恢復播放的音樂。</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">在電視和喇叭上播放</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">音樂播放器</string>
-    <string name="widget_recognizer_name">音樂辨識器</string>
+    <string name="cast">在電視和喇叭上播放</string>    <string name="widget_recognizer_name">音樂辨識器</string>
     <string name="widget_recognizer_description">直接從主畫面辨識周圍正在播放的歌曲</string>
     <string name="widget_recognizer_tap_to_search">點擊識別歌曲</string>
     <string name="widget_recognizer_processing">正在識別…</string>
@@ -817,11 +803,7 @@
     <string name="widget_recognizer_mic_desc">辨識歌曲</string>
     <string name="widget_recognizer_channel_name">音樂識別</string>
     <string name="widget_recognizer_channel_desc">在小工具辨識歌曲時顯示通知</string>
-    <string name="widget_recognizer_notification_text">錄製音訊以識別歌曲…</string>
-    <!-- Listen Together -->
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">預設</string>
-    <!-- Crash Handler -->
+    <string name="widget_recognizer_notification_text">錄製音訊以識別歌曲…</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <!-- Discord Integration Redesign -->
     <string name="speed_dial">快速存取</string>
@@ -874,48 +856,8 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">還原 Metrolist 備份</string>
     <string name="onboarding_backup_picker_error">無法開啟備份選擇器：%1$s</string>
-    <string name="onboarding_backup_restore_failed">還原失敗：%1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">下載中</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">從播放清單中移除</string>
-    <string name="unsubscribe">取消訂閱</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">熱門曲目</string>
-    <string name="radio">電台</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">已匯入的播放清單</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">播放清單匯入進度</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d 千位元/秒</string>
-    <string name="sample_rate_value">%1$d 赫茲</string>
-    <string name="import_error_unsupported_playlist_entries">這個播放清單包含 Android 無法存取的本機檔案或直接連結。請匯入包含 YouTube 連結的播放清單，或在桌面版選擇本機檔案。</string>
-    <string name="import_error_local_files_require_local_playlist">本機音訊檔案只能匯入本機播放清單。</string>
-    <string name="import_error_file_read_failed">無法讀取播放清單檔案。請重新選擇並授予檔案存取權限。</string>
-    <string name="canvas_content_order">Canvas 內容順序</string>
+    <string name="onboarding_backup_restore_failed">還原失敗：%1$s</string>    <string name="unsubscribe">取消訂閱</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">播放清單匯入進度</string>    <string name="canvas_content_order">Canvas 內容順序</string>
     <string name="canvas_content_order_desc">選擇優先嘗試的動態封面來源</string>
     <string name="canvas_source_youtube_music_video">YouTube 音樂影片</string>
     <string name="tempo_and_pitch">速度和音調</string>
@@ -1065,45 +1007,7 @@
     <string name="backup_unsupported_database">這個 Nyawit Music 版本不支援備份中的資料庫版本。</string>
     <string name="backup_too_large">備份超出支援的大小或項目數量上限。</string>
     <string name="backup_invalid_data">無法讀取或驗證備份。備份可能已損毀或含有不支援的資料。</string>
-    <string name="search_history_removal_failed">無法清除帳戶的搜尋記錄。請連線後重試。</string>
-    <string name="top_period_all_time">所有時間</string>
-    <string name="top_period_past_24_hours">過去24小時</string>
-    <string name="top_period_past_week">過去一週</string>
-    <string name="top_period_past_month">過去一個月</string>
-    <string name="top_period_past_year">過去一年</string>
-    <string name="onboarding_welcome_description">首次聆聽前，請設定隱私和系統權限。</string>
-    <string name="onboarding_migration_title">已找到您的 v13 音樂庫</string>
-    <string name="onboarding_migration_description">我們找到了獨立版 Nyawit Music 的資料庫。您可以就地移轉播放清單、歷史記錄、喜歡的歌曲和音樂庫資料。如果移轉失敗，您可以復原原始資料庫。</string>
-    <string name="onboarding_migration_complete_title">您的帳戶已移轉</string>
-    <string name="onboarding_migration_complete_description">您的帳戶、播放清單、歷史記錄、喜歡的歌曲和音樂庫資料已可在這個 Nyawit Music 版本中使用。</string>
-    <string name="onboarding_crash_reports_title">協助改善 Nyawit Music</string>
-    <string name="onboarding_crash_reports_description">您可以選擇透過 Sentry 分享診斷資訊，協助我們找出並修正問題。您隨時都可以在設定中變更這個選項。</string>
-    <string name="onboarding_notifications_title">允許通知</string>
-    <string name="onboarding_notifications_description">啟用播放和下載通知。</string>
-    <string name="onboarding_begin_setup">開始設定</string>
-    <string name="onboarding_migrate_library">移轉我的音樂庫</string>
-    <string name="onboarding_sentry_opt_in">Sentry 回報功能為選用項目，只有在您選擇「是」時才會開啟。</string>
-    <string name="onboarding_sentry_diagnostics">回報資料可協助我們診斷當機、應用程式錯誤和播放失敗的問題。</string>
-    <string name="onboarding_sentry_private">回報資料不包含憑證、權杖、Cookie 和已簽署的 URL。</string>
-    <string name="onboarding_privacy_policy">閱讀我們的隱私權政策</string>
-    <string name="onboarding_notification_downloads">下載進度</string>
-    <string name="onboarding_notification_playback">可靠的背景播放</string>
-    <string name="onboarding_step_of">第 %1$d 步，共 %2$d 步</string>
-    <string name="onboarding_finish_title">一切就緒</string>
-    <string name="onboarding_finish_description">設定已完成。開始聆聽，或先匯入您的帳戶和資料。</string>
-    <string name="onboarding_restore_backup">從備份還原</string>
-    <string name="onboarding_settings_hint">從右上角選單開啟設定，即可自訂 Nyawit Music。</string>
-    <string name="onboarding_no_saved_accounts">找不到已連結的帳戶。</string>
-    <string name="onboarding_account_picture">%1$s 的個人資料圖片</string>
-    <string name="onboarding_backup_picker_title">還原 Nyawit Music 備份</string>
-    <string name="onboarding_backup_picker_error">無法開啟備份選擇器：%1$s</string>
-    <string name="onboarding_backup_restore_failed">還原失敗：%1$s</string>
-    <string name="new_badge">新</string>
-    <string name="start_typing_to_search_music">開始輸入以搜尋 YouTube Music</string>
-    <string name="filter_episodes">單集</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
-    <string name="metroeq_frequency_value">%1$s 赫茲</string>
-    <string name="sponsorblock_podcasts">SponsorBlock（播客）</string>
+    <string name="search_history_removal_failed">無法清除帳戶的搜尋記錄。請連線後重試。</string>    <string name="start_typing_to_search_music">開始輸入以搜尋 YouTube Music</string>    <string name="metroeq_q_value">Q: %1$s</string>    <string name="sponsorblock_podcasts">SponsorBlock（播客）</string>
     <string name="sponsorblock_podcasts_description">僅在播客單集中略過贊助、自我推廣及互動請求片段。 (https://sponsor.ajay.app)</string>
     <string name="sponsorblock_skipped">已略過推廣片段</string>
     <string name="episode_played">已播放</string>
@@ -1173,160 +1077,10 @@
     <string name="settings_audio_quality_summary">較高的音質會耗用更多流量與儲存空間</string>
     <string name="settings_resume_prompt_summary">應用程式啟動時，在繼續播放已儲存的佇列前詢問</string>
     <string name="settings_player_layout_summary">變更封面與播放控制項的配置</string>
-    <string name="settings_filter_q_summary">Q 控制所選濾波器的頻寬或共振</string>
-    <string name="settings_reset_to_default">恢復預設值</string>
-    <string name="mix">合輯</string>
-    <plurals name="download_queue_pending">
-        <item quantity="other">%1$d首歌曲在下載佇列中</item>
-    </plurals>
-    <string name="download_paused">已暫停</string>
-    <string name="downloads_empty">沒有正在下載的歌曲</string>
-    <string name="downloads_empty_hint">正在下載以供離線收聽的歌曲將在這裡顯示。</string>
-    <string name="remove_all_downloads">移除全部下載</string>
-    <string name="lyrics_song_artist">藝人</string>
-    <string name="lyrics_capability_unsynced">未同步</string>
-    <string name="lyrics_youtube_captions">YouTube字幕</string>
-    <string name="edit_playlist_cover">編輯播放清單封面</string>
-    <string name="edit_playlist_cover_note">若要變更播放清單封面，請先將帳戶連結電話號碼，並且在YouTube Music上完成驗證</string>
-    <string name="edit_playlist_cover_note_wait">封面圖片選完後，請稍等片刻，新封面就會顯示在播放清單中</string>
-    <string name="choose_from_library">從媒體庫內選取</string>
-    <string name="remove_custom_image">移除自訂封面圖片</string>
-    <string name="playlist_cover_update_failed">無法更新播放清單封面</string>
-    <string name="sleep_timer_hour">小時</string>
-    <string name="sleep_timer_minute">分鐘</string>
-    <string name="player_canvas_desc">可用時，在擴大播放器背後播放 Spotify 與 YouTube Canvas 影片。會使用更多儲存空間及行動數據。</string>
-    <string name="disable_animated_artwork_on_mobile_data">使用行動數據時，停用動態封面</string>
-    <string name="disable_animated_artwork_on_mobile_data_desc">使用行動數據時，不使用已快取動態，顯示靜態封面</string>
-    <string name="settings_history_playlists">聆聽記錄清單</string>
-    <string name="settings_history_playlists_desc">根據聆聽記錄中建立每週與每月的播放清單。播放清單會自動更新並且在媒體庫內顯示。</string>
-    <string name="appearance_show_library_tab">媒體庫分頁</string>
-    <string name="history_playlist_weekly">每週熱門歌曲</string>
-    <string name="history_playlist_monthly">每月熱門歌曲</string>
-    <string name="hide_recent_searches">隱藏「來自最近搜尋」項目</string>
-    <plurals name="downloads_failed_banner">
-        <item quantity="other">%1$d首下載失敗</item>
-    </plurals>
-    <string name="lyrics_capability_line_syllable">歌詞與音節</string>
-    <string name="lyrics_capability_line_syllable_unsynced">歌詞，音節與未同步</string>
-    <string name="lyrics_capability_line_unsynced">未同步歌詞</string>
-    <string name="lyrics_capability_line">歌詞</string>
-    <string name="hide_explicit_desc">瀏覽，查詢與播放時隱藏兒童不宜歌曲</string>
-    <string name="explicit_only">只顯示兒童不宜歌曲</string>
-    <string name="explicit_only_desc">隱藏沒有兒童不宜標記的歌曲</string>
-    <string name="bottom_sheet_pane_title">底下張</string>
-    <string name="credits_multiplatform_developer">跨平台開發人員</string>
-    <string name="credits_collaborators_section">合作者</string>
-    <string name="credits_creator_section">創作者</string>
-    <string name="advanced">進階</string>
-    <string name="integration_on">啟用</string>
-    <string name="integration_off">停用</string>
-    <string name="integration_on_account">啟用 · %1$s</string>
-    <string name="integration_on_signed_out">啟用 · 未登入</string>
-    <string name="discord_integration_description">在 Discord 個人資料上顯示您播放的音樂</string>
-    <string name="listen_together_server_label">%1$s · %2$s</string>
-    <string name="settings_interface">介面</string>
-    <string name="settings_sound">音響</string>
-    <string name="settings_open_supported_links_title">開啟支緩的連結</string>
-    <string name="settings_updates_title">更新</string>
-    <string name="settings_updates_available_description">新的 Nyawit Music 更新可供下載</string>
-    <string name="settings_about_title">關於 Nyawit Music</string>
-    <string name="settings_search_placeholder">搜尋設定</string>
-    <string name="settings_search_no_results">找不到該設定</string>
-    <string name="settings_search_no_results_desc">找不到相對%1$s的項目</string>
-    <string name="search_no_results">搜尋無結果</string>
-    <string name="back">返回</string>
-    <string name="appearance_style">樣式</string>
-    <string name="appearance_app_icon">應用程式圖示</string>
-    <string name="material_you_description">使用自動產生的色彩配置</string>
-    <string name="ui_enhancements">介面優化</string>
-    <string name="ui_enhancements_description">圖片圓角更圓潤，多元的藝人頭像形狀及以播放指示圖示取代播放按鈕</string>
-    <string name="song_artwork_colors">歌曲封面中顏色</string>
-    <string name="song_artwork_colors_description">以目前的歌曲封面覆寫應用程式色彩配置</string>
-    <string name="theme_palette_vibrant">鮮豔</string>
-    <string name="theme_palette_rainbow">彩虹</string>
-    <string name="theme_palette_fruit_salad">水果沙拉</string>
-    <string name="theme_palette_monochrome">單色</string>
-    <string name="theme_palette_neutral">中性</string>
-    <string name="app_icon_original">原本</string>
-    <string name="app_icon_static">靜態</string>
-    <string name="app_font_choose">選取字體檔案</string>
-    <string name="app_font_picker_desc">選取 TTF 或 OTF 字型檔案。Nyawit Music 即將複製該檔案至應用程式私有儲存空間。</string>
-    <string name="appearance_mini_player">迷你播放器</string>
-    <string name="appearance_mini_player_type">迷你播放器類型</string>
-    <string name="appearance_player_style">播放器樣式</string>
-    <string name="appearance_player_style_description">播放器，封面，背景，滑桿及按鈕顏色</string>
-    <string name="layout">版面配置</string>
-    <string name="background">背景</string>
-    <string name="progress_bar">進度列</string>
-    <string name="artwork_sources">封面來源</string>
-    <string name="immersive_player">沈浸式播放器</string>
-    <string name="immersive_player_description">播放器擴大時隱藏系統資訊列</string>
-    <string name="lyrics_curated_by">(由 %1$s 提供歌詞)</string>
-    <string name="hide_from_home">從首頁隱藏</string>
-    <string name="hidden_from_home">%1$s 以從首頁隱藏</string>
-    <string name="hidden_home_items">從首頁隱藏</string>
-    <string name="speed_dial">快速存取</string>
-    <string name="hidden_home_items_desc">顯示先前從首頁隱藏的藝人與播客。已儲存至「快速存取」的兒童不宜歌曲仍會顯示。</string>
-    <string name="hidden_home_items_empty">沒有從首頁隱藏的歌曲</string>
-    <string name="show_on_home">在首頁上顯示</string>
-    <string name="show_again">再次顯示</string>
-    <string name="restore_hidden_item_title">再次顯示？</string>
-    <string name="restore_hidden_item_message">再次顯示「%1$s」？</string>
-    <string name="unblock_artist_title">確定要解除封鎖這位藝人嗎？</string>
-    <string name="song_details">歌曲詳細資訊</string>
-    <string name="unblock_artist_message">允許「%1$s」再次在佇列，推薦的歌曲與統計中出現嗎？</string>
-    <string name="credits_leads_section">領頭開發人員</string>
-    <string name="device_connect_peer_details">%1$s\n%2$s</string>
-    <string name="devtools_render_backend">渲染後端</string>
-    <string name="devtools_render_backend_description">重啟應用程式以套用變更。</string>
-    <string name="devtools_render_backend_auto">自動</string>
-    <string name="devtools_render_backend_direct3d">Direct3D</string>
-    <string name="devtools_render_backend_opengl">OpenGL</string>
-    <string name="devtools_render_backend_software">軟體</string>
-    <string name="devtools_render_backend_metal">Metal</string>
-    <string name="theme_palette_content">內容</string>
-    <string name="theme_palette_style">調色板樣式</string>
-    <string name="theme_palette_tonal_spot">色調點</string>
-    <string name="song_gestures">歌曲手勢</string>
-    <string name="appearance_enable_swipe_to_change_track">滑動封面以切換歌曲</string>
-    <string name="appearance_play_videos_in_mini_player" tools:ignore="MissingTranslation">用迷你播放器播放影片</string>
-    <string name="appearance_play_videos_in_mini_player_desc" tools:ignore="MissingTranslation">迷你播放器關閉時，仍然顯示音樂影片</string>
-    <string name="appearance_mini_player_swipe_sensitivity">滑動敏感度</string>
-    <string name="edit_history_entry">更改歷史紀錄</string>
-    <string name="recently_played">最近播放</string>
-    <string name="remove_from_history">從媒體庫中移除</string>
-    <string name="add_to_library">加入媒體庫</string>
-    <string name="download_cancel_all_confirmation">要取消所有在下載佇列中的歌曲嗎？
-已經下載的歌曲仍存在。</string>
-    <string name="artist_list_separator">，</string>
-    <string name="view_artists">瀏覽藝人</string>
-    <string name="search_online_short">線上搜尋</string>
-    <string name="clipboard_copy_failed">無法複製至剪貼板</string>
-    <string name="lyrics_search_online_query">%1$s %2$s 歌詞</string>
-    <string name="playlist_cover_local">Metrolist 獨家</string>
-    <string name="playlist_cover_local_description">在此裝置上變更封面但不更改 YouTube Music</string>
-    <string name="playlist_cover_youtube">與 YouTube Music 同步</string>
-    <string name="sleep_timer_end_of_playlist">播放清單結尾</string>
-    <string name="sleep_timer_finish_song">播完這首歌</string>
-    <string name="sleep_timer_finish_song_description">播到最後一首歌結束</string>
-    <string name="sleep_timer_fade">聲音淡出</string>
-    <string name="sleep_timer_fade_description">在最後一分鐘減低音量</string>
-    <string name="sleep_timer_end_of_playlist_description">睡眠定時器：播放清單結尾</string>
-    <string name="stopping_at_end_of_playlist">到播放清單結尾時暫停</string>
-    <string name="external_activity_unavailable">沒有可用的應用程式能進行這個動作，或者存取被拒。</string>
-    <string name="classic_recommendations">經典推薦</string>
-    <string name="classic_recommendations_desc">從聆聽紀錄中建議歌曲快選並且像 Metrolist 13 一樣依照順序播放私人 YouTube 上的下一首</string>
-    <string name="classic_recommendations_desc_desktop">像 Metrolist 13 一樣依照順序接下來播放私人 YouTube 上的歌曲</string>
-    <string name="clearing_search_history">清除搜尋記錄…</string>
-    <string name="clearing_search_history_progress">清除搜尋記錄… 已傳送 %1$d 到 YouTube Music 等待刪除</string>
-    <string name="support_prompt_title">喜歡這個 App 嗎？</string>
-    <string name="support_prompt_message">贊助開發人員來支緩 Metrolist 的開發。</string>
-    <string name="support_prompt_never_show">永遠不再顯示</string>
-    <string name="discord_activity_sharing_hint">若別人看不見你的音樂，請在 Discord 帳戶設定中檢查 「分享我的活動」的項目。</string>
-    <string name="discord_browsing">瀏覽中</string>
-    <string name="appearance_swipe_song_gesture_description">往左滑動歌曲以加入播放佇列，或往右滑以接下播放</string>
-    <string name="sleep_timer_end_of_song">歌曲結尾</string>
-    <string name="download_error_incomplete">YouTube 未提供完整的音訊檔案。請稍後再試或改用其他網路。</string>
+    <string name="settings_filter_q_summary">Q 控制所選濾波器的頻寬或共振</string>    <string name="edit_playlist_cover_note_wait">封面圖片選完後，請稍等片刻，新封面就會顯示在播放清單中</string>    <string name="credits_collaborators_section">合作者</string>
+    <string name="credits_creator_section">創作者</string>    <string name="listen_together_server_label">%1$s · %2$s</string>    <string name="ui_enhancements">介面優化</string>
+    <string name="ui_enhancements_description">圖片圓角更圓潤，多元的藝人頭像形狀及以播放指示圖示取代播放按鈕</string>    <string name="song_details">歌曲詳細資訊</string>    <string name="credits_leads_section">領頭開發人員</string>
+    <string name="device_connect_peer_details">%1$s\n%2$s</string>    <string name="download_error_incomplete">YouTube 未提供完整的音訊檔案。請稍後再試或改用其他網路。</string>
     <string name="desktop_omarchy_unsupported">Metrolist 無法在 Omarchy 上執行。請改用其他 Linux 發行版、Windows 10 以上版本或 macOS。</string>
     <string name="learn_more">瞭解更多</string>
     <string name="youtube_request_failed">無法載入 YouTube Music 的內容，請再試一次。</string>

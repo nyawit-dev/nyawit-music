@@ -448,9 +448,7 @@
     <string name="metroeq_save_as">Save as</string>
     <string name="metroeq_profile_name">Profile name</string>
     <string name="metroeq_custom_profile">Custom profile</string>
-    <string name="metroeq_unsaved_changes">Unsaved changes</string>
-    <string name="verified_artists">Verified artists</string>
-    <string name="onboarding_welcome_privacy_description">Set up your privacy preferences before your first listen.</string>
+    <string name="metroeq_unsaved_changes">Unsaved changes</string>    <string name="onboarding_welcome_privacy_description">Set up your privacy preferences before your first listen.</string>
     <string name="import_notification_progress_channel_name">Playlist import progress</string>
     <string name="cast_discovery_failed">Could not search for Cast devices. Close and reopen the device picker to try again.</string>
     <string name="listen_together_pending_approvals">Pending approvals</string>

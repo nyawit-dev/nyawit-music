@@ -334,19 +334,12 @@
     <string name="enable_animated_covers">アニメーションカバーを有効にする</string>
     <string name="disable_animated_artwork_on_mobile_data">モバイルデータで動くアートワークを無効化</string>
     <string name="disable_animated_artwork_on_mobile_data_desc">モバイルデータ通信では、アニメーションがキャッシュされている場合でも、静止画を表示します</string>
-    <string name="enable_animated_covers_desc">利用可能な場合、SpotifyとApple Musicのアニメーションカバーを表示します。ストレージとモバイルデータの使用量が増えます。</string>
-    <string name="pause_listen_history">再生履歴の記録を停止</string>
-    <string name="settings_history_playlists">再生履歴プレイリスト</string>
+    <string name="enable_animated_covers_desc">利用可能な場合、SpotifyとApple Musicのアニメーションカバーを表示します。ストレージとモバイルデータの使用量が増えます。</string>    <string name="settings_history_playlists">再生履歴プレイリスト</string>
     <string name="settings_history_playlists_desc">視聴履歴から週単位および月単位のプレイリストを作成できます。これらのプレイリストは自動的に更新され、ライブラリに表示されます。</string>
     <string name="history_playlist_weekly">週間トップ曲</string>
     <string name="history_playlist_monthly">月間トップ曲</string>
     <string name="queue_youtube_history_when_offline">オフライン時にYouTubeの履歴をキューに追加</string>
-    <string name="queue_youtube_history_when_offline_desc">アプリは再生レポートをこの端末に保存し、実行中に再接続すると再送信します。履歴が一時停止中の再生は記録されません。</string>
-    <string name="search_history">検索履歴</string>
-    <string name="hide_recent_searches">「最近の検索から」を非表示</string>
-    <string name="pause_search_history">検索履歴の記録を停止</string>
-    <string name="clear_search_history">検索履歴をすべて削除</string>
-    <string name="clearing_search_history">検索履歴を削除しています…</string>
+    <string name="queue_youtube_history_when_offline_desc">アプリは再生レポートをこの端末に保存し、実行中に再接続すると再送信します。履歴が一時停止中の再生は記録されません。</string>    <string name="hide_recent_searches">「最近の検索から」を非表示</string>    <string name="clearing_search_history">検索履歴を削除しています…</string>
     <string name="clearing_search_history_progress">検索履歴を削除しています…（%1$d件をYouTube Musicに削除リクエスト済み）</string>
     <string name="settings_clear_search_history_description">この端末とYouTubeから保存済みの検索履歴を削除します</string>
     <string name="settings_clear_search_history_confirm_message">保存済みの検索クエリをすべて削除します。この操作は元に戻せません。</string>
@@ -370,21 +363,9 @@
     <string name="unblock_artist_title">アーティストのブロックを解除しますか？</string>
     <string name="unblock_artist_message">%1$s をキュー、おすすめ、統計に再び表示しますか？</string>
     <string name="hide_from_library">ライブラリから非表示</string>
-    <string name="hide_from_library_local">この端末で非表示</string>
-    <string name="hide_explicit">露骨な内容のコンテンツを非表示</string>
-    <string name="hide_explicit_desc">露骨な表現を含む曲を探索、検索、再生から非表示にします</string>
+    <string name="hide_from_library_local">この端末で非表示</string>    <string name="hide_explicit_desc">露骨な表現を含む曲を探索、検索、再生から非表示にします</string>
     <string name="explicit_only">露骨な表現を含む曲のみ</string>
-    <string name="explicit_only_desc">露骨な表現のマークが付いていない曲を非表示にします</string>
-    <string name="action_backup">バックアップ</string>
-    <string name="action_restore">復元</string>
-    <string name="backup_create_success">バックアップの作成に成功しました</string>
-    <string name="backup_create_failed">バックアップを作成できませんでした</string>
-    <string name="restore_failed">バックアップの復元に失敗しました</string>
-    <string name="dismiss">非表示</string>
-    <string name="bottom_sheet_pane_title">ボトムシート</string>
-    <string name="preview">プレビュー</string>
-    <string name="about">アプリについて</string>
-    <string name="credits_android_lead">リードAndroid版開発者</string>
+    <string name="explicit_only_desc">露骨な表現のマークが付いていない曲を非表示にします</string>    <string name="bottom_sheet_pane_title">ボトムシート</string>    <string name="credits_android_lead">リードAndroid版開発者</string>
     <string name="credits_desktop_lead">リードデスクトップ版開発者</string>
     <string name="credits_creator">Metrolistの作成者</string>
     <string name="credits_android_developer">Android版開発者</string>
@@ -435,41 +416,7 @@
     <string name="discord_refresh_rpc">RPCを更新</string>
     <string name="discord_refresh_rpc_description">現在のプレゼンスをDiscordに再送信します</string>
     <string name="discord_refresh_rate_limited">再度更新する前にしばらくお待ちください</string>
-    <string name="discord_refresh_error">プレゼンスの更新に失敗しました</string>
-    <!-- Integrations Screen -->
-    <!-- Settings Screen -->
-    <string name="settings_content_title">コンテンツ</string>
-    <!-- Appearance Settings -->
-    <string name="appearance_title">外観</string>
-    <string name="appearance_theme">テーマ</string>
-    <string name="app_font_system">システムに従う</string>
-    <string name="appearance_player">プレーヤー</string>
-    <string name="appearance_misc">その他</string>
-    <string name="appearance_default_open_tab">起動時に開くタブ</string>
-    <!-- Player Settings -->
-    <string name="player_settings_title">プレーヤーとオーディオ</string>
-    <!-- Lyrics Settings -->
-    <string name="lyrics_text_position_left">左</string>
-    <string name="lyrics_text_position_center">中央</string>
-    <string name="lyrics_text_position_right">右</string>
-    <!-- Privacy Settings -->
-    <string name="privacy_settings_title">プライバシー</string>
-    <string name="sentry_reporting">クラッシュとパフォーマンスのレポート</string>
-    <string name="sentry_reporting_desc">クラッシュ、エラー、パフォーマンスデータ、曲情報などの再生の詳細を Sentry に送信します。認証情報を削除します。</string>
-    <!-- Settings: Android Auto -->
-    <!-- Settings: Backup & Restore -->
-    <string name="backup_restore_title">バックアップと復元</string>
-    <string name="import_playlist">プレイリストをインポート</string>
-    <string name="playlist_name">プレイリストの名前</string>
-    <!-- Settings: Content Filters -->
-    <!-- Settings: Listen Together -->
-    <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
-    <!-- Settings: Player Style -->
-    <string name="equalizer">イコライザー</string>
-    <string name="lyrics_timing_unsynced">同期なしの歌詞</string>
-    <string name="lyrics_timing_line_synced">行単位で同期した歌詞</string>
-    <string name="lyrics_timing_word_synced">単語単位で同期した歌詞</string>
-    <!-- Settings: Updates -->
+    <string name="discord_refresh_error">プレゼンスの更新に失敗しました</string>    <!-- Settings: Updates -->
     <!-- Release date and platform-localized relative age; no translatable text. -->
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
@@ -480,40 +427,21 @@
     <string name="add_to_favorites">お気に入りに追加</string>
     <string name="openrouter_auth_instruction">ブラウザーでOpenRouterに表示された認証コードを貼り付けてください。</string>
     <string name="openrouter_auth_code">認証コード</string>
-    <string name="ai_translation_enable">歌詞を翻訳</string>
-    <string name="artist">アーティスト</string>
-    <string name="artist_latest_release">最新リリース</string>
-    <string name="error_occurred">エラーが発生しました</string>
+    <string name="ai_translation_enable">歌詞を翻訳</string>    <string name="error_occurred">エラーが発生しました</string>
     <string name="remove_from_favorites">お気に入りから削除</string>
-    <string name="start_typing_to_search_music">入力してYouTube Musicを検索</string>
-    <string name="subscribers">チャンネル登録者数</string>
-    <string name="video">動画</string>
+    <string name="start_typing_to_search_music">入力してYouTube Musicを検索</string>    <string name="video">動画</string>
     <!-- Shared Compose UI -->
     <string name="top_period_all_time">全期間</string>
     <string name="top_period_past_24_hours">過去24時間</string>
     <string name="top_period_past_week">過去1週間</string>
     <string name="top_period_past_month">過去1か月</string>
-    <string name="top_period_past_year">過去1年</string>
-    <plurals name="song_count">
-        <item quantity="other">%1$d 曲</item>
-    </plurals>
-    <string name="liked">高評価済み</string>
-    <!-- Artist about section -->
+    <string name="top_period_past_year">過去1年</string>    <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">登録</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">翻訳を表示</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">登録</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">テレビやスピーカーで再生</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">音楽プレーヤー</string>
-    <string name="widget_recognizer_name">楽曲認識</string>
+    <string name="cast">テレビやスピーカーで再生</string>    <string name="widget_recognizer_name">楽曲認識</string>
     <string name="widget_recognizer_description">周囲で流れている曲を認識できるウィジェット</string>
     <string name="widget_recognizer_tap_to_search">タップして曲を特定</string>
     <string name="widget_recognizer_processing">認識中…</string>
@@ -521,11 +449,7 @@
     <string name="widget_recognizer_mic_desc">音楽を特定します</string>
     <string name="widget_recognizer_channel_name">楽曲認識</string>
     <string name="widget_recognizer_channel_desc">ウィジェットから曲を認識している間、通知を表示します</string>
-    <string name="widget_recognizer_notification_text">曲を特定するために録音中…</string>
-    <!-- Listen Together -->
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">標準</string>
-    <!-- Crash Handler -->
+    <string name="widget_recognizer_notification_text">曲を特定するために録音中…</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <!-- Discord Integration Redesign -->
     <!-- Restore confirmation dialog -->
@@ -576,46 +500,8 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">Metrolist のバックアップを復元</string>
     <string name="onboarding_backup_picker_error">バックアップ選択画面を開けませんでした: %1$s</string>
-    <string name="onboarding_backup_restore_failed">復元に失敗しました: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">ダウンロード中</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">プレイリストから削除</string>
-    <string name="unsubscribe">登録解除</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">人気の曲</string>
-    <string name="radio">ラジオ</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">インポートしたプレイリスト</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">プレイリストのインポート状況</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="import_error_unsupported_playlist_entries">このプレイリストには、Android からアクセスできないローカルファイルまたは直接リンクが含まれています。YouTube リンクを含むプレイリストを読み込むか、デスクトップ版でローカルファイルを選択してください。</string>
-    <string name="import_error_local_files_require_local_playlist">ローカル音声ファイルはローカルプレイリストにのみ読み込めます。</string>
-    <string name="import_error_file_read_failed">プレイリストファイルを読み取れませんでした。もう一度選択し、ファイルへのアクセスを許可してください。</string>
-    <string name="canvas_content_order">Canvasコンテンツの順序</string>
+    <string name="onboarding_backup_restore_failed">復元に失敗しました: %1$s</string>    <string name="unsubscribe">登録解除</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">プレイリストのインポート状況</string>    <string name="canvas_content_order">Canvasコンテンツの順序</string>
     <string name="canvas_content_order_desc">アニメーションアートワークで最初に試すソースを選びます</string>
     <string name="canvas_source_youtube_music_video">YouTubeミュージックビデオ</string>
     <string name="tempo_and_pitch">再生速度と音程</string>
@@ -770,43 +656,7 @@
     <string name="backup_unsupported_database">このバックアップのデータベースバージョンは、このバージョンの Nyawit Music ではサポートされていません。</string>
     <string name="backup_too_large">バックアップのサイズまたは項目数が対応する上限を超えています。</string>
     <string name="backup_invalid_data">バックアップを読み込めないか、検証できませんでした。破損しているか、未対応のデータが含まれている可能性があります。</string>
-    <string name="search_history_removal_failed">アカウントの検索履歴を消去できませんでした。接続後に再試行してください。</string>
-    <string name="top_period_all_time">全期間</string>
-    <string name="top_period_past_24_hours">過去24時間</string>
-    <string name="top_period_past_week">過去1週間</string>
-    <string name="top_period_past_month">過去1か月</string>
-    <string name="top_period_past_year">過去1年</string>
-    <string name="onboarding_welcome_description">初めて聴く前に、プライバシーとシステムの権限を設定しましょう。</string>
-    <string name="onboarding_migration_title">v13 のライブラリが見つかりました</string>
-    <string name="onboarding_migration_description">単体版 Nyawit Music のデータベースが見つかりました。プレイリスト、履歴、高評価、ライブラリのデータをその場で移行できます。移行に失敗した場合は、元のデータベースを復元できます。</string>
-    <string name="onboarding_migration_complete_title">アカウントを移行しました</string>
-    <string name="onboarding_migration_complete_description">アカウント、プレイリスト、履歴、高評価、ライブラリのデータをこのバージョンの Nyawit Music で利用できるようになりました。</string>
-    <string name="onboarding_crash_reports_title">Nyawit Music の改善にご協力ください</string>
-    <string name="onboarding_crash_reports_description">問題の発見と修正に役立てるため、Sentry 経由で診断情報を任意で共有できます。この設定はいつでも「設定」で変更できます。</string>
-    <string name="onboarding_notifications_title">通知を許可</string>
-    <string name="onboarding_notifications_description">再生とダウンロードに関する通知を有効にします。</string>
-    <string name="onboarding_begin_setup">設定を開始</string>
-    <string name="onboarding_migrate_library">ライブラリを移行</string>
-    <string name="onboarding_sentry_opt_in">Sentry への報告は任意で、「はい」を選択した場合にのみ有効になります。</string>
-    <string name="onboarding_sentry_diagnostics">レポートはクラッシュ、アプリのエラー、再生の失敗の原因を調べるのに役立ちます。</string>
-    <string name="onboarding_sentry_private">認証情報、トークン、Cookie、署名付き URL はレポートに含まれません。</string>
-    <string name="onboarding_privacy_policy">プライバシーポリシーを読む</string>
-    <string name="onboarding_notification_downloads">ダウンロードの進行状況</string>
-    <string name="onboarding_notification_playback">安定したバックグラウンド再生</string>
-    <string name="onboarding_step_of">ステップ %1$d / %2$d</string>
-    <string name="onboarding_finish_title">準備が整いました</string>
-    <string name="onboarding_finish_description">設定が完了しました。音楽を聴き始めるか、先にアカウントとデータを引き継いでください。</string>
-    <string name="onboarding_restore_backup">バックアップから復元</string>
-    <string name="onboarding_settings_hint">右上のメニューから「設定」を開いて、Nyawit Music をカスタマイズできます。</string>
-    <string name="onboarding_no_saved_accounts">連携済みのアカウントが見つかりませんでした。</string>
-    <string name="onboarding_account_picture">%1$s のプロフィール画像</string>
-    <string name="onboarding_backup_picker_title">Nyawit Music のバックアップを復元</string>
-    <string name="onboarding_backup_picker_error">バックアップ選択画面を開けませんでした: %1$s</string>
-    <string name="onboarding_backup_restore_failed">復元に失敗しました: %1$s</string>
-    <string name="new_badge">新着</string>
-    <string name="start_typing_to_search_music">入力してYouTube Musicを検索</string>
-    <string name="filter_episodes">エピソード</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
+    <string name="search_history_removal_failed">アカウントの検索履歴を消去できませんでした。接続後に再試行してください。</string>    <string name="metroeq_q_value">Q: %1$s</string>
     <string name="metroeq_frequency_value">%1$s Hz</string>
     <string name="sponsorblock_podcasts">SponsorBlock（ポッドキャスト）</string>
     <string name="sponsorblock_podcasts_description">ポッドキャストのエピソードでのみ、スポンサー、自己宣伝、反応を促す案内をスキップします。 (https://sponsor.ajay.app)</string>

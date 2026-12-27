@@ -682,15 +682,8 @@
     <string name="sample_rate_value">%1$d Hz</string>
     <string name="import_error_unsupported_playlist_entries">Esta lista de reprodução contém ficheiros locais ou ligações diretas a que o Android não consegue aceder. Importe uma lista com ligações do YouTube ou escolha os ficheiros locais no computador.</string>
     <string name="import_error_local_files_require_local_playlist">Os ficheiros de áudio locais só podem ser importados para uma lista de reprodução local.</string>
-    <string name="import_error_file_read_failed">Não foi possível ler o ficheiro da lista de reprodução. Escolha-o novamente e conceda acesso ao ficheiro.</string>
-    <string name="lyrics_source_preference">Preferências das fontes de letras</string>
-    <string name="device_connect_summary">Ligue dispositivos na sua rede que tenham sessão iniciada na mesma conta. Encriptado (ECDH + AES-GCM).</string>
-    <string name="lastfm_enable_description">Scroblar faixas reproduzidas para a tua conta do Last.fm</string>
-    <string name="lastfm_connect_description">Coloca as tuas credenciais do Last.fm para ativar o scrobbling</string>
-    <string name="startup_error_title">Erro ao iniciar o Nyawit Music</string>
-    <string name="lyrics_show_translations">Mostrar traduções</string>
-    <string name="artist_latest_release">Lançamento mais recente</string>
-    <string name="top_tracks">Faixas mais populares</string>
+    <string name="import_error_file_read_failed">Não foi possível ler o ficheiro da lista de reprodução. Escolha-o novamente e conceda acesso ao ficheiro.</string>    <string name="startup_error_title">Erro ao iniciar o Nyawit Music</string>
+    <string name="lyrics_show_translations">Mostrar traduções</string>    <string name="top_tracks">Faixas mais populares</string>
     <string name="subscribers">Subscritores</string>
     <string name="video">Vídeo</string>
     <!-- Shared Compose UI -->
@@ -698,29 +691,13 @@
     <string name="top_period_past_24_hours">Últimas 24 horas</string>
     <string name="top_period_past_week">Última semana</string>
     <string name="top_period_past_month">Último mês</string>
-    <string name="top_period_past_year">Último ano</string>
-    <plurals name="song_count">
-        <item quantity="one">%1$d canção</item>
-        <item quantity="many">%1$d canções</item>
-        <item quantity="other">%1$d canções</item>
-    </plurals>
-    <string name="liked">Gosto</string>
-    <!-- Artist about section -->
+    <string name="top_period_past_year">Último ano</string>    <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">Subscrever</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">Mostrar traduções</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">Subscrever</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">Ouvir na TV e em colunas</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">Reprodutor de música</string>
-    <string name="widget_recognizer_name">Reconhecedor de música</string>
+    <string name="cast">Ouvir na TV e em colunas</string>    <string name="widget_recognizer_name">Reconhecedor de música</string>
     <string name="widget_recognizer_description">Identifica músicas a tocar à tua volta diretamente a partir do teu ecrã inicial</string>
     <string name="widget_recognizer_tap_to_search">Toca para identificar uma música</string>
     <string name="widget_recognizer_processing">Identificando…</string>
@@ -728,11 +705,7 @@
     <string name="widget_recognizer_mic_desc">Identificar uma música</string>
     <string name="widget_recognizer_channel_name">Reconhecimento de música</string>
     <string name="widget_recognizer_channel_desc">Mostra uma notificação quando estiver a identificar uma música com o uso do widget</string>
-    <string name="widget_recognizer_notification_text">A gravar áudio para identificar a música…</string>
-    <!-- Listen Together -->
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">Predefinição</string>
-    <!-- Crash Handler -->
+    <string name="widget_recognizer_notification_text">A gravar áudio para identificar a música…</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <!-- Discord Integration Redesign -->
     <!-- Restore confirmation dialog -->
@@ -783,47 +756,8 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">Restaurar cópia de segurança do Metrolist</string>
     <string name="onboarding_backup_picker_error">Não foi possível abrir o seletor de cópias de segurança: %1$s</string>
-    <string name="onboarding_backup_restore_failed">O restauro falhou: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">A transferir</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">Remover da lista de reprodução</string>
-    <string name="unsubscribe">Cancelar subscrição</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">Faixas mais populares</string>
-    <string name="radio">Rádio</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">Lista de reprodução importada</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">Progresso da importação de listas de reprodução</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d kbit/s</string>
-    <string name="import_error_unsupported_playlist_entries">Esta lista de reprodução contém ficheiros locais ou ligações diretas a que o Android não consegue aceder. Importe uma lista com ligações do YouTube ou escolha os ficheiros locais no computador.</string>
-    <string name="import_error_local_files_require_local_playlist">Os ficheiros de áudio locais só podem ser importados para uma lista de reprodução local.</string>
-    <string name="import_error_file_read_failed">Não foi possível ler o ficheiro da lista de reprodução. Escolha-o novamente e conceda acesso ao ficheiro.</string>
-    <string name="canvas_content_order">Ordem do conteúdo do Canvas</string>
+    <string name="onboarding_backup_restore_failed">O restauro falhou: %1$s</string>    <string name="unsubscribe">Cancelar subscrição</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">Progresso da importação de listas de reprodução</string>    <string name="canvas_content_order">Ordem do conteúdo do Canvas</string>
     <string name="canvas_content_order_desc">Escolha que fonte de arte animada experimentar primeiro</string>
     <string name="canvas_source_youtube_music_video">Vídeo musical do YouTube</string>
     <string name="tempo_and_pitch">Tempo e altura do som</string>
@@ -988,43 +922,7 @@
     <string name="backup_unsupported_database">A versão da base de dados desta cópia de segurança não é suportada por esta versão do Nyawit Music.</string>
     <string name="backup_too_large">A cópia de segurança excede o limite de tamanho ou de número de entradas suportado.</string>
     <string name="backup_invalid_data">Não foi possível ler ou validar a cópia de segurança. Pode estar danificada ou conter dados não suportados.</string>
-    <string name="search_history_removal_failed">Não foi possível limpar o histórico de pesquisa da conta. Tenta novamente quando tiveres ligação.</string>
-    <string name="top_period_all_time">Desde o início</string>
-    <string name="top_period_past_24_hours">Últimas 24 horas</string>
-    <string name="top_period_past_week">Última semana</string>
-    <string name="top_period_past_month">Último mês</string>
-    <string name="top_period_past_year">Último ano</string>
-    <string name="onboarding_welcome_description">Configura a privacidade e as permissões do sistema antes de ouvires pela primeira vez.</string>
-    <string name="onboarding_migration_title">A tua biblioteca da v13 está aqui</string>
-    <string name="onboarding_migration_description">Encontrámos uma base de dados autónoma do Nyawit Music. Migra as listas de reprodução, o histórico, os gostos e os dados da biblioteca no local. Podes recuperar a base de dados original se a migração falhar.</string>
-    <string name="onboarding_migration_complete_title">A tua conta foi migrada</string>
-    <string name="onboarding_migration_complete_description">A tua conta, listas de reprodução, histórico, gostos e dados da biblioteca estão prontos nesta versão do Nyawit Music.</string>
-    <string name="onboarding_crash_reports_title">Ajuda a melhorar o Nyawit Music</string>
-    <string name="onboarding_crash_reports_description">Partilha dados de diagnóstico opcionais através do Sentry para nos ajudar a encontrar e corrigir problemas. Podes alterar esta opção a qualquer momento nas Definições.</string>
-    <string name="onboarding_notifications_title">Permitir notificações</string>
-    <string name="onboarding_notifications_description">Ativa os alertas de reprodução e transferências.</string>
-    <string name="onboarding_begin_setup">Iniciar configuração</string>
-    <string name="onboarding_migrate_library">Migrar a minha biblioteca</string>
-    <string name="onboarding_sentry_opt_in">O envio de relatórios para o Sentry é opcional e só é ativado quando escolhes Sim.</string>
-    <string name="onboarding_sentry_diagnostics">Os relatórios ajudam-nos a diagnosticar falhas, erros da aplicação e problemas de reprodução.</string>
-    <string name="onboarding_sentry_private">As credenciais, os tokens, os cookies e os URL assinados são excluídos dos relatórios.</string>
-    <string name="onboarding_privacy_policy">Ler a nossa política de privacidade</string>
-    <string name="onboarding_notification_downloads">Progresso das transferências</string>
-    <string name="onboarding_notification_playback">Reprodução fiável em segundo plano</string>
-    <string name="onboarding_step_of">Passo %1$d de %2$d</string>
-    <string name="onboarding_finish_title">Está tudo pronto</string>
-    <string name="onboarding_finish_description">A configuração está concluída. Começa a ouvir ou transfere primeiro a tua conta e os teus dados.</string>
-    <string name="onboarding_restore_backup">Restaurar a partir de uma cópia de segurança</string>
-    <string name="onboarding_settings_hint">Abre as Definições no menu do canto superior direito para personalizares o Nyawit Music.</string>
-    <string name="onboarding_no_saved_accounts">Não foram encontradas contas associadas.</string>
-    <string name="onboarding_account_picture">Fotografia de perfil de %1$s</string>
-    <string name="onboarding_backup_picker_title">Restaurar cópia de segurança do Nyawit Music</string>
-    <string name="onboarding_backup_picker_error">Não foi possível abrir o seletor de cópias de segurança: %1$s</string>
-    <string name="onboarding_backup_restore_failed">O restauro falhou: %1$s</string>
-    <string name="new_badge">Novo</string>
-    <string name="start_typing_to_search_music">Começa a escrever para pesquisar no YouTube Music</string>
-    <string name="filter_episodes">Episódios</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
+    <string name="search_history_removal_failed">Não foi possível limpar o histórico de pesquisa da conta. Tenta novamente quando tiveres ligação.</string>    <string name="start_typing_to_search_music">Começa a escrever para pesquisar no YouTube Music</string>    <string name="metroeq_q_value">Q: %1$s</string>
     <string name="metroeq_frequency_value">%1$s Hz</string>
     <string name="sponsorblock_podcasts">SponsorBlock (podcasts)</string>
     <string name="sponsorblock_podcasts_description">Ignorar patrocinadores, autopromoção e pedidos de interação apenas em episódios de podcasts. (https://sponsor.ajay.app)</string>

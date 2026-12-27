@@ -927,14 +927,9 @@
     <string name="sample_rate_value">%1$d Hz</string>
     <string name="import_error_unsupported_playlist_entries">May mga lokal na file o direktang link ang playlist na ito na hindi maa-access ng Android. Mag-import ng playlist na may mga link sa YouTube, o piliin ang mga lokal na file sa desktop.</string>
     <string name="import_error_local_files_require_local_playlist">Sa lokal na playlist lang maaaring i-import ang mga lokal na audio file.</string>
-    <string name="import_error_file_read_failed">Hindi mabasa ang file ng playlist. Piliin itong muli at payagan ang pag-access sa file.</string>
-    <string name="lyrics_source_preference">Manwal na mga source ng liriko</string>
-    <string name="device_connect_permission_needed">Kailangan ng local network permission para mag-find at kumonekta sa mga device.</string>
-    <string name="device_connect_summary">Mag-pair ng mga trusted devices sa iyong local network. Ang mga connection ay naka-encrypt.</string>
+    <string name="import_error_file_read_failed">Hindi mabasa ang file ng playlist. Piliin itong muli at payagan ang pag-access sa file.</string>    <string name="device_connect_summary">Mag-pair ng mga trusted devices sa iyong local network. Ang mga connection ay naka-encrypt.</string>
     <string name="lyrics_show_translations">Ipakita ang translations</string>
-    <string name="top_tracks">Nangungunang track</string>
-    <string name="device_connect_signed_out_pairing">Naka-sign out: ikumpara ang pairing code sa dalawang device bago mag-approve</string>
-    <string name="device_connect_pair">Magpair</string>
+    <string name="top_tracks">Nangungunang track</string>    <string name="device_connect_pair">Magpair</string>
     <string name="device_connect_paired">Naka-pair</string>
     <string name="device_connect_pairing">Nagpapair…</string>
     <string name="device_connect_waiting_approval">Naghihintay ng pag-approve…</string>
@@ -983,10 +978,7 @@
     <string name="keep_screen_on">Huwag patayin ang screen</string>
     <string name="crossfade_duration">Tagal ng crossfade</string>
     <string name="crossfade_gapless">Huwag paganahin para sa mga gapless album</string>
-    <string name="crossfade_gapless_desc">Huwag mag-crossfade kung gapless ang album</string>
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">Ipakita ang translations</string>
-    <string name="lyrics_romanize_title">Romanisasyon</string>
+    <string name="crossfade_gapless_desc">Huwag mag-crossfade kung gapless ang album</string>    <string name="lyrics_romanize_title">Romanisasyon</string>
     <!-- Lyrics Offset Settings -->
     <string name="lyrics_offset">Offset ng lyrics</string>
     <!-- Settings home items -->
@@ -1314,9 +1306,7 @@
     <string name="go_back">Balik</string>
     <string name="search_music">Maghanap ng kanta</string>
     <string name="clear_search">Burahin ang paghahanap</string>
-    <string name="remove_from_search_history">Alisin ang %1$s sa kasaysayan ng paghahanap</string>
-    <string name="downloading">Nagda-download</string>
-    <string name="downloading_count">Nagda-download (%1$d)</string>
+    <string name="remove_from_search_history">Alisin ang %1$s sa kasaysayan ng paghahanap</string>    <string name="downloading_count">Nagda-download (%1$d)</string>
     <string name="queued">Nakapila</string>
     <string name="stop_downloading">Itigil ang pag-download</string>
     <string name="drag_to_reorder_x">I-drag para i-reorder ang %1$s</string>
@@ -1371,9 +1361,7 @@
     <string name="lyrics_menu">Menu ng liriko</string>
     <string name="make_available_offline">Gawing available para sa offline na pag-playback</string>
     <string name="media_details">Detalye ng media</string>
-    <string name="no_provider_results_found">Walang nakitang resulta ng provider</string>
-    <string name="remove_from_playlist">Alisin mula sa playlist</string>
-    <string name="remove_from_saved_podcasts">Alisin sa mga naka-save na podcast</string>
+    <string name="no_provider_results_found">Walang nakitang resulta ng provider</string>    <string name="remove_from_saved_podcasts">Alisin sa mga naka-save na podcast</string>
     <string name="romanize_track">I-romanize ang track</string>
     <string name="save_podcast">I-save ang podcast</string>
     <string name="select_to_cancel">Piliin para kanselahin</string>
@@ -1420,10 +1408,7 @@
     <string name="listenbrainz_connect_failed">Nabigo ang koneksyon</string>
     <!-- Desktop: history screen -->
     <!-- Desktop: artist screen -->
-    <string name="monthly_audience_short">buwanang madla</string>
-    <string name="top_tracks">Nangungunang track</string>
-    <string name="radio">Radyo</string>
-    <string name="artist_actions">Mga aksyon ng artist</string>
+    <string name="monthly_audience_short">buwanang madla</string>    <string name="artist_actions">Mga aksyon ng artist</string>
     <!-- Desktop: library screen -->
     <string name="create_playlist_dialog_title">Gawa ng playlist</string>
     <string name="playlist_create_action">Gawa</string>
@@ -1508,9 +1493,7 @@
     <string name="update_not_published_stable">Ang napiling update ay hindi pa opisyal na stable release</string>
     <string name="failed_to_load_logs">Hindi ma-load ang mga log: %1$s</string>
     <string name="logs_exported_to">Na-export ang mga log sa: %1$s</string>
-    <string name="failed_to_export_logs">Hindi ma-export ang mga log</string>
-    <string name="imported_playlist">Na-import na playlist</string>
-    <string name="song_type">Kanta</string>
+    <string name="failed_to_export_logs">Hindi ma-export ang mga log</string>    <string name="song_type">Kanta</string>
     <!-- Playlist Imports -->
     <string name="playlist_imports_title">Mga na-import na playlist</string>
     <string name="import_provider_spotify_desc">Ikonekta ang iyong account o mag-paste ng Spotify link</string>
@@ -1582,13 +1565,7 @@
     <string name="import_error_youtube_dedicated_flow">Dapat i-import ang mga YouTube playlist gamit ang nakalaang YouTube import flow</string>
     <string name="import_error_invalid_youtube_url">Hindi wastong URL ng playlist sa YouTube</string>
     <string name="import_error_no_tracks_recognized">Walang mga track na nakilala mula sa ibinigay na teksto o link</string>
-    <string name="import_default_imported_playlist_title">Na-import na playlist</string>
-    <string name="import_error_no_tracks_to_import">Walang track na mai-import</string>
-    <string name="import_error_no_library_matches">Walang nahanap na katugmang kanta sa music library</string>
-    <string name="import_error_generic">Hindi na-import</string>
-    <!-- Player control button labels -->
-    <string name="subtitles">Mga subtitle</string>
-    <string name="open_miniplayer">Buksan ang miniplayer</string>
+    <string name="import_default_imported_playlist_title">Na-import na playlist</string>    <string name="open_miniplayer">Buksan ang miniplayer</string>
     <string name="active">Aktibo</string>
     <!-- Video stats for nerds labels -->
     <string name="video_stats_mv_source">MV Source</string>
@@ -1603,15 +1580,7 @@
     <string name="video_stats_stream_source">Stream Source</string>
     <string name="video_stats_media_stream">Media Stream</string>
     <string name="video_stats_position_vol">Posisyon / Vol</string>
-    <string name="video_stats_date">Petsa</string>
-    <!-- Album / item type fallbacks -->
-    <string name="artist_type">Artista</string>
-    <string name="favorites">Mga paborito</string>
-    <string name="bitrate_value">%1$d kbit/s</string>
-    <string name="import_error_unsupported_playlist_entries">May mga lokal na file o direktang link ang playlist na ito na hindi maa-access ng Android. Mag-import ng playlist na may mga link sa YouTube, o piliin ang mga lokal na file sa desktop.</string>
-    <string name="import_error_local_files_require_local_playlist">Sa lokal na playlist lang maaaring i-import ang mga lokal na audio file.</string>
-    <string name="import_error_file_read_failed">Hindi mabasa ang file ng playlist. Piliin itong muli at payagan ang pag-access sa file.</string>
-    <string name="device_connect_sync_conflict">Itigil ang remote playback bago mag-cast.</string>
+    <string name="video_stats_date">Petsa</string>    <string name="device_connect_sync_conflict">Itigil ang remote playback bago mag-cast.</string>
     <string name="device_connect_sync_stale_queue">Nagbago ang pila. Subukan muli.</string>
     <string name="device_connect_sync_too_large">Masyadong malaki ang pila na ito para i-sync.</string>
     <string name="device_connect_this_device_label">Device na ito</string>

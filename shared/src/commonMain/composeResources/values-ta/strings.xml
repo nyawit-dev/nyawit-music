@@ -227,57 +227,7 @@
     <string name="youtube_canvas_quality_desc">கேன்வாஸ் பின்னணியாகக் காட்டப்படும் YouTube இசை வீடியோக்களின் தீர்மானம்</string>
     <string name="youtube_video_canvas">YouTube வீடியோ கேன்வாஸ்</string>
     <string name="play_music_videos">இசை வீடியோக்களை இயக்கு</string>
-    <string name="enable_animated_covers">அனிமேஷன் அட்டைகளை இயக்கு</string>
-    <string name="enable_animated_covers_desc">கிடைக்கும்போது Spotify மற்றும் Apple Music இன் அசைவூட்டப்பட்ட அட்டைகளைக் காட்டு. அதிக சேமிப்பிடத்தையும் மொபைல் தரவையும் பயன்படுத்தும்.</string>
-    <string name="pause_listen_history">கேட்ட வரலாற்றைப் பதிவு செய்வதை இடைநிறுத்து</string>
-    <string name="search_history">தேடல் வரலாறு</string>
-    <string name="pause_search_history">தேடல் வரலாறு இடைநிறுத்தவும்</string>
-    <string name="clear_search_history">தேடல் வரலாற்றை அழிக்கவும்</string>
-    <string name="hide_from_library_local">இந்தச் சாதனத்தில் மறை</string>
-    <string name="hide_explicit">வெளிப்படையான உள்ளடக்கத்தை மறைக்கவும்</string>
-    <string name="action_backup">காப்புப்பிரதி</string>
-    <string name="action_restore">மீட்டெடு</string>
-    <string name="backup_create_success">காப்புப்பிரதி வெற்றிகரமாக உருவாக்கப்பட்டது</string>
-    <string name="backup_create_failed">காப்புப்பிரதியை உருவாக்க முடியவில்லை</string>
-    <string name="restore_failed">காப்புப்பிரதியை மீட்டெடுப்பதில் தோல்வி</string>
-    <string name="dismiss">மூடு</string>
-    <string name="preview">முன்னோட்டம்</string>
-    <string name="about">பற்றி</string>
-    <!-- Discord Settings -->
-    <!-- Integrations Screen -->
-    <!-- Settings Screen -->
-    <string name="settings_content_title">உள்ளடக்கம்</string>
-    <!-- Appearance Settings -->
-    <string name="appearance_title">தோற்றம்</string>
-    <string name="appearance_theme">கருப்பொருள்</string>
-    <string name="app_font_system">கணினி இயல்புநிலை</string>
-    <string name="appearance_player">பிளேயர்</string>
-    <string name="appearance_misc">இதர</string>
-    <string name="appearance_default_open_tab">இயல்புநிலை திறந்த தாவல்</string>
-    <!-- Player Settings -->
-    <string name="player_settings_title">பிளேயர் மற்றும் ஆடியோ</string>
-    <!-- Lyrics Settings -->
-    <string name="lyrics_text_position_left">இடது</string>
-    <string name="lyrics_text_position_center">நடுவண்</string>
-    <string name="lyrics_text_position_right">வலது</string>
-    <!-- Privacy Settings -->
-    <string name="privacy_settings_title">தனியுரிமை</string>
-    <string name="sentry_reporting">செயலிழப்பு மற்றும் செயல்திறன் அறிக்கைகள்</string>
-    <string name="sentry_reporting_desc">செயலிழப்புகள், பிழைகள், செயல்திறன் தரவு மற்றும் பாடல் தகவல் போன்ற இயக்க விவரங்களை Sentry-க்கு அனுப்புகிறது. நற்சான்றுகளை அகற்றுகிறது.</string>
-    <!-- Settings: Android Auto -->
-    <!-- Settings: Backup & Restore -->
-    <string name="backup_restore_title">காப்புப்பிரதி மற்றும் மீட்டமை</string>
-    <string name="import_playlist">பிளேலிச்ட்டை இறக்குமதி செய்யுங்கள்</string>
-    <string name="playlist_name">பிளேலிச்ட் பெயர்</string>
-    <!-- Settings: Content Filters -->
-    <!-- Settings: Listen Together -->
-    <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
-    <!-- Settings: Player Style -->
-    <string name="equalizer">சமநிலைப்படுத்தி</string>
-    <string name="lyrics_timing_unsynced">ஒத்திசைக்கப்படாத பாடல்வரிகள்</string>
-    <string name="lyrics_timing_line_synced">வரிவாரியாக ஒத்திசைக்கப்பட்ட பாடல்வரிகள்</string>
-    <string name="lyrics_timing_word_synced">சொல்வாரியாக ஒத்திசைக்கப்பட்ட பாடல்வரிகள்</string>
-    <!-- Settings: Updates -->
+    <string name="enable_animated_covers">அனிமேஷன் அட்டைகளை இயக்கு</string>    <string name="hide_from_library_local">இந்தச் சாதனத்தில் மறை</string>    <!-- Settings: Updates -->
     <!-- Release date and platform-localized relative age; no translatable text. -->
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
@@ -288,44 +238,21 @@
     <string name="add_to_favorites">பிடித்தவைகளில் சேர்க்கவும்</string>
     <string name="openrouter_auth_instruction">உங்கள் உலாவியில் OpenRouter காட்டும் அங்கீகாரக் குறியீட்டை ஒட்டவும்.</string>
     <string name="openrouter_auth_code">அங்கீகாரக் குறியீடு</string>
-    <string name="ai_translation_enable">பாடல் வரிகளை மொழிபெயர்</string>
-    <string name="artist">கலைஞர்</string>
-    <string name="artist_latest_release">சமீபத்திய வெளியீடு</string>
-    <string name="error_occurred">பிழை ஏற்பட்டது</string>
+    <string name="ai_translation_enable">பாடல் வரிகளை மொழிபெயர்</string>    <string name="error_occurred">பிழை ஏற்பட்டது</string>
     <string name="remove_from_favorites">பிடித்தவைகளிலிருந்து அகற்றவும்</string>
-    <string name="start_typing_to_search_music">YouTube Music-இல் தேடத் தட்டச்சு செய்யத் தொடங்குங்கள்</string>
-    <string name="subscribers">சந்தாதாரர்கள்</string>
-    <string name="video">வீடியோ</string>
+    <string name="start_typing_to_search_music">YouTube Music-இல் தேடத் தட்டச்சு செய்யத் தொடங்குங்கள்</string>    <string name="video">வீடியோ</string>
     <!-- Shared Compose UI -->
     <string name="top_period_all_time">இதுவரை</string>
     <string name="top_period_past_24_hours">கடந்த 24 மணிநேரம்</string>
     <string name="top_period_past_week">கடந்த வாரம்</string>
     <string name="top_period_past_month">கடந்த மாதம்</string>
-    <string name="top_period_past_year">கடந்த ஆண்டு</string>
-    <plurals name="song_count">
-        <item quantity="one">%1$d பாடல்</item>
-        <item quantity="other">%1$d பாடல்கள்</item>
-    </plurals>
-    <string name="liked">பிடித்திருந்தது</string>
-    <!-- Artist about section -->
+    <string name="top_period_past_year">கடந்த ஆண்டு</string>    <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">சந்தா செய்யவும்</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">மொழிபெயர்ப்புகளைக் காட்டு</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">சந்தா செய்யவும்</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">டிவியிலும் ஒலிபெருக்கிகளிலும் இயக்கு</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">மியூசிக் பிளேயர்</string>
-    <!-- Listen Together -->
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">இயல்புநிலை</string>
-    <!-- Crash Handler -->
+    <string name="cast">டிவியிலும் ஒலிபெருக்கிகளிலும் இயக்கு</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <!-- Discord Integration Redesign -->
     <!-- Restore confirmation dialog -->
@@ -376,48 +303,8 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">Metrolist காப்புப்பிரதியை மீட்டமை</string>
     <string name="onboarding_backup_picker_error">காப்புப்பிரதித் தேர்வியைத் திறக்க முடியவில்லை: %1$s</string>
-    <string name="onboarding_backup_restore_failed">மீட்டமைத்தல் தோல்வியுற்றது: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">பதிவிறக்குகிறது</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">பிளேலிச்ட்டிலிருந்து அகற்று</string>
-    <string name="unsubscribe">சந்தாவை ரத்து செய்யவும்</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">சிறந்த பாடல்கள்</string>
-    <string name="radio">வானொலி</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">இறக்குமதி செய்யப்பட்ட பிளேலிச்ட்</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">பிளேலிச்ட் இறக்குமதி முன்னேற்றம்</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d கிலோபிட்/விநாடி</string>
-    <string name="sample_rate_value">%1$d ஹெர்ட்ஸ்</string>
-    <string name="import_error_unsupported_playlist_entries">இந்த பிளேலிஸ்ட்டில் Android அணுக முடியாத உள்ளூர் கோப்புகள் அல்லது நேரடி இணைப்புகள் உள்ளன. YouTube இணைப்புகள் கொண்ட பிளேலிஸ்ட்டை இறக்குமதி செய்யவும் அல்லது கணினியில் உள்ளூர் கோப்புகளைத் தேர்ந்தெடுக்கவும்.</string>
-    <string name="import_error_local_files_require_local_playlist">உள்ளூர் ஆடியோ கோப்புகளை உள்ளூர் பிளேலிஸ்ட்டில் மட்டுமே இறக்குமதி செய்ய முடியும்.</string>
-    <string name="import_error_file_read_failed">பிளேலிஸ்ட் கோப்பைப் படிக்க முடியவில்லை. அதை மீண்டும் தேர்ந்தெடுத்து கோப்பு அணுகலை வழங்கவும்.</string>
-    <string name="canvas_content_order">கேன்வாஸ் உள்ளடக்க வரிசை</string>
+    <string name="onboarding_backup_restore_failed">மீட்டமைத்தல் தோல்வியுற்றது: %1$s</string>    <string name="unsubscribe">சந்தாவை ரத்து செய்யவும்</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">பிளேலிச்ட் இறக்குமதி முன்னேற்றம்</string>    <string name="canvas_content_order">கேன்வாஸ் உள்ளடக்க வரிசை</string>
     <string name="canvas_content_order_desc">எந்த அனிமேஷன் கலைப்படைப்பு மூலத்தை முதலில் முயற்சிக்க வேண்டும் என்பதைத் தேர்வுசெய்யவும்</string>
     <string name="canvas_source_youtube_music_video">YouTube இசை வீடியோ</string>
     <string name="tempo_and_pitch">டெம்போ மற்றும் சுருதி</string>
@@ -565,45 +452,7 @@
     <string name="backup_unsupported_database">இந்தக் காப்புப்பிரதியில் உள்ள தரவுத்தளப் பதிப்பை Nyawit Music இன் இந்தப் பதிப்பு ஆதரிக்கவில்லை.</string>
     <string name="backup_too_large">காப்புப்பிரதி ஆதரிக்கப்படும் அளவு அல்லது பதிவுகளின் எண்ணிக்கை வரம்பை மீறுகிறது.</string>
     <string name="backup_invalid_data">காப்புப்பிரதியைப் படிக்கவோ சரிபார்க்கவோ முடியவில்லை. அது சேதமடைந்திருக்கலாம் அல்லது ஆதரிக்கப்படாத தரவைக் கொண்டிருக்கலாம்.</string>
-    <string name="search_history_removal_failed">கணக்கின் தேடல் வரலாற்றை அழிக்க முடியவில்லை. இணையத்தில் இணைந்ததும் மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="top_period_all_time">இதுவரை</string>
-    <string name="top_period_past_24_hours">கடந்த 24 மணிநேரம்</string>
-    <string name="top_period_past_week">கடந்த வாரம்</string>
-    <string name="top_period_past_month">கடந்த மாதம்</string>
-    <string name="top_period_past_year">கடந்த ஆண்டு</string>
-    <string name="onboarding_welcome_description">முதலில் கேட்பதற்கு முன் தனியுரிமையையும் கணினி அனுமதிகளையும் அமைக்கவும்.</string>
-    <string name="onboarding_migration_title">உங்கள் v13 நூலகம் இங்கே உள்ளது</string>
-    <string name="onboarding_migration_description">தனித்த Nyawit Music தரவுத்தளத்தைக் கண்டறிந்தோம். பிளேலிச்ட்கள், வரலாறு, விருப்பங்கள் மற்றும் நூலகத் தரவை அதே இடத்தில் மாற்றவும். மாற்றம் தோல்வியுற்றால் அசல் தரவுத்தளத்தை மீட்டெடுக்கலாம்.</string>
-    <string name="onboarding_migration_complete_title">உங்கள் கணக்கு மாற்றப்பட்டது</string>
-    <string name="onboarding_migration_complete_description">உங்கள் கணக்கு, பிளேலிச்ட்கள், வரலாறு, விருப்பங்கள் மற்றும் நூலகத் தரவு இந்த Nyawit Music பதிப்பில் தயாராக உள்ளன.</string>
-    <string name="onboarding_crash_reports_title">Nyawit Music-ஐ மேம்படுத்த உதவுங்கள்</string>
-    <string name="onboarding_crash_reports_description">சிக்கல்களைக் கண்டறிந்து சரிசெய்ய உதவ, விருப்பப்பட்டால் Sentry வழியாகக் கண்டறிதல் தரவைப் பகிரவும். இதை எந்த நேரத்திலும் அமைப்புகளில் மாற்றலாம்.</string>
-    <string name="onboarding_notifications_title">அறிவிப்புகளை அனுமதி</string>
-    <string name="onboarding_notifications_description">இயக்கம் மற்றும் பதிவிறக்கங்களுக்கான அறிவிப்புகளை இயக்கவும்.</string>
-    <string name="onboarding_begin_setup">அமைப்பைத் தொடங்கு</string>
-    <string name="onboarding_migrate_library">என் நூலகத்தை மாற்று</string>
-    <string name="onboarding_sentry_opt_in">Sentry அறிக்கையிடல் விருப்பத்திற்குரியது; ஆம் என்பதைத் தேர்ந்தெடுக்கும்போது மட்டுமே இயக்கப்படும்.</string>
-    <string name="onboarding_sentry_diagnostics">செயலிழப்புகள், செயலிப் பிழைகள் மற்றும் இயக்கத் தோல்விகளைக் கண்டறிய அறிக்கைகள் உதவுகின்றன.</string>
-    <string name="onboarding_sentry_private">உள்நுழைவுச் சான்றுகள், டோக்கன்கள், குக்கீகள் மற்றும் கையொப்பமிட்ட URL-கள் அறிக்கைகளில் சேர்க்கப்படாது.</string>
-    <string name="onboarding_privacy_policy">எங்கள் தனியுரிமைக் கொள்கையைப் படிக்கவும்</string>
-    <string name="onboarding_notification_downloads">பதிவிறக்க முன்னேற்றம்</string>
-    <string name="onboarding_notification_playback">நம்பகமான பின்னணி இயக்கம்</string>
-    <string name="onboarding_step_of">படி %1$d, மொத்தம் %2$d</string>
-    <string name="onboarding_finish_title">எல்லாம் தயார்</string>
-    <string name="onboarding_finish_description">அமைப்பு முடிந்தது. கேட்கத் தொடங்குங்கள் அல்லது முதலில் உங்கள் கணக்கையும் தரவையும் கொண்டு வாருங்கள்.</string>
-    <string name="onboarding_restore_backup">காப்புப்பிரதியிலிருந்து மீட்டமை</string>
-    <string name="onboarding_settings_hint">Nyawit Music-ஐத் தனிப்பயனாக்க, மேல் வலதுபுற மெனுவிலிருந்து அமைப்புகளைத் திறக்கவும்.</string>
-    <string name="onboarding_no_saved_accounts">இணைக்கப்பட்ட கணக்குகள் எதுவும் கிடைக்கவில்லை.</string>
-    <string name="onboarding_account_picture">%1$s இன் சுயவிவரப் படம்</string>
-    <string name="onboarding_backup_picker_title">Nyawit Music காப்புப்பிரதியை மீட்டமை</string>
-    <string name="onboarding_backup_picker_error">காப்புப்பிரதித் தேர்வியைத் திறக்க முடியவில்லை: %1$s</string>
-    <string name="onboarding_backup_restore_failed">மீட்டமைத்தல் தோல்வியுற்றது: %1$s</string>
-    <string name="new_badge">புதியது</string>
-    <string name="start_typing_to_search_music">YouTube Music-இல் தேடத் தட்டச்சு செய்யத் தொடங்குங்கள்</string>
-    <string name="filter_episodes">அத்தியாயங்கள்</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
-    <string name="metroeq_frequency_value">%1$s ஹெர்ட்ஸ்</string>
-    <string name="sponsorblock_podcasts">SponsorBlock (பாட்காஸ்ட்கள்)</string>
+    <string name="search_history_removal_failed">கணக்கின் தேடல் வரலாற்றை அழிக்க முடியவில்லை. இணையத்தில் இணைந்ததும் மீண்டும் முயற்சிக்கவும்.</string>    <string name="metroeq_q_value">Q: %1$s</string>    <string name="sponsorblock_podcasts">SponsorBlock (பாட்காஸ்ட்கள்)</string>
     <string name="sponsorblock_podcasts_description">பாட்காஸ்ட் அத்தியாயங்களில் மட்டும் ஆதரவாளர்கள், சுய விளம்பரம் மற்றும் கருத்துப் பகிர்வுக்கான கோரிக்கைகளைத் தவிர்க்கவும். (https://sponsor.ajay.app)</string>
     <string name="sponsorblock_skipped">விளம்பரப் பகுதி தவிர்க்கப்பட்டது</string>
     <string name="episode_played">இயக்கப்பட்டது</string>

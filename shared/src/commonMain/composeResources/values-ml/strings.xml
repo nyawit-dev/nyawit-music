@@ -226,57 +226,7 @@
     <string name="youtube_canvas_quality_desc">ക്യാൻവാസ് പശ്ചാത്തലമായി കാണിക്കുന്ന YouTube സംഗീത വീഡിയോകളുടെ മിഴിവ്</string>
     <string name="youtube_video_canvas">YouTube വീഡിയോ ക്യാൻവാസ്</string>
     <string name="play_music_videos">സംഗീത വീഡിയോകൾ പ്ലേ ചെയ്യുക</string>
-    <string name="enable_animated_covers">ആനിമേറ്റഡ് കവറുകൾ പ്രവർത്തനക്ഷമമാക്കുക</string>
-    <string name="enable_animated_covers_desc">ലഭ്യമാകുമ്പോൾ Spotify, Apple Music എന്നിവയിലെ ആനിമേറ്റഡ് കവറുകൾ കാണിക്കുക. കൂടുതൽ സ്റ്റോറേജും മൊബൈൽ ഡാറ്റയും ഉപയോഗിക്കുന്നു.</string>
-    <string name="pause_listen_history">കേട്ടതിന്റെ ചരിത്രം നിർത്തുക</string>
-    <string name="search_history">തിരയൽ ചരിത്രം</string>
-    <string name="pause_search_history">തിരയൽ ചരിത്രം താൽക്കാലികമായി നിർത്തുക</string>
-    <string name="clear_search_history">തിരയൽ ചരിത്രം മായ്‌ക്കുക</string>
-    <string name="hide_from_library_local">ഈ ഉപകരണത്തിൽ മറയ്ക്കുക</string>
-    <string name="hide_explicit">അശ്ലീല ഉള്ളടക്കം മറയ്ക്കുക</string>
-    <string name="action_backup">ബാക്കപ്പ്</string>
-    <string name="action_restore">വീണ്ടെടുക്കൽ</string>
-    <string name="backup_create_success">ബാക്കപ്പ് സൃഷ്‌ടിച്ചു</string>
-    <string name="backup_create_failed">ബാക്കപ്പ് സൃഷ്ടിക്കാൻ കഴിഞ്ഞില്ല</string>
-    <string name="restore_failed">ബാക്കപ്പ് പുനഃസ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല</string>
-    <string name="dismiss">അടയ്ക്കുക</string>
-    <string name="preview">പ്രിവ്യൂ</string>
-    <string name="about">കുറിച്ച്</string>
-    <!-- Discord Settings -->
-    <!-- Integrations Screen -->
-    <!-- Settings Screen -->
-    <string name="settings_content_title">കന്റെന്റ്</string>
-    <!-- Appearance Settings -->
-    <string name="appearance_title">രൂപഭംഗി</string>
-    <string name="appearance_theme">തീം</string>
-    <string name="app_font_system">സിസ്റ്റം സ്ഥിരസ്ഥിതി</string>
-    <string name="appearance_player">മ്യൂസിക് പ്ലെയർ</string>
-    <string name="appearance_misc">പലവക</string>
-    <string name="appearance_default_open_tab">സ്ഥിര ഓപ്പൺ ടാബ്</string>
-    <!-- Player Settings -->
-    <string name="player_settings_title">പ്ലെയറും ഓഡിയോയും</string>
-    <!-- Lyrics Settings -->
-    <string name="lyrics_text_position_left">ഇടത്</string>
-    <string name="lyrics_text_position_center">നടുക്ക്</string>
-    <string name="lyrics_text_position_right">വലത്</string>
-    <!-- Privacy Settings -->
-    <string name="privacy_settings_title">സ്വകാര്യത</string>
-    <string name="sentry_reporting">ക്രാഷ്, പ്രകടന റിപ്പോർട്ടുകൾ</string>
-    <string name="sentry_reporting_desc">ക്രാഷുകൾ, പിശകുകൾ, പ്രകടന ഡാറ്റ, ട്രാക്ക് വിവരങ്ങൾ പോലുള്ള പ്ലേബാക്ക് വിശദാംശങ്ങൾ എന്നിവ Sentry-ലേക്ക് അയയ്ക്കുന്നു. ക്രെഡൻഷ്യലുകൾ നീക്കം ചെയ്യുന്നു.</string>
-    <!-- Settings: Android Auto -->
-    <!-- Settings: Backup & Restore -->
-    <string name="backup_restore_title">ബാക്കപ്പും വീണ്ടെടുക്കലും</string>
-    <string name="import_playlist">പ്ലേലിസ്റ്റ് ഇറക്കുമതി ചെയ്യുക</string>
-    <string name="playlist_name">പ്ലേലിസ്റ്റ് പേര്</string>
-    <!-- Settings: Content Filters -->
-    <!-- Settings: Listen Together -->
-    <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
-    <!-- Settings: Player Style -->
-    <string name="equalizer">ഇക്വലൈസർ</string>
-    <string name="lyrics_timing_unsynced">സമന്വയിപ്പിക്കാത്ത വരികൾ</string>
-    <string name="lyrics_timing_line_synced">വരി അടിസ്ഥാനത്തിൽ സമന്വയിപ്പിച്ച വരികൾ</string>
-    <string name="lyrics_timing_word_synced">വാക്ക് അടിസ്ഥാനത്തിൽ സമന്വയിപ്പിച്ച വരികൾ</string>
-    <!-- Settings: Updates -->
+    <string name="enable_animated_covers">ആനിമേറ്റഡ് കവറുകൾ പ്രവർത്തനക്ഷമമാക്കുക</string>    <string name="hide_from_library_local">ഈ ഉപകരണത്തിൽ മറയ്ക്കുക</string>    <!-- Settings: Updates -->
     <!-- Release date and platform-localized relative age; no translatable text. -->
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
@@ -287,44 +237,21 @@
     <string name="add_to_favorites">പ്രിയപ്പെട്ടവയിലേക്ക് ചേർക്കുക</string>
     <string name="openrouter_auth_instruction">നിങ്ങളുടെ ബ്രൗസറിൽ OpenRouter കാണിക്കുന്ന അംഗീകാര കോഡ് ഒട്ടിക്കുക.</string>
     <string name="openrouter_auth_code">അംഗീകാര കോഡ്</string>
-    <string name="ai_translation_enable">വരികൾ വിവർത്തനം ചെയ്യുക</string>
-    <string name="artist">ആർട്ടിസ്റ്റ്</string>
-    <string name="artist_latest_release">ഏറ്റവും പുതിയ റിലീസ്</string>
-    <string name="error_occurred">ഒരു പിശക് സംഭവിച്ചു</string>
+    <string name="ai_translation_enable">വരികൾ വിവർത്തനം ചെയ്യുക</string>    <string name="error_occurred">ഒരു പിശക് സംഭവിച്ചു</string>
     <string name="remove_from_favorites">പ്രിയപ്പെട്ടവയിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
-    <string name="start_typing_to_search_music">YouTube Music-ൽ തിരയാൻ ടൈപ്പ് ചെയ്യാൻ തുടങ്ങുക</string>
-    <string name="subscribers">വരിക്കാർ</string>
-    <string name="video">വീഡിയോ</string>
+    <string name="start_typing_to_search_music">YouTube Music-ൽ തിരയാൻ ടൈപ്പ് ചെയ്യാൻ തുടങ്ങുക</string>    <string name="video">വീഡിയോ</string>
     <!-- Shared Compose UI -->
     <string name="top_period_all_time">എല്ലാ കാലത്തെയും</string>
     <string name="top_period_past_24_hours">കഴിഞ്ഞ 24 മണിക്കൂർ</string>
     <string name="top_period_past_week">കഴിഞ്ഞ ആഴ്‌ച</string>
     <string name="top_period_past_month">കഴിഞ്ഞ മാസം</string>
-    <string name="top_period_past_year">കഴിഞ്ഞ വർഷം</string>
-    <plurals name="song_count">
-        <item quantity="one">%1$d ഗാനം</item>
-        <item quantity="other">%1$d ഗാനങ്ങൾ</item>
-    </plurals>
-    <string name="liked">ഇഷ്ടപ്പെട്ടത്</string>
-    <!-- Artist about section -->
+    <string name="top_period_past_year">കഴിഞ്ഞ വർഷം</string>    <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">സബ്‌സ്‌ക്രൈബ് ചെയ്യുക</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">വിവർത്തനങ്ങൾ കാണിക്കുക</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">സബ്‌സ്‌ക്രൈബ് ചെയ്യുക</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">ടിവിയിലും സ്പീക്കറുകളിലും കേൾക്കുക</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">മ്യൂസിക് പ്ലെയർ</string>
-    <!-- Listen Together -->
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">സ്ഥിരസ്ഥിതി</string>
-    <!-- Crash Handler -->
+    <string name="cast">ടിവിയിലും സ്പീക്കറുകളിലും കേൾക്കുക</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <!-- Discord Integration Redesign -->
     <!-- Restore confirmation dialog -->
@@ -375,48 +302,8 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">Metrolist ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക</string>
     <string name="onboarding_backup_picker_error">ബാക്കപ്പ് തിരഞ്ഞെടുക്കാനുള്ള വിൻഡോ തുറക്കാനായില്ല: %1$s</string>
-    <string name="onboarding_backup_restore_failed">പുനഃസ്ഥാപിക്കൽ പരാജയപ്പെട്ടു: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">ഡൌൺലോഡ് ആകുന്നു</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">പ്ലേലിസ്റ്റിൽ നിന്ന് നീക്കം ചെയ്യുക</string>
-    <string name="unsubscribe">സബ്‌സ്‌ക്രിപ്‌ഷൻ റദ്ദാക്കുക</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">മികച്ച ഗാനങ്ങൾ</string>
-    <string name="radio">റേഡിയോ</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">കൊണ്ടുവന്ന പ്ലേലിസ്റ്റ്</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">പ്ലേലിസ്റ്റ് ഇറക്കുമതിയുടെ പുരോഗതി</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d കിലോബിറ്റ്/സെക്കൻഡ്</string>
-    <string name="sample_rate_value">%1$d ഹെർട്സ്</string>
-    <string name="import_error_unsupported_playlist_entries">Android-ന് ആക്‌സസ് ചെയ്യാനാകാത്ത ലോക്കൽ ഫയലുകളോ നേരിട്ടുള്ള ലിങ്കുകളോ ഈ പ്ലേലിസ്റ്റിലുണ്ട്. YouTube ലിങ്കുകളുള്ള പ്ലേലിസ്റ്റ് ഇറക്കുമതി ചെയ്യുക, അല്ലെങ്കിൽ ഡെസ്‌ക്‌ടോപ്പിൽ ലോക്കൽ ഫയലുകൾ തിരഞ്ഞെടുക്കുക.</string>
-    <string name="import_error_local_files_require_local_playlist">ലോക്കൽ ഓഡിയോ ഫയലുകൾ ഒരു ലോക്കൽ പ്ലേലിസ്റ്റിലേക്ക് മാത്രമേ ഇറക്കുമതി ചെയ്യാനാകൂ.</string>
-    <string name="import_error_file_read_failed">പ്ലേലിസ്റ്റ് ഫയൽ വായിക്കാനായില്ല. അത് വീണ്ടും തിരഞ്ഞെടുത്ത് ഫയൽ ആക്‌സസ് അനുവദിക്കുക.</string>
-    <string name="canvas_content_order">ക്യാൻവാസ് ഉള്ളടക്ക ക്രമം</string>
+    <string name="onboarding_backup_restore_failed">പുനഃസ്ഥാപിക്കൽ പരാജയപ്പെട്ടു: %1$s</string>    <string name="unsubscribe">സബ്‌സ്‌ക്രിപ്‌ഷൻ റദ്ദാക്കുക</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">പ്ലേലിസ്റ്റ് ഇറക്കുമതിയുടെ പുരോഗതി</string>    <string name="canvas_content_order">ക്യാൻവാസ് ഉള്ളടക്ക ക്രമം</string>
     <string name="canvas_content_order_desc">ഏത് ആനിമേറ്റഡ് ആർട്ട് വർക്ക് ഉറവിടം ആദ്യം ഉപയോഗിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക</string>
     <string name="canvas_source_youtube_music_video">YouTube സംഗീത വീഡിയോ</string>
     <string name="tempo_and_pitch">ടെമ്പോയും പിച്ചും</string>
@@ -563,45 +450,7 @@
     <string name="backup_unsupported_database">ഈ ബാക്കപ്പിലെ ഡാറ്റാബേസ് പതിപ്പിനെ Nyawit Music-ന്റെ ഈ പതിപ്പ് പിന്തുണയ്ക്കുന്നില്ല.</string>
     <string name="backup_too_large">ബാക്കപ്പിന്റെ വലുപ്പമോ അതിലെ ഇനങ്ങളുടെ എണ്ണമോ അനുവദനീയമായ പരിധി കവിയുന്നു.</string>
     <string name="backup_invalid_data">ബാക്കപ്പ് വായിക്കാനോ സാധുത പരിശോധിക്കാനോ കഴിഞ്ഞില്ല. അത് കേടായിരിക്കാം അല്ലെങ്കിൽ പിന്തുണയ്ക്കാത്ത ഡാറ്റ അടങ്ങിയിരിക്കാം.</string>
-    <string name="search_history_removal_failed">അക്കൗണ്ടിന്റെ തിരയൽ ചരിത്രം മായ്ക്കാനായില്ല. ഇന്റർനെറ്റിൽ കണക്റ്റ് ചെയ്തശേഷം വീണ്ടും ശ്രമിക്കുക.</string>
-    <string name="top_period_all_time">എല്ലാ കാലത്തെയും</string>
-    <string name="top_period_past_24_hours">കഴിഞ്ഞ 24 മണിക്കൂർ</string>
-    <string name="top_period_past_week">കഴിഞ്ഞ ആഴ്‌ച</string>
-    <string name="top_period_past_month">കഴിഞ്ഞ മാസം</string>
-    <string name="top_period_past_year">കഴിഞ്ഞ വർഷം</string>
-    <string name="onboarding_welcome_description">ആദ്യമായി കേൾക്കുന്നതിന് മുമ്പ് സ്വകാര്യതയും സിസ്റ്റം അനുമതികളും സജ്ജമാക്കുക.</string>
-    <string name="onboarding_migration_title">നിങ്ങളുടെ v13 ലൈബ്രറി ഇവിടെയുണ്ട്</string>
-    <string name="onboarding_migration_description">ഒരു സ്വതന്ത്ര Nyawit Music ഡാറ്റാബേസ് കണ്ടെത്തി. പ്ലേലിസ്റ്റുകൾ, ചരിത്രം, ഇഷ്ടപ്പെട്ടവ, ലൈബ്രറി ഡാറ്റ എന്നിവ അതേ സ്ഥാനത്ത് മാറ്റുക. മാറ്റം പരാജയപ്പെട്ടാൽ യഥാർത്ഥ ഡാറ്റാബേസ് വീണ്ടെടുക്കാം.</string>
-    <string name="onboarding_migration_complete_title">നിങ്ങളുടെ അക്കൗണ്ട് മാറ്റിയിരിക്കുന്നു</string>
-    <string name="onboarding_migration_complete_description">നിങ്ങളുടെ അക്കൗണ്ട്, പ്ലേലിസ്റ്റുകൾ, ചരിത്രം, ഇഷ്ടപ്പെട്ടവ, ലൈബ്രറി ഡാറ്റ എന്നിവ Nyawit Music-ന്റെ ഈ പതിപ്പിൽ തയ്യാറാണ്.</string>
-    <string name="onboarding_crash_reports_title">Nyawit Music മെച്ചപ്പെടുത്താൻ സഹായിക്കുക</string>
-    <string name="onboarding_crash_reports_description">പ്രശ്നങ്ങൾ കണ്ടെത്താനും പരിഹരിക്കാനും ഞങ്ങളെ സഹായിക്കാൻ Sentry വഴി പരിശോധനാ വിവരങ്ങൾ ഇഷ്ടാനുസരണം പങ്കിടുക. ക്രമീകരണങ്ങളിൽ ഇത് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.</string>
-    <string name="onboarding_notifications_title">അറിയിപ്പുകൾ അനുവദിക്കുക</string>
-    <string name="onboarding_notifications_description">പ്ലേബാക്കിനും ഡൗൺലോഡുകൾക്കുമുള്ള അറിയിപ്പുകൾ പ്രവർത്തനക്ഷമമാക്കുക.</string>
-    <string name="onboarding_begin_setup">സജ്ജീകരണം ആരംഭിക്കുക</string>
-    <string name="onboarding_migrate_library">എന്റെ ലൈബ്രറി മാറ്റുക</string>
-    <string name="onboarding_sentry_opt_in">Sentry റിപ്പോർട്ടിംഗ് നിർബന്ധമല്ല; അതെ തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രമേ പ്രവർത്തനക്ഷമമാകൂ.</string>
-    <string name="onboarding_sentry_diagnostics">ക്രാഷുകൾ, ആപ്പിലെ പിശകുകൾ, പ്ലേബാക്ക് തകരാറുകൾ എന്നിവയുടെ കാരണം കണ്ടെത്താൻ റിപ്പോർട്ടുകൾ സഹായിക്കുന്നു.</string>
-    <string name="onboarding_sentry_private">ലോഗിൻ വിവരങ്ങൾ, ടോക്കണുകൾ, കുക്കികൾ, ഒപ്പിട്ട URL-കൾ എന്നിവ റിപ്പോർട്ടുകളിൽ ഉൾപ്പെടില്ല.</string>
-    <string name="onboarding_privacy_policy">ഞങ്ങളുടെ സ്വകാര്യതാ നയം വായിക്കുക</string>
-    <string name="onboarding_notification_downloads">ഡൗൺലോഡ് പുരോഗതി</string>
-    <string name="onboarding_notification_playback">വിശ്വസനീയമായ പശ്ചാത്തല പ്ലേബാക്ക്</string>
-    <string name="onboarding_step_of">ഘട്ടം %1$d, ആകെ %2$d</string>
-    <string name="onboarding_finish_title">എല്ലാം തയ്യാറായി</string>
-    <string name="onboarding_finish_description">സജ്ജീകരണം പൂർത്തിയായി. കേൾക്കാൻ തുടങ്ങുക, അല്ലെങ്കിൽ ആദ്യം നിങ്ങളുടെ അക്കൗണ്ടും ഡാറ്റയും കൊണ്ടുവരിക.</string>
-    <string name="onboarding_restore_backup">ബാക്കപ്പിൽ നിന്ന് പുനഃസ്ഥാപിക്കുക</string>
-    <string name="onboarding_settings_hint">Nyawit Music ഇഷ്ടാനുസൃതമാക്കാൻ മുകളിൽ വലതുവശത്തെ മെനുവിൽ നിന്ന് ക്രമീകരണങ്ങൾ തുറക്കുക.</string>
-    <string name="onboarding_no_saved_accounts">ലിങ്ക് ചെയ്ത അക്കൗണ്ടുകളൊന്നും കണ്ടെത്തിയില്ല.</string>
-    <string name="onboarding_account_picture">%1$s-ന്റെ പ്രൊഫൈൽ ചിത്രം</string>
-    <string name="onboarding_backup_picker_title">Nyawit Music ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുക</string>
-    <string name="onboarding_backup_picker_error">ബാക്കപ്പ് തിരഞ്ഞെടുക്കാനുള്ള വിൻഡോ തുറക്കാനായില്ല: %1$s</string>
-    <string name="onboarding_backup_restore_failed">പുനഃസ്ഥാപിക്കൽ പരാജയപ്പെട്ടു: %1$s</string>
-    <string name="new_badge">പുതിയത്</string>
-    <string name="start_typing_to_search_music">YouTube Music-ൽ തിരയാൻ ടൈപ്പ് ചെയ്യാൻ തുടങ്ങുക</string>
-    <string name="filter_episodes">എപ്പിസോഡുകൾ</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
-    <string name="metroeq_frequency_value">%1$s ഹെർട്സ്</string>
-    <string name="sponsorblock_podcasts">SponsorBlock (പോഡ്‌കാസ്റ്റുകൾ)</string>
+    <string name="search_history_removal_failed">അക്കൗണ്ടിന്റെ തിരയൽ ചരിത്രം മായ്ക്കാനായില്ല. ഇന്റർനെറ്റിൽ കണക്റ്റ് ചെയ്തശേഷം വീണ്ടും ശ്രമിക്കുക.</string>    <string name="metroeq_q_value">Q: %1$s</string>    <string name="sponsorblock_podcasts">SponsorBlock (പോഡ്‌കാസ്റ്റുകൾ)</string>
     <string name="sponsorblock_podcasts_description">പോഡ്‌കാസ്റ്റ് എപ്പിസോഡുകളിൽ മാത്രം സ്പോൺസർമാർ, സ്വയംപ്രചാരണം, പ്രതികരണ അഭ്യർത്ഥനകൾ എന്നിവ ഒഴിവാക്കുക. (https://sponsor.ajay.app)</string>
     <string name="sponsorblock_skipped">പ്രചാരണ ഭാഗം ഒഴിവാക്കി</string>
     <string name="episode_played">പ്ലേ ചെയ്തത്</string>

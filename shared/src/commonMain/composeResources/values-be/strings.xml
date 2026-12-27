@@ -195,114 +195,13 @@
         <item quantity="few">%1$d песні</item>
         <item quantity="many">%1$d песень</item>
         <item quantity="other">%1$d песень</item>
-    </plurals>
-    <string name="enable_animated_covers_desc">Паказваць аніміраваныя вокладкі са Spotify і Apple Music, калі яны даступныя. Выкарыстоўвае больш памяці і мабільных даных.</string>
-    <string name="animated_cover_resolution">Аніміраваныя вокладкі ў якасці</string>
-    <string name="animated_cover_resolution_desc">Кліпы з адным варыянтам раздзяляльнасці выкарыстоўваюць зыходную раздзяляльнасць</string>
-    <string name="animated_cover_resolution_low">Нізкі (360p)</string>
-    <string name="animated_cover_resolution_medium">Сярэдні (720p)</string>
-    <string name="animated_cover_resolution_high">Высокі (1080p)</string>
-    <string name="animated_cover_resolution_original">Арыгінал</string>
-    <string name="apple_music_artist_images_title">Выявы выканаўцаў Apple Music</string>
-    <string name="apple_music_artist_images_description">Выкарыстоўвайце выявы профілю Apple Music у высокім разрозненні на старонках выканаўцаў</string>
-    <string name="apple_music_artist_videos_title">Відэа профілю выканаўцы Apple Music</string>
-    <string name="apple_music_artist_videos_description">Прайгравайце аніміраваныя відэа профілю Apple Music на старонках выканаўцаў, калі яны даступныя</string>
-    <string name="apple_music_artist_video_quality_title">Якасць відэа профілю выканаўцы</string>
-    <string name="apple_music_artist_video_quality_description">Выберыце максімальную раздзяляльнасць для анімаваных відэа ў профілі выканаўцы</string>
-    <string name="youtube_canvas_quality">Якасць палатна YouTube</string>
-    <string name="youtube_canvas_quality_desc">Раздзяленне музычных відэа YouTube, паказаных як фон палатна</string>
-    <string name="youtube_video_canvas">Відэапалатно YouTube</string>
-    <string name="play_music_videos">Прайграваць музычныя відэа</string>
-    <string name="enable_animated_covers">Уключыць аніміраваныя вокладкі</string>
-    <string name="enable_animated_covers_desc">Паказваць аніміраваныя вокладкі са Spotify і Apple Music, калі яны даступныя. Выкарыстоўвае больш памяці і мабільных даных.</string>
-    <string name="pause_listen_history">Прыпыніць гісторыю праслухоўвання</string>
-    <string name="pause_search_history">Прыпыніць гісторыю пошуку</string>
-    <string name="clear_search_history">Ачысціць гісторыю пошуку</string>
-    <string name="hide_from_library_local">Схаваць лакальна</string>
-    <string name="action_backup">Рэзервовае капіраванне</string>
-    <string name="action_restore">Аднаўленне з рэзервовай копіі</string>
-    <string name="backup_create_success">Рэзервовая копія створана</string>
-    <string name="backup_create_failed">Не ўдалося стварыць рэзервовую копію</string>
-    <string name="restore_failed">Не ўдалося аднавіць рэзервовую копію</string>
-    <string name="about">Аб праграме</string>
-    <!-- Discord Settings -->
-    <!-- Integrations Screen -->
-    <!-- Settings Screen -->
-    <string name="settings_content_title">Змесціва</string>
-    <!-- Appearance Settings -->
-    <string name="appearance_title">Выгляд</string>
-    <string name="app_font_system">Прытрымлівацца сістэмнай</string>
-    <string name="appearance_default_open_tab">Прадвызначаная ўкладка</string>
-    <!-- Player Settings -->
-    <string name="player_settings_title">Прайгравальнік ды аўдыя</string>
-    <!-- Lyrics Settings -->
-    <string name="lyrics_text_position_left">Па левым краі</string>
-    <string name="lyrics_text_position_center">Па цэнтры</string>
-    <string name="lyrics_text_position_right">Па правым краі</string>
-    <!-- Privacy Settings -->
-    <string name="privacy_settings_title">Прыватнасць</string>
-    <string name="sentry_reporting">Справаздачы пра збоі і прадукцыйнасць</string>
-    <string name="sentry_reporting_desc">Адпраўляе ў Sentry збоі, памылкі, даныя пра прадукцыйнасць і звесткі пра прайграванне, напрыклад інфармацыю пра трэк. Выдаляе ўліковыя даныя.</string>
-    <!-- Settings: Android Auto -->
-    <!-- Settings: Backup & Restore -->
-    <string name="backup_restore_title">Рэзервовае капіраванне ды аднаўленне</string>
-    <string name="import_playlist">Імпартаваць плей-ліст</string>
-    <string name="playlist_name">Назва плей-ліста</string>
-    <!-- Settings: Content Filters -->
-    <!-- Settings: Listen Together -->
-    <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
-    <!-- Settings: Player Style -->
-    <string name="equalizer">Эквалайзер</string>
-    <string name="lyrics_timing_unsynced">Несінхранізаваны тэкст</string>
-    <string name="lyrics_timing_line_synced">Тэкст, сінхранізаваны па радках</string>
-    <string name="lyrics_timing_word_synced">Тэкст, сінхранізаваны па словах</string>
-    <!-- Settings: Updates -->
-    <!-- Release date and platform-localized relative age; no translatable text. -->
-    <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
-    <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
-    <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
-    <!-- Crash report -->
-    <!-- Side Menu -->
-    <!-- Android UI strings -->
-    <string name="add_to_favorites">Дадаць у абранае</string>
-    <string name="openrouter_auth_instruction">Устаўце код аўтарызацыі, паказаны OpenRouter у вашым браўзеры.</string>
-    <string name="openrouter_auth_code">Код аўтарызацыі</string>
-    <string name="ai_translation_enable">Перакладаць тэксты песень</string>
-    <string name="artist">Выканаўца</string>
-    <string name="artist_latest_release">Апошні рэліз</string>
-    <string name="error_occurred">Адбылася памылка</string>
-    <string name="remove_from_favorites">Выдаліць з абранага</string>
-    <string name="start_typing_to_search_music">Пачніце ўводзіць тэкст для пошуку ў YouTube Music</string>
-    <string name="subscribers">Падпісчыкі</string>
-    <string name="video">Відэа</string>
-    <!-- Shared Compose UI -->
-    <string name="top_period_all_time">За ўвесь час</string>
-    <string name="top_period_past_24_hours">За апошнія 24 гадзіны</string>
-    <string name="top_period_past_week">За апошні тыдзень</string>
-    <string name="top_period_past_month">За апошні месяц</string>
-    <string name="top_period_past_year">За апошні год</string>
-    <plurals name="song_count">
-        <item quantity="one">%1$d песня</item>
-        <item quantity="few">%1$d песні</item>
-        <item quantity="many">%1$d песень</item>
-        <item quantity="other">%1$d песень</item>
-    </plurals>
-    <!-- Artist about section -->
+    </plurals>    <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">Падпісацца</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">Паказаць пераклады</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">Падпісацца</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">Слухаць на тэлевізары і калонках</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">Музычны прайгравальнік</string>
-    <!-- Listen Together -->
+    <string name="cast">Слухаць на тэлевізары і калонках</string>    <!-- Listen Together -->
     <!-- AI Lyrics Translation -->
     <!-- Crash Handler -->
     <!-- Music Recognition -->
@@ -355,48 +254,11 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">Аднавіць рэзервовую копію Metrolist</string>
     <string name="onboarding_backup_picker_error">Не ўдалося адкрыць выбар рэзервовай копіі: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Не ўдалося аднавіць: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">Спампоўка</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
+    <string name="onboarding_backup_restore_failed">Не ўдалося аднавіць: %1$s</string>    <!-- Desktop: keyboard shortcuts sheet -->
     <!-- Desktop player & lyrics menu -->
     <string name="remove_from_playlist">Выдаліць з плэйліста</string>
-    <string name="unsubscribe">Адпісацца</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">Найлепшыя трэкі</string>
-    <string name="radio">Радыё</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">Імпартаваны плей-ліст</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">Ход імпарту плэй-лістоў</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d кбіт/с</string>
-    <string name="sample_rate_value">%1$d Гц</string>
-    <string name="import_error_unsupported_playlist_entries">Гэты плэйліст змяшчае лакальныя файлы або прамыя спасылкі, да якіх Android не мае доступу. Імпартуйце плэйліст са спасылкамі YouTube або выберыце лакальныя файлы на камп’ютары.</string>
-    <string name="import_error_local_files_require_local_playlist">Лакальныя аўдыяфайлы можна імпартаваць толькі ў лакальны плэйліст.</string>
-    <string name="import_error_file_read_failed">Не ўдалося прачытаць файл плэйліста. Выберыце яго яшчэ раз і дайце доступ да файла.</string>
-    <string name="canvas_content_order">Парадак змесціва Canvas</string>
+    <string name="unsubscribe">Адпісацца</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">Ход імпарту плэй-лістоў</string>    <string name="canvas_content_order">Парадак змесціва Canvas</string>
     <string name="canvas_content_order_desc">Выберыце, якую крыніцу анімаваных выяў правяраць першай</string>
     <string name="canvas_source_youtube_music_video">Музычнае відэа YouTube</string>
     <string name="tempo_and_pitch">Тэмп і вышыня тону</string>
@@ -552,45 +414,7 @@
     <string name="backup_unsupported_database">Гэтая версія Nyawit Music не падтрымлівае версію базы даных у гэтай рэзервовай копіі.</string>
     <string name="backup_too_large">Рэзервовая копія перавышае дапушчальны памер або колькасць запісаў.</string>
     <string name="backup_invalid_data">Не ўдалося прачытаць або праверыць рэзервовую копію. Яна можа быць пашкоджана або змяшчаць даныя, якія не падтрымліваюцца.</string>
-    <string name="search_history_removal_failed">Не ўдалося ачысціць гісторыю пошуку ўліковага запісу. Паўтарыце спробу пасля падключэння да сеткі.</string>
-    <string name="top_period_all_time">За ўвесь час</string>
-    <string name="top_period_past_24_hours">За апошнія 24 гадзіны</string>
-    <string name="top_period_past_week">За апошні тыдзень</string>
-    <string name="top_period_past_month">За апошні месяц</string>
-    <string name="top_period_past_year">За апошні год</string>
-    <string name="onboarding_welcome_description">Наладзьце прыватнасць і сістэмныя дазволы перад першым праслухоўваннем.</string>
-    <string name="onboarding_migration_title">Ваша бібліятэка з v13 тут</string>
-    <string name="onboarding_migration_description">Мы знайшлі асобную базу даных Nyawit Music. Перанясіце плэй-лісты, гісторыю, упадабаныя кампазіцыі і даныя бібліятэкі на месцы. Калі перанос не ўдасца, вы зможаце аднавіць зыходную базу даных.</string>
-    <string name="onboarding_migration_complete_title">Ваш уліковы запіс перанесены</string>
-    <string name="onboarding_migration_complete_description">Ваш уліковы запіс, плэй-лісты, гісторыя, упадабаныя кампазіцыі і даныя бібліятэкі гатовыя ў гэтай версіі Nyawit Music.</string>
-    <string name="onboarding_crash_reports_title">Дапамажыце палепшыць Nyawit Music</string>
-    <string name="onboarding_crash_reports_description">Дасылайце неабавязковыя дыягнастычныя даныя праз Sentry, каб дапамагчы нам знаходзіць і выпраўляць праблемы. Вы можаце змяніць гэта ў любы час у наладах.</string>
-    <string name="onboarding_notifications_title">Дазволіць апавяшчэнні</string>
-    <string name="onboarding_notifications_description">Уключыце апавяшчэнні пра прайграванне і спампоўкі.</string>
-    <string name="onboarding_begin_setup">Пачаць наладжванне</string>
-    <string name="onboarding_migrate_library">Перанесці маю бібліятэку</string>
-    <string name="onboarding_sentry_opt_in">Справаздачы Sentry неабавязковыя і ўключаюцца толькі тады, калі вы выбіраеце «Так».</string>
-    <string name="onboarding_sentry_diagnostics">Справаздачы дапамагаюць нам выяўляць збоі, памылкі праграмы і праблемы прайгравання.</string>
-    <string name="onboarding_sentry_private">Уліковыя даныя, токены, файлы cookie і падпісаныя URL-адрасы не трапляюць у справаздачы.</string>
-    <string name="onboarding_privacy_policy">Прачытаць нашу палітыку прыватнасці</string>
-    <string name="onboarding_notification_downloads">Ход спампоўкі</string>
-    <string name="onboarding_notification_playback">Надзейнае фонавае прайграванне</string>
-    <string name="onboarding_step_of">Крок %1$d з %2$d</string>
-    <string name="onboarding_finish_title">Усё гатова</string>
-    <string name="onboarding_finish_description">Наладжванне завершана. Пачніце слухаць або спачатку перанясіце свой уліковы запіс і даныя.</string>
-    <string name="onboarding_restore_backup">Аднавіць з рэзервовай копіі</string>
-    <string name="onboarding_settings_hint">Адкрыйце налады ў меню справа ўверсе, каб наладзіць Nyawit Music пад сябе.</string>
-    <string name="onboarding_no_saved_accounts">Звязаныя ўліковыя запісы не знойдзены.</string>
-    <string name="onboarding_account_picture">Відарыс профілю %1$s</string>
-    <string name="onboarding_backup_picker_title">Аднавіць рэзервовую копію Nyawit Music</string>
-    <string name="onboarding_backup_picker_error">Не ўдалося адкрыць выбар рэзервовай копіі: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Не ўдалося аднавіць: %1$s</string>
-    <string name="new_badge">Новае</string>
-    <string name="start_typing_to_search_music">Пачніце ўводзіць тэкст для пошуку ў YouTube Music</string>
-    <string name="filter_episodes">Эпізоды</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
-    <string name="metroeq_frequency_value">%1$s Гц</string>
-    <string name="sponsorblock_podcasts">SponsorBlock (падкасты)</string>
+    <string name="search_history_removal_failed">Не ўдалося ачысціць гісторыю пошуку ўліковага запісу. Паўтарыце спробу пасля падключэння да сеткі.</string>    <string name="metroeq_q_value">Q: %1$s</string>    <string name="sponsorblock_podcasts">SponsorBlock (падкасты)</string>
     <string name="sponsorblock_podcasts_description">Прапускаць спонсарскія ўстаўкі, самарэкламу і заклікі да ўзаемадзеяння толькі ў эпізодах падкастаў. (https://sponsor.ajay.app)</string>
     <string name="sponsorblock_skipped">Рэкламны сегмент прапушчаны</string>
     <string name="episode_played">Праслухана</string>

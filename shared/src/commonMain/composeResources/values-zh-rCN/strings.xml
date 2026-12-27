@@ -518,32 +518,11 @@
     <string name="sample_rate_value">%1$d Hz</string>
     <string name="import_error_unsupported_playlist_entries">此播放列表包含 Android 无法访问的本地文件或直接链接。请导入包含 YouTube 链接的播放列表，或在桌面端选择本地文件。</string>
     <string name="import_error_local_files_require_local_playlist">本地音频文件只能导入本地播放列表。</string>
-    <string name="import_error_file_read_failed">无法读取播放列表文件。请重新选择并授予文件访问权限。</string>
-    <string name="lyrics_source_preference">歌词来源偏好</string>
-    <string name="auto_load_more_desc">电台和混合待播列表接近末尾时，自动添加相似歌曲</string>
-    <string name="music_video_quality" tools:ignore="MissingTranslation">音乐视频画质</string>
-    <string name="animated_cover_resolution">动态封面质量</string>
-    <string name="animated_cover_resolution_low">低（360p）</string>
-    <string name="animated_cover_resolution_medium">中（720p）</string>
-    <string name="animated_cover_resolution_high">高（1080p）</string>
-    <string name="animated_cover_resolution_original">原始</string>
-    <string name="enable_animated_covers">启用动态封面</string>
-    <string name="startup_error_title">Nyawit Music 启动错误</string>
+    <string name="import_error_file_read_failed">无法读取播放列表文件。请重新选择并授予文件访问权限。</string>    <string name="startup_error_title">Nyawit Music 启动错误</string>
     <string name="lyrics_show_translations">显示翻译</string>
     <string name="artist_latest_release">最新发行</string>
     <string name="top_tracks">热门曲目</string>
-    <string name="subscribers">订阅者</string>
-    <plurals name="song_count">
-        <item quantity="other">%1$d 首歌曲</item>
-    </plurals>
-    <string name="queue_youtube_history_when_offline">离线时暂存 YouTube 历史记录</string>
-    <string name="settings_show_secret">显示秘密</string>
-    <string name="settings_hide_secret">隐藏秘密</string>
-    <string name="hide_from_library">从库中隐藏</string>
-    <string name="hide_from_library_local">在此设备上隐藏</string>
-    <string name="back">返回</string>
-    <string name="material_you_description">使用生成的 Material 配色方案</string>
-    <string name="android_auto_youtube_playlist">YouTube 播放列表</string>
+    <string name="subscribers">订阅者</string>    <string name="android_auto_youtube_playlist">YouTube 播放列表</string>
     <string name="android_auto_driving_playlists">驾驶播放列表</string>
     <string name="android_auto_song_playback_mode">搜索歌曲播放</string>
     <string name="android_auto_song_playback_mode_desc">选择点击搜索结果中的歌曲时播放的内容</string>
@@ -565,10 +544,7 @@
     <string name="voice_search">语音搜索</string>
     <string name="voice_search_prompt">你想听什么？</string>
     <string name="voice_search_unavailable">此设备不支持语音搜索。</string>
-    <string name="voice_search_setting_desc">使用麦克风按钮进行语音搜索。长按搜索导航项可识别附近正在播放的音乐。</string>
-    <!-- Settings: Backup & Restore -->
-    <string name="backup_restore_title">备份和导入</string>
-    <string name="spotify_sign_in">登录 Spotify</string>
+    <string name="voice_search_setting_desc">使用麦克风按钮进行语音搜索。长按搜索导航项可识别附近正在播放的音乐。</string>    <string name="spotify_sign_in">登录 Spotify</string>
     <string name="spotify_sign_in_again">重新登录</string>
     <string name="spotify_choose_playlists_supporting">选择要导入到 Metrolist 中的播放列表。</string>
     <plurals name="spotify_selected_playlist_count">
@@ -581,11 +557,7 @@
     <plurals name="spotify_playlist_track_count">
         <item quantity="other">%1$d 首</item>
     </plurals>
-    <string name="spotify_login_page_failed">无法加载 Spotify 登录：%1$s</string>
-    <string name="import_playlist">导入播放列表</string>
-    <string name="playlist_url">播放列表 URL 或 ID</string>
-    <string name="playlist_name">播放列表名称</string>
-    <string name="load_playlist">加载播放列表</string>
+    <string name="spotify_login_page_failed">无法加载 Spotify 登录：%1$s</string>    <string name="playlist_url">播放列表 URL 或 ID</string>    <string name="load_playlist">加载播放列表</string>
     <string name="local_playlist">本地</string>
     <string name="or_choose_existing_playlist">或选择现有播放列表</string>
     <plurals name="playlist_import_success">
@@ -708,9 +680,7 @@
     <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
     <!-- Settings: Player Style -->
     <string name="player_thumbnail_style">缩略图</string>
-    <string name="player_background_style">背景</string>
-    <string name="equalizer">均衡器</string>
-    <string name="eq_disabled">已禁用</string>
+    <string name="player_background_style">背景</string>    <string name="eq_disabled">已禁用</string>
     <string name="no_profiles">无均衡器配置文件</string>
     <string name="import_profile">导入配置文件</string>
     <string name="system_equalizer">系统均衡器</string>
@@ -719,11 +689,7 @@
     <string name="wizard_no_models">未找到型号</string>
     <string name="wizard_multiple_variants">有多个变体版本可供选择</string>
     <string name="queue_current_playing">当前曲目、正在播放</string>
-    <string name="queue_current_paused">当前曲目、已暂停</string>
-    <string name="lyrics_timing_unsynced">未同步歌词</string>
-    <string name="lyrics_timing_line_synced">逐行同步歌词</string>
-    <string name="lyrics_timing_word_synced">逐字同步歌词</string>
-    <string name="monochrome_player_controls">单色播放器控制按钮</string>
+    <string name="queue_current_paused">当前曲目、已暂停</string>    <string name="monochrome_player_controls">单色播放器控制按钮</string>
     <string name="monochrome_player_controls_description">在深色模式下使用白色按钮，在浅色模式下使用黑色按钮，而不是主题颜色</string>
     <!-- Settings: Updates -->
     <string name="updates_title">应用更新</string>
@@ -831,10 +797,7 @@
     <string name="album_link">专辑链接</string>
     <string name="album_load_error">加载专辑时出错</string>
     <string name="album_no_songs">此专辑中没有歌曲</string>
-    <string name="already_in_playlist">已存在</string>
-    <string name="artist">艺人</string>
-    <string name="artist_latest_release">最新发行</string>
-    <string name="artist_link">艺人链接</string>
+    <string name="already_in_playlist">已存在</string>    <string name="artist_link">艺人链接</string>
     <string name="artist_refresh">刷新艺人</string>
     <string name="automatic">自动</string>
     <string name="block">屏蔽</string>
@@ -949,11 +912,7 @@
     <string name="move_up">向上移动</string>
     <string name="no_editable_playlists">没有可编辑的播放列表</string>
     <string name="no_matches">没有匹配项</string>
-    <string name="no_newer_metadata">未找到更新的元数据</string>
-    <string name="no_playable_items">未找到可播放的项目</string>
-    <string name="player_not_ready">播放器尚未就绪</string>
-    <string name="no_recognized_songs_yet">尚未识别出歌曲</string>
-    <string name="no_song_selected">未选择歌曲</string>
+    <string name="no_newer_metadata">未找到更新的元数据</string>    <string name="no_song_selected">未选择歌曲</string>
     <string name="nothing_to_show">没有可显示的内容</string>
     <string name="ok">确定</string>
     <string name="page_load_failed_with_error">无法加载页面：%1$s</string>
@@ -1045,9 +1004,7 @@
     <string name="statistics_overview">概览</string>
     <string name="statistics_period_summary">%1$s：%2$s，收听 %3$s。</string>
     <string name="statistics_period_summary_no_time">%1$s：%2$s。</string>
-    <string name="statistics_time">时间</string>
-    <string name="subscribers">订阅者</string>
-    <string name="suggest">建议</string>
+    <string name="statistics_time">时间</string>    <string name="suggest">建议</string>
     <string name="suggested_to_host">已向房主建议</string>
     <string name="suggestions">建议</string>
     <string name="title">标题</string>
@@ -1087,24 +1044,7 @@
     <string name="top_period_past_year">过去一年</string>
     <string name="playlist_lock">锁定</string>
     <string name="playlist_reorder">重新排序</string>
-    <string name="statistics_no_data">无数据</string>
-    <plurals name="hours">
-        <item quantity="other">%1$d 小时</item>
-    </plurals>
-    <plurals name="listen_together_suggest_tracks_to_host">
-        <item quantity="other">向房主建议 %1$d 首曲目。只有房主才能替换房间队列。</item>
-    </plurals>
-    <plurals name="n_track">
-        <item quantity="other">%1$d 首</item>
-    </plurals>
-    <plurals name="song_count">
-        <item quantity="other">%1$d 首歌曲</item>
-    </plurals>
-    <plurals name="stored_remove_selected_title">
-        <item quantity="other">从此设备中移除 %1$d 首歌曲？</item>
-    </plurals>
-    <string name="liked">喜欢</string>
-    <string name="cancel">取消</string>
+    <string name="statistics_no_data">无数据</string>    <string name="cancel">取消</string>
     <!-- Artist about section -->
     <!-- Menu descriptions -->
     <string name="close">关闭</string>
@@ -1147,10 +1087,7 @@
     <string name="pause_music_when_media_is_muted_desc">当设备媒体音量静音时暂停播放。恢复音量后，应用将自动恢复播放。</string>
     <string name="resume_on_bluetooth_connect">蓝牙连接时恢复</string>
     <string name="resume_on_bluetooth_connect_desc">当蓝牙音频设备在播放器运行时连接时，恢复暂停的播放。</string>
-    <string name="keep_screen_on">保持屏幕开启</string>
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">翻译</string>
-    <string name="lyrics_romanize_title">罗马化</string>
+    <string name="keep_screen_on">保持屏幕开启</string>    <string name="lyrics_romanize_title">罗马化</string>
     <!-- Lyrics Offset Settings -->
     <string name="lyrics_offset">歌词偏移</string>
     <!-- Settings home items -->
@@ -1183,9 +1120,7 @@
     <string name="error_title">错误</string>
     <!-- Widget strings -->
     <string name="album_art">专辑封面</string>
-    <string name="play_pause">播放/暂停</string>
-    <string name="widget_music_player">音乐播放器</string>
-    <string name="widget_track_description">%1$s，%2$s</string>
+    <string name="play_pause">播放/暂停</string>    <string name="widget_track_description">%1$s，%2$s</string>
     <string name="widget_play_item">播放 %1$s</string>
     <string name="widget_recognizer_name">音乐识别器</string>
     <string name="widget_recognizer_description">直接从主屏幕识别周围播放的歌曲</string>
@@ -1233,9 +1168,7 @@
     <!-- AI Lyrics Translation -->
     <string name="ai_provider">提供商</string>
     <string name="ai_translation_model">翻译模型</string>
-    <string name="ai_target_language">目标语言</string>
-    <string name="ai_deepl_formality_default">默认</string>
-    <!-- Crash Handler -->
+    <string name="ai_target_language">目标语言</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <string name="continue_action">继续</string>
     <!-- Discord Integration Redesign -->
@@ -1459,9 +1392,7 @@
     <string name="go_forward">前进</string>
     <string name="search_music">搜索音乐</string>
     <string name="clear_search">清除搜索</string>
-    <string name="remove_from_search_history">从搜索记录中移除 %1$s</string>
-    <string name="downloading">正在下载</string>
-    <string name="downloading_count">正在下载（%1$d）</string>
+    <string name="remove_from_search_history">从搜索记录中移除 %1$s</string>    <string name="downloading_count">正在下载（%1$d）</string>
     <string name="queued">已加入队列</string>
     <string name="stop_downloading">停止下载</string>
     <string name="drag_to_reorder_x">拖动以重新排序 %1$s</string>
@@ -1516,9 +1447,7 @@
     <string name="hide_queue">隐藏队列</string>
     <string name="lyrics_menu">歌词菜单</string>
     <string name="media_details">媒体详情</string>
-    <string name="no_provider_results_found">未找到提供商结果</string>
-    <string name="remove_from_playlist">从播放列表中移除</string>
-    <string name="remove_from_saved_podcasts">从已保存的播客中移除</string>
+    <string name="no_provider_results_found">未找到提供商结果</string>    <string name="remove_from_saved_podcasts">从已保存的播客中移除</string>
     <string name="save_podcast">保存播客</string>
     <string name="select_to_cancel">选择以取消</string>
     <string name="show_interval_indicator">间隔指示器</string>
@@ -1570,10 +1499,7 @@
     <string name="listenbrainz_connect_failed">连接失败</string>
     <!-- Desktop: history screen -->
     <!-- Desktop: artist screen -->
-    <string name="monthly_audience_short">每月听众</string>
-    <string name="top_tracks">热门曲目</string>
-    <string name="radio">电台</string>
-    <string name="artist_actions">艺人操作</string>
+    <string name="monthly_audience_short">每月听众</string>    <string name="artist_actions">艺人操作</string>
     <!-- Desktop: library screen -->
     <string name="create_playlist_dialog_title">创建播放列表</string>
     <string name="playlist_create_action">创建</string>
@@ -1682,9 +1608,7 @@
     <string name="error_with_message">错误：%1$s</string>
     <string name="failed_to_load_logs">无法加载日志：%1$s</string>
     <string name="logs_exported_to">日志已导出到：%1$s</string>
-    <string name="failed_to_export_logs">无法导出日志</string>
-    <string name="imported_playlist">已导入播放列表</string>
-    <string name="song_type">歌曲</string>
+    <string name="failed_to_export_logs">无法导出日志</string>    <string name="song_type">歌曲</string>
     <!-- Playlist Imports -->
     <string name="playlist_imports_title">播放列表导入</string>
     <string name="import_provider_spotify_desc">连接您的账号或粘贴 Spotify 链接</string>
@@ -1789,11 +1713,7 @@
     <string name="artist_type">艺人</string>
     <string name="playlist_type">播放列表</string>
     <string name="favorites">收藏</string>
-    <string name="user">用户</string>
-    <string name="import_error_unsupported_playlist_entries">此播放列表包含 Android 无法访问的本地文件或直接链接。请导入包含 YouTube 链接的播放列表，或在桌面端选择本地文件。</string>
-    <string name="import_error_local_files_require_local_playlist">本地音频文件只能导入本地播放列表。</string>
-    <string name="import_error_file_read_failed">无法读取播放列表文件。请重新选择并授予文件访问权限。</string>
-    <string name="device_connect_sync_conflict">请在投放前停止远程播放。</string>
+    <string name="user">用户</string>    <string name="device_connect_sync_conflict">请在投放前停止远程播放。</string>
     <string name="device_connect_sync_stale_queue">队列已更改。请重试。</string>
     <string name="device_connect_sync_too_large">此队列太大，无法同步。</string>
     <string name="device_connect_this_device_label">此设备</string>
@@ -1993,45 +1913,7 @@
     <string name="backup_unsupported_database">此版本的 Nyawit Music 不支持此备份中的数据库版本。</string>
     <string name="backup_too_large">备份超出了支持的大小或条目数量限制。</string>
     <string name="backup_invalid_data">无法读取或验证备份。备份可能已损坏或包含不支持的数据。</string>
-    <string name="search_history_removal_failed">无法清除账号的搜索历史记录。请联网后重试。</string>
-    <string name="top_period_all_time">所有时间</string>
-    <string name="top_period_past_24_hours">过去 24 小时</string>
-    <string name="top_period_past_week">过去一周</string>
-    <string name="top_period_past_month">过去一个月</string>
-    <string name="top_period_past_year">过去一年</string>
-    <string name="onboarding_welcome_description">首次收听前，请设置隐私和系统权限。</string>
-    <string name="onboarding_migration_title">已找到您的 v13 媒体库</string>
-    <string name="onboarding_migration_description">我们找到了独立版 Nyawit Music 的数据库。您可以就地迁移播放列表、历史记录、喜欢的内容和媒体库数据。如果迁移失败，您可以恢复原始数据库。</string>
-    <string name="onboarding_migration_complete_title">您的账号已迁移</string>
-    <string name="onboarding_migration_complete_description">您的账号、播放列表、历史记录、喜欢的内容和媒体库数据已在此版本的 Nyawit Music 中准备就绪。</string>
-    <string name="onboarding_crash_reports_title">帮助改进 Nyawit Music</string>
-    <string name="onboarding_crash_reports_description">您可以选择通过 Sentry 分享诊断信息，帮助我们发现并修复问题。您随时都可以在设置中更改此选项。</string>
-    <string name="onboarding_notifications_title">允许通知</string>
-    <string name="onboarding_notifications_description">启用播放和下载提醒。</string>
-    <string name="onboarding_begin_setup">开始设置</string>
-    <string name="onboarding_migrate_library">迁移我的媒体库</string>
-    <string name="onboarding_sentry_opt_in">Sentry 报告是可选的，仅在您选择“是”时才会开启。</string>
-    <string name="onboarding_sentry_diagnostics">报告可帮助我们诊断崩溃、应用错误和播放故障。</string>
-    <string name="onboarding_sentry_private">报告中不会包含凭据、令牌、Cookie 和签名 URL。</string>
-    <string name="onboarding_privacy_policy">阅读我们的隐私政策</string>
-    <string name="onboarding_notification_downloads">下载进度</string>
-    <string name="onboarding_notification_playback">可靠的后台播放</string>
-    <string name="onboarding_step_of">第 %1$d 步，共 %2$d 步</string>
-    <string name="onboarding_finish_title">一切就绪</string>
-    <string name="onboarding_finish_description">设置已完成。开始收听，或先导入您的账号和数据。</string>
-    <string name="onboarding_restore_backup">从备份恢复</string>
-    <string name="onboarding_settings_hint">从右上角菜单打开设置，即可自定义 Nyawit Music。</string>
-    <string name="onboarding_no_saved_accounts">未找到已关联的账号。</string>
-    <string name="onboarding_account_picture">%1$s 的头像</string>
-    <string name="onboarding_backup_picker_title">恢复 Nyawit Music 备份</string>
-    <string name="onboarding_backup_picker_error">无法打开备份选择器：%1$s</string>
-    <string name="onboarding_backup_restore_failed">恢复失败：%1$s</string>
-    <string name="new_badge">新</string>
-    <string name="start_typing_to_search_music">开始输入以搜索 YouTube Music</string>
-    <string name="filter_episodes">分集</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
-    <string name="metroeq_frequency_value">%1$s Hz</string>
-    <string name="sponsorblock_podcasts">SponsorBlock（播客）</string>
+    <string name="search_history_removal_failed">无法清除账号的搜索历史记录。请联网后重试。</string>    <string name="metroeq_q_value">Q: %1$s</string>    <string name="sponsorblock_podcasts">SponsorBlock（播客）</string>
     <string name="sponsorblock_podcasts_description">仅在播客分集中跳过赞助、自我推广和互动请求片段。 (https://sponsor.ajay.app)</string>
     <string name="sponsorblock_skipped">已跳过推广片段</string>
     <string name="episode_played">已播放</string>

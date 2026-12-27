@@ -87,13 +87,9 @@
     <string name="add_to_favorites">پسندیدہ میں شامل کریں</string>
     <string name="openrouter_auth_instruction">اپنے براؤزر میں OpenRouter کا دکھایا ہوا اجازت نامے کا کوڈ چسپاں کریں۔</string>
     <string name="openrouter_auth_code">اجازت نامے کا کوڈ</string>
-    <string name="ai_translation_enable">گیت کے بول ترجمہ کریں</string>
-    <string name="artist_latest_release">تازہ ترین ریلیز</string>
-    <string name="error_occurred">ایک خرابی پیش آئی</string>
+    <string name="ai_translation_enable">گیت کے بول ترجمہ کریں</string>    <string name="error_occurred">ایک خرابی پیش آئی</string>
     <string name="remove_from_favorites">پسندیدہ سے ہٹائیں</string>
-    <string name="start_typing_to_search_music">YouTube Music پر تلاش کرنے کے لیے ٹائپ کرنا شروع کریں</string>
-    <string name="subscribers">سبسکرائبرز</string>
-    <string name="video">ویڈیو</string>
+    <string name="start_typing_to_search_music">YouTube Music پر تلاش کرنے کے لیے ٹائپ کرنا شروع کریں</string>    <string name="video">ویڈیو</string>
     <!-- Shared Compose UI -->
     <string name="top_period_all_time">اب تک</string>
     <string name="top_period_past_24_hours">گزشتہ 24 گھنٹے</string>
@@ -106,12 +102,7 @@
     </plurals>
     <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">سبسکرائب کریں</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">ترجمے دکھائیں</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">سبسکرائب کریں</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
@@ -178,16 +169,7 @@
     <!-- Desktop: keyboard shortcuts sheet -->
     <!-- Desktop player & lyrics menu -->
     <string name="remove_from_playlist">پلے لسٹ سے ہٹائیں</string>
-    <string name="unsubscribe">سبسکرپشن منسوخ کریں</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">مقبول ترین ٹریکس</string>
-    <!-- Desktop: library screen -->
+    <string name="unsubscribe">سبسکرپشن منسوخ کریں</string>    <!-- Desktop: library screen -->
     <!-- Desktop: local playlist screens -->
     <!-- Desktop: podcast screen -->
     <!-- Desktop: overlay scaffold -->
@@ -200,16 +182,7 @@
     <!-- Playback errors -->
     <!-- Desktop state / cache / update / sidebar / logs -->
     <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">پلے لسٹ کی درآمد کی پیش رفت</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d کلو بٹ/سیکنڈ</string>
-    <string name="sample_rate_value">%1$d ہرٹز</string>
-    <string name="import_error_unsupported_playlist_entries">اس پلے لسٹ میں مقامی فائلیں یا براہ راست روابط ہیں جن تک Android رسائی حاصل نہیں کر سکتا۔ YouTube روابط والی پلے لسٹ درآمد کریں، یا ڈیسک ٹاپ پر مقامی فائلیں منتخب کریں۔</string>
-    <string name="import_error_local_files_require_local_playlist">مقامی آڈیو فائلیں صرف مقامی پلے لسٹ میں درآمد کی جا سکتی ہیں۔</string>
-    <string name="import_error_file_read_failed">پلے لسٹ فائل پڑھی نہیں جا سکی۔ اسے دوبارہ منتخب کریں اور فائل تک رسائی کی اجازت دیں۔</string>
-    <string name="canvas_content_order">کینوس کے مواد کا آرڈر</string>
+    <string name="import_notification_progress_channel_name">پلے لسٹ کی درآمد کی پیش رفت</string>    <string name="canvas_content_order">کینوس کے مواد کا آرڈر</string>
     <string name="canvas_content_order_desc">منتخب کریں کہ کون سا اینیمیٹڈ آرٹ ورک ماخذ پہلے آزمایا جاتا ہے۔</string>
     <string name="canvas_source_youtube_music_video">یوٹیوب میوزک ویڈیو</string>
     <string name="tempo_and_pitch">رفتار اور آواز کی اونچائی</string>
@@ -356,45 +329,7 @@
     <string name="backup_unsupported_database">Nyawit Music کا یہ ورژن اس بیک اپ کے ڈیٹابیس ورژن کو سپورٹ نہیں کرتا۔</string>
     <string name="backup_too_large">بیک اپ کا سائز یا اس میں اندراجات کی تعداد مقررہ حد سے زیادہ ہے۔</string>
     <string name="backup_invalid_data">بیک اپ پڑھا یا تصدیق نہیں کیا جا سکا۔ یہ خراب ہو سکتا ہے یا اس میں ایسا ڈیٹا ہو سکتا ہے جسے ایپ سپورٹ نہیں کرتی۔</string>
-    <string name="search_history_removal_failed">اکاؤنٹ کی تلاش کی سرگزشت صاف نہیں ہو سکی۔ انٹرنیٹ سے جڑ کر دوبارہ کوشش کریں۔</string>
-    <string name="top_period_all_time">اب تک</string>
-    <string name="top_period_past_24_hours">گزشتہ 24 گھنٹے</string>
-    <string name="top_period_past_week">گزشتہ ہفتہ</string>
-    <string name="top_period_past_month">گزشتہ مہینہ</string>
-    <string name="top_period_past_year">گزشتہ سال</string>
-    <string name="onboarding_welcome_description">پہلی بار سننے سے پہلے رازداری اور سسٹم کی اجازتیں ترتیب دیں۔</string>
-    <string name="onboarding_migration_title">آپ کی v13 لائبریری یہاں ہے</string>
-    <string name="onboarding_migration_description">ہمیں Nyawit Music کا ایک الگ ڈیٹابیس ملا ہے۔ پلے لسٹس، سرگزشت، پسند کردہ گانے اور لائبریری کا ڈیٹا اسی جگہ منتقل کریں۔ منتقلی ناکام ہونے پر آپ اصل ڈیٹابیس بحال کر سکتے ہیں۔</string>
-    <string name="onboarding_migration_complete_title">آپ کا اکاؤنٹ منتقل ہو گیا</string>
-    <string name="onboarding_migration_complete_description">آپ کا اکاؤنٹ، پلے لسٹس، سرگزشت، پسند کردہ گانے اور لائبریری کا ڈیٹا Nyawit Music کے اس ورژن میں تیار ہیں۔</string>
-    <string name="onboarding_crash_reports_title">Nyawit Music کو بہتر بنانے میں مدد کریں</string>
-    <string name="onboarding_crash_reports_description">مسائل تلاش کرنے اور حل کرنے میں ہماری مدد کے لیے Sentry کے ذریعے اختیاری تشخیصی معلومات شیئر کریں۔ آپ اسے کسی بھی وقت ترتیبات میں تبدیل کر سکتے ہیں۔</string>
-    <string name="onboarding_notifications_title">اطلاعات کی اجازت دیں</string>
-    <string name="onboarding_notifications_description">پلے بیک اور ڈاؤن لوڈز کے لیے اطلاعات فعال کریں۔</string>
-    <string name="onboarding_begin_setup">سیٹ اپ شروع کریں</string>
-    <string name="onboarding_migrate_library">میری لائبریری منتقل کریں</string>
-    <string name="onboarding_sentry_opt_in">Sentry رپورٹنگ اختیاری ہے اور صرف ہاں منتخب کرنے پر فعال ہوتی ہے۔</string>
-    <string name="onboarding_sentry_diagnostics">رپورٹس کریشز، ایپ کی خرابیوں اور پلے بیک کی ناکامیوں کی تشخیص میں ہماری مدد کرتی ہیں۔</string>
-    <string name="onboarding_sentry_private">لاگ ان کی معلومات، ٹوکنز، کوکیز اور دستخط شدہ URLs رپورٹس میں شامل نہیں کیے جاتے۔</string>
-    <string name="onboarding_privacy_policy">ہماری رازداری کی پالیسی پڑھیں</string>
-    <string name="onboarding_notification_downloads">ڈاؤن لوڈ کی پیش رفت</string>
-    <string name="onboarding_notification_playback">قابل اعتماد پس منظر پلے بیک</string>
-    <string name="onboarding_step_of">مرحلہ %1$d، کل %2$d</string>
-    <string name="onboarding_finish_title">سب تیار ہے</string>
-    <string name="onboarding_finish_description">سیٹ اپ مکمل ہو گیا۔ سننا شروع کریں یا پہلے اپنا اکاؤنٹ اور ڈیٹا لے آئیں۔</string>
-    <string name="onboarding_restore_backup">بیک اپ سے بحال کریں</string>
-    <string name="onboarding_settings_hint">Nyawit Music کو اپنی مرضی کے مطابق بنانے کے لیے اوپر دائیں جانب مینو سے ترتیبات کھولیں۔</string>
-    <string name="onboarding_no_saved_accounts">کوئی منسلک اکاؤنٹ نہیں ملا۔</string>
-    <string name="onboarding_account_picture">%1$s کی پروفائل تصویر</string>
-    <string name="onboarding_backup_picker_title">Nyawit Music کا بیک اپ بحال کریں</string>
-    <string name="onboarding_backup_picker_error">بیک اپ منتخب کرنے کی ونڈو نہیں کھل سکی: %1$s</string>
-    <string name="onboarding_backup_restore_failed">بحالی ناکام ہو گئی: %1$s</string>
-    <string name="new_badge">نیا</string>
-    <string name="start_typing_to_search_music">YouTube Music پر تلاش کرنے کے لیے ٹائپ کرنا شروع کریں</string>
-    <string name="filter_episodes">اقساط</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
-    <string name="metroeq_frequency_value">%1$s ہرٹز</string>
-    <string name="sponsorblock_podcasts">SponsorBlock (پوڈکاسٹ)</string>
+    <string name="search_history_removal_failed">اکاؤنٹ کی تلاش کی سرگزشت صاف نہیں ہو سکی۔ انٹرنیٹ سے جڑ کر دوبارہ کوشش کریں۔</string>    <string name="metroeq_q_value">Q: %1$s</string>    <string name="sponsorblock_podcasts">SponsorBlock (پوڈکاسٹ)</string>
     <string name="sponsorblock_podcasts_description">صرف پوڈکاسٹ اقساط میں اسپانسرز، ذاتی تشہیر اور ردعمل کی درخواستیں چھوڑیں۔ (https://sponsor.ajay.app)</string>
     <string name="sponsorblock_skipped">تشہیری حصہ چھوڑ دیا گیا</string>
     <string name="episode_played">چلایا گیا</string>

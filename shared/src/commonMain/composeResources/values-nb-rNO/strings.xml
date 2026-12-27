@@ -216,57 +216,7 @@
     <string name="youtube_canvas_quality_desc">Oppløsning for YouTube-musikkvideoer vist som lerretsbakgrunner</string>
     <string name="youtube_video_canvas">YouTube-videolerret</string>
     <string name="play_music_videos">Spill av musikkvideoer</string>
-    <string name="enable_animated_covers">Aktiver animerte omslag</string>
-    <string name="enable_animated_covers_desc">Vis animerte omslag fra Spotify og Apple Music når de er tilgjengelige. Bruker mer lagringsplass og mobildata.</string>
-    <string name="pause_listen_history">Ikke lagre lyttehistorikk</string>
-    <string name="search_history">Søkehistorikk</string>
-    <string name="pause_search_history">Ikke lagre søkehistorikk</string>
-    <string name="clear_search_history">Fjern søkehistorikk</string>
-    <string name="hide_from_library_local">Skjul lokalt</string>
-    <string name="hide_explicit">Skjul eksplisitt innhold</string>
-    <string name="action_backup">Sikkerhetskopier</string>
-    <string name="action_restore">Gjenopprett</string>
-    <string name="backup_create_success">Sikkerhetskopi opprettet</string>
-    <string name="backup_create_failed">Kunne ikke opprette sikkerhetskopi</string>
-    <string name="restore_failed">Kunne ikke utføre gjenoppretting</string>
-    <string name="dismiss">Avvis</string>
-    <string name="preview">Forhåndsvisning</string>
-    <string name="about">Om</string>
-    <!-- Discord Settings -->
-    <!-- Integrations Screen -->
-    <!-- Settings Screen -->
-    <string name="settings_content_title">Innhold</string>
-    <!-- Appearance Settings -->
-    <string name="appearance_title">Utseende</string>
-    <string name="appearance_theme">Drakt</string>
-    <string name="app_font_system">Systemforvalg</string>
-    <string name="appearance_player">Spiller</string>
-    <string name="appearance_misc">Ymse</string>
-    <string name="appearance_default_open_tab">Forvalgsfane</string>
-    <!-- Player Settings -->
-    <string name="player_settings_title">Spiller og lyd</string>
-    <!-- Lyrics Settings -->
-    <string name="lyrics_text_position_left">Venstre</string>
-    <string name="lyrics_text_position_center">Senter</string>
-    <string name="lyrics_text_position_right">Høyre</string>
-    <!-- Privacy Settings -->
-    <string name="privacy_settings_title">Personvern</string>
-    <string name="sentry_reporting">Krasj- og ytelsesrapporter</string>
-    <string name="sentry_reporting_desc">Sender krasj, feil, ytelsesdata og avspillingsdetaljer som sporinformasjon til Sentry. Fjerner påloggingsinformasjon.</string>
-    <!-- Settings: Android Auto -->
-    <!-- Settings: Backup & Restore -->
-    <string name="backup_restore_title">Sikkerhetskopiering og gjenoppretting</string>
-    <string name="import_playlist">Importer spilleliste</string>
-    <string name="playlist_name">Spillelistenavn</string>
-    <!-- Settings: Content Filters -->
-    <!-- Settings: Listen Together -->
-    <!-- Verb for the tab that starts a room. listen_together_host names the host role. -->
-    <!-- Settings: Player Style -->
-    <string name="equalizer">Tonekontroll</string>
-    <string name="lyrics_timing_unsynced">Usynkronisert sangtekst</string>
-    <string name="lyrics_timing_line_synced">Linjesynkronisert sangtekst</string>
-    <string name="lyrics_timing_word_synced">Ordsynkronisert sangtekst</string>
-    <!-- Settings: Updates -->
+    <string name="enable_animated_covers">Aktiver animerte omslag</string>    <string name="hide_from_library_local">Skjul lokalt</string>    <!-- Settings: Updates -->
     <!-- Release date and platform-localized relative age; no translatable text. -->
     <!-- Device Connect (LAN P2P, Spotify Connect-like) -->
     <!-- Retained for translation catalog compatibility; no longer referenced by Device Connect. -->
@@ -277,42 +227,20 @@
     <string name="add_to_favorites">Legg til i favoritter</string>
     <string name="openrouter_auth_instruction">Lim inn autorisasjonskoden som OpenRouter viser i nettleseren.</string>
     <string name="openrouter_auth_code">Autorisasjonskode</string>
-    <string name="ai_translation_enable">Oversett sangtekster</string>
-    <string name="artist_latest_release">Nyeste utgivelse</string>
-    <string name="error_occurred">Det oppstod en feil</string>
+    <string name="ai_translation_enable">Oversett sangtekster</string>    <string name="error_occurred">Det oppstod en feil</string>
     <string name="remove_from_favorites">Fjern fra favoritter</string>
-    <string name="start_typing_to_search_music">Begynn å skrive for å søke på YouTube Music</string>
-    <string name="subscribers">Abonnenter</string>
-    <!-- Shared Compose UI -->
+    <string name="start_typing_to_search_music">Begynn å skrive for å søke på YouTube Music</string>    <!-- Shared Compose UI -->
     <string name="top_period_all_time">Hele perioden</string>
     <string name="top_period_past_24_hours">Siste 24 timer</string>
     <string name="top_period_past_week">Siste uke</string>
     <string name="top_period_past_month">Siste måned</string>
-    <string name="top_period_past_year">Siste år</string>
-    <plurals name="song_count">
-        <item quantity="one">%1$d sang</item>
-        <item quantity="other">%1$d sanger</item>
-    </plurals>
-    <string name="liked">Likte</string>
-    <!-- Artist about section -->
+    <string name="top_period_past_year">Siste år</string>    <!-- Artist about section -->
     <!-- Menu descriptions -->
-    <string name="subscribe">Abonner</string>
-    <!-- Sleep timer -->
-    <!-- Player Settings -->
-    <!-- Romanization Settings -->
-    <string name="lyrics_show_translations">Vis oversettelser</string>
-    <!-- Lyrics Offset Settings -->
+    <string name="subscribe">Abonner</string>    <!-- Lyrics Offset Settings -->
     <!-- Settings home items -->
     <!-- Updater -->
     <!-- Casting -->
-    <string name="cast">Spill av på TV og høyttalere</string>
-    <!-- Lyrics Animation Styles -->
-    <!-- Widget strings -->
-    <string name="widget_music_player">Musikkspiller</string>
-    <!-- Listen Together -->
-    <!-- AI Lyrics Translation -->
-    <string name="ai_deepl_formality_default">Forvalg</string>
-    <!-- Crash Handler -->
+    <string name="cast">Spill av på TV og høyttalere</string>    <!-- Crash Handler -->
     <!-- Music Recognition -->
     <!-- Discord Integration Redesign -->
     <!-- Restore confirmation dialog -->
@@ -363,46 +291,8 @@
     <!-- Desktop: onboarding -->
     <string name="onboarding_backup_picker_title">Gjenopprett Metrolist-sikkerhetskopi</string>
     <string name="onboarding_backup_picker_error">Kunne ikke åpne velgeren for sikkerhetskopier: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Gjenoppretting mislyktes: %1$s</string>
-    <!-- Desktop: misc -->
-    <!-- Desktop: ui/components internationalization -->
-    <!-- Product name used for the compact desktop navigation destination. -->
-    <string name="downloading">Laster ned</string>
-    <!-- Desktop: keyboard shortcuts sheet -->
-    <!-- Desktop player & lyrics menu -->
-    <string name="remove_from_playlist">Fjern fra spilleliste</string>
-    <string name="unsubscribe">Avslutt abonnement</string>
-    <!-- Desktop media details dialog -->
-    <!-- Desktop queue / context menu descriptions -->
-    <!-- Desktop: misc additions for i18n -->
-    <!-- Desktop: Listen Together settings -->
-    <!-- Desktop: integrations overlay -->
-    <!-- Desktop: history screen -->
-    <!-- Desktop: artist screen -->
-    <string name="top_tracks">Mest populære spor</string>
-    <!-- Desktop: library screen -->
-    <!-- Desktop: local playlist screens -->
-    <!-- Desktop: podcast screen -->
-    <!-- Desktop: overlay scaffold -->
-    <!-- Desktop: tray menu / system (limited: requires @Composable) -->
-    <!-- Desktop: Discord login -->
-    <!-- Desktop: YouTube login -->
-    <!-- Desktop: Listen Together -->
-    <!-- Desktop: Storage settings -->
-    <!-- Shared UI components -->
-    <!-- Playback errors -->
-    <!-- Desktop state / cache / update / sidebar / logs -->
-    <string name="imported_playlist">Spilleliste importert</string>
-    <!-- Playlist Imports -->
-    <string name="import_notification_progress_channel_name">Fremdrift for spillelisteimport</string>
-    <!-- Player control button labels -->
-    <!-- Video stats for nerds labels -->
-    <!-- Album / item type fallbacks -->
-    <string name="bitrate_value">%1$d kbit/s</string>
-    <string name="import_error_unsupported_playlist_entries">Denne spillelisten inneholder lokale filer eller direktekoblinger som Android ikke har tilgang til. Importer en spilleliste med YouTube-koblinger, eller velg de lokale filene på en datamaskin.</string>
-    <string name="import_error_local_files_require_local_playlist">Lokale lydfiler kan bare importeres til en lokal spilleliste.</string>
-    <string name="import_error_file_read_failed">Kunne ikke lese spillelistefilen. Velg den på nytt og gi tilgang til filen.</string>
-    <string name="canvas_content_order">Innholdsrekkefølge på lerret</string>
+    <string name="onboarding_backup_restore_failed">Gjenoppretting mislyktes: %1$s</string>    <string name="unsubscribe">Avslutt abonnement</string>    <!-- Playlist Imports -->
+    <string name="import_notification_progress_channel_name">Fremdrift for spillelisteimport</string>    <string name="canvas_content_order">Innholdsrekkefølge på lerret</string>
     <string name="canvas_content_order_desc">Velg hvilken kilde til animerte bilder som skal prøves først.</string>
     <string name="canvas_source_youtube_music_video">YouTube-musikkvideo</string>
     <string name="tempo_and_pitch">Tempo og tonehøyde</string>
@@ -545,43 +435,7 @@
     <string name="backup_unsupported_database">Databaseversjonen i denne sikkerhetskopien støttes ikke av denne versjonen av Nyawit Music.</string>
     <string name="backup_too_large">Sikkerhetskopien overskrider en støttet grense for størrelse eller antall oppføringer.</string>
     <string name="backup_invalid_data">Sikkerhetskopien kunne ikke leses eller valideres. Den kan være skadet eller inneholde data som ikke støttes.</string>
-    <string name="search_history_removal_failed">Kunne ikke tømme kontoens søkehistorikk. Prøv igjen når du er tilkoblet.</string>
-    <string name="top_period_all_time">Hele perioden</string>
-    <string name="top_period_past_24_hours">Siste 24 timer</string>
-    <string name="top_period_past_week">Siste uke</string>
-    <string name="top_period_past_month">Siste måned</string>
-    <string name="top_period_past_year">Siste år</string>
-    <string name="onboarding_welcome_description">Sett opp personvern og systemtillatelser før du lytter for første gang.</string>
-    <string name="onboarding_migration_title">Biblioteket ditt fra v13 er her</string>
-    <string name="onboarding_migration_description">Vi fant en frittstående Nyawit Music-database. Overfør spillelister, lyttehistorikk, likte sanger og biblioteksdata på stedet. Du kan gjenopprette den opprinnelige databasen hvis overføringen mislykkes.</string>
-    <string name="onboarding_migration_complete_title">Kontoen din er overført</string>
-    <string name="onboarding_migration_complete_description">Kontoen, spillelistene, lyttehistorikken, likte sanger og biblioteksdataene dine er klare i denne versjonen av Nyawit Music.</string>
-    <string name="onboarding_crash_reports_title">Hjelp oss å forbedre Nyawit Music</string>
-    <string name="onboarding_crash_reports_description">Del valgfrie diagnosedata via Sentry for å hjelpe oss med å finne og løse problemer. Du kan endre dette når som helst i Innstillinger.</string>
-    <string name="onboarding_notifications_title">Tillat varsler</string>
-    <string name="onboarding_notifications_description">Aktiver varsler for avspilling og nedlastinger.</string>
-    <string name="onboarding_begin_setup">Start oppsettet</string>
-    <string name="onboarding_migrate_library">Overfør biblioteket mitt</string>
-    <string name="onboarding_sentry_opt_in">Sentry-rapportering er valgfritt og slås bare på når du velger Ja.</string>
-    <string name="onboarding_sentry_diagnostics">Rapportene hjelper oss med å diagnostisere krasj, appfeil og avspillingsfeil.</string>
-    <string name="onboarding_sentry_private">Påloggingsinformasjon, tokener, informasjonskapsler og signerte nettadresser utelates fra rapportene.</string>
-    <string name="onboarding_privacy_policy">Les personvernerklæringen vår</string>
-    <string name="onboarding_notification_downloads">Nedlastingsfremdrift</string>
-    <string name="onboarding_notification_playback">Pålitelig avspilling i bakgrunnen</string>
-    <string name="onboarding_step_of">Trinn %1$d av %2$d</string>
-    <string name="onboarding_finish_title">Alt er klart</string>
-    <string name="onboarding_finish_description">Oppsettet er fullført. Begynn å lytte, eller overfør kontoen og dataene dine først.</string>
-    <string name="onboarding_restore_backup">Gjenopprett fra sikkerhetskopi</string>
-    <string name="onboarding_settings_hint">Åpne Innstillinger fra menyen øverst til høyre for å tilpasse Nyawit Music.</string>
-    <string name="onboarding_no_saved_accounts">Fant ingen tilknyttede kontoer.</string>
-    <string name="onboarding_account_picture">Profilbildet til %1$s</string>
-    <string name="onboarding_backup_picker_title">Gjenopprett Nyawit Music-sikkerhetskopi</string>
-    <string name="onboarding_backup_picker_error">Kunne ikke åpne velgeren for sikkerhetskopier: %1$s</string>
-    <string name="onboarding_backup_restore_failed">Gjenoppretting mislyktes: %1$s</string>
-    <string name="new_badge">Ny</string>
-    <string name="start_typing_to_search_music">Begynn å skrive for å søke på YouTube Music</string>
-    <string name="filter_episodes">Episoder</string>
-    <string name="metroeq_q_value">Q: %1$s</string>
+    <string name="search_history_removal_failed">Kunne ikke tømme kontoens søkehistorikk. Prøv igjen når du er tilkoblet.</string>    <string name="metroeq_q_value">Q: %1$s</string>
     <string name="metroeq_frequency_value">%1$s Hz</string>
     <string name="sponsorblock_podcasts">SponsorBlock (podkaster)</string>
     <string name="sponsorblock_podcasts_description">Hopp over sponsorer, egenreklame og oppfordringer til samhandling bare i podkastepisoder. (https://sponsor.ajay.app)</string>
