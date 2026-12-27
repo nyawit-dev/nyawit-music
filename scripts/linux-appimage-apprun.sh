@@ -21,9 +21,13 @@ install_desktop_entry() {
         /*) data_home="$XDG_DATA_HOME" ;;
         *) data_home="$HOME/.local/share" ;;
     esac
-    for source in "$APPDIR"/*.desktop; do break; done
+    # Prefer the stable desktop file; fall back to the first entry in the AppDir.
+    source=""
+    for candidate in "$APPDIR/com.metrolist.desktop.desktop" "$APPDIR"/*.desktop; do
+        if [ -f "$candidate" ]; then source="$candidate"; break; fi
+    done
     app_id="$(basename "$source" .desktop)"
-    target="$data_home/applications/$app_id.desktop"
+    target="$data_home/applications/NyawitMusic.desktop"
     # AppImages up to 14.2.0 named the entry Metrolist.desktop in both channels, and packages still may.
     legacy="$data_home/applications/Metrolist.desktop"
     old_ifs="$IFS"
@@ -68,8 +72,11 @@ install_desktop_entry() {
         rm -f "$entry"
         return 1
     fi
-    # Remove the legacy Metrolist entry when it was installed by an AppImage; user entries stay alone.
-    if is_own_entry "$legacy"; then
+    # Remove the legacy entry when the AppImage is stable, or when it starts the same launcher; nightly stays.
+    if is_own_entry "$legacy" && {
+            [ "$app_id" = com.metrolist.desktop ] || [ "$app_id" = NyawitMusic ] ||
+            grep -qxF "Exec=env \"$launcher\" %u" "$legacy"
+        }; then
         rm -f "$legacy"
     fi
 }
