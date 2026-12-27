@@ -155,6 +155,8 @@ import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 
+internal val LocalCompactPlayerLyrics = staticCompositionLocalOf { false }
+
 private const val LYRICS_ANCHOR_RATIO = 0.45f
 private const val MAX_PRE_CENTER_STAGGER_LINES = 4
 private const val LYRICS_TEXT_MEASURER_CACHE_SIZE = 384
