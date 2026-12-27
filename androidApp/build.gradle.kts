@@ -549,21 +549,28 @@ androidComponents {
         variant.sources.manifests.addGeneratedManifestFile(generateLauncherAliases, GenerateLauncherAliasesTask::manifest)
         variant.instrumentation.transformClassesWith(NavDisplayZIndexFallback::class.java, InstrumentationScope.ALL) {}
         variant.instrumentation.setAsmFramesComputationMode(FramesComputationMode.COMPUTE_FRAMES_FOR_INSTRUMENTED_METHODS)
-        // Nyawit Music branding: branded APK file names (additive, no upstream behaviour removed).
-        variant.outputs.forEach { output ->
-            output.outputFileName.set("NyawitMusic-${variant.name}-$appVersion.apk")
+        // Debug builds and the foss flavor keep the no-op reporters from src/debug/kotlin, so only the
+        // shipping store builds take the crash-reporting implementations.
+        if (variant.flavorName == "standard" && variant.buildType != "debug") {
+            val kotlinSources =
+                checkNotNull(variant.sources.kotlin) { "Kotlin sources are not registered for ${variant.name}" }
+            kotlinSources.addStaticSourceDirectory(if (includeCrashReporting) "src/sentry/kotlin" else "src/debug/kotlin")
         }
-    }
-}
-
-val composeStringsResource =
-    "assets/composeResources/com.metrolist.shared.generated.resources/values/strings.commonMain.cvr"
-
-listOf("debug", "release", "benchmark", "izzy").forEach { variant ->
-    val verification =
-        tasks.register<VerifyComposeResourcesTask>("verify${variant.replaceFirstChar(Char::uppercaseChar)}ComposeResources") {
-            apkDirectory.set(layout.buildDirectory.dir("outputs/apk/$variant"))
-            resourcePath.set(composeStringsResource)
+        val variantName = variant.name.replaceFirstChar(Char::uppercaseChar)
+        val verification =
+            tasks.register<VerifyComposeResourcesTask>("verify${variantName}ComposeResources") {
+                apkDirectory.set(
+                    layout.buildDirectory.dir(
+                        "outputs/apk/" + listOfNotNull(variant.flavorName, variant.buildType).joinToString("/"),
+                    ),
+                )
+                resourceRoot.set("assets/composeResources/com.metrolist.shared.generated.resources")
+                beatweaveLicenses.set(
+                    rootProject.layout.projectDirectory.dir("shared/src/commonMain/composeResources/files/licenses/beatweave"),
+                )
+            }
+        tasks.configureEach {
+            if (name == "assemble$variantName") finalizedBy(verification)
         }
     }
 }
@@ -661,4 +668,14 @@ tasks.matching { it.name.endsWith("UnitTestJavaRes") }.configureEach {
 
 tasks.withType<Test>().configureEach {
     jvmArgs("--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow")
+}
+
+
+// Nyawit Music branding: branded APK file names (additive, no upstream behaviour removed).
+androidComponents {
+    onVariants { variant ->
+        variant.outputs.forEach { output ->
+            output.outputFileName.set("NyawitMusic-${variant.name}-$appVersion.apk")
+        }
+    }
 }
