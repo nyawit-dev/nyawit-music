@@ -29,6 +29,11 @@ install_desktop_entry() {
         done
     fi
     app_id="$(basename "$source" .desktop)"
+    # A user entry of the old package wins: leave everything alone.
+    legacy="$data_home/applications/Metrolist.desktop"
+    if [ -f "$legacy" ] && ! is_own_entry "$legacy"; then
+        return 0
+    fi
     # A system package entry wins over the AppImage.
     old_ifs="$IFS"
     IFS=:
@@ -73,7 +78,6 @@ install_desktop_entry() {
         fi
     done
     # Remove the legacy Metrolist entry when the AppImage is stable, or when it starts the same launcher; nightly stays.
-    legacy="$data_home/applications/Metrolist.desktop"
     if is_own_entry "$legacy" && {
             [ "$app_id" = com.metrolist.desktop ] || [ "$app_id" = NyawitMusic ] ||
             grep -qxF "Exec=env \"$launcher\" %u" "$legacy"

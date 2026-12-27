@@ -32,6 +32,7 @@ class AppRunTest(unittest.TestCase):
         (self.app / 'com.metrolist.desktop.desktop').write_text(
             '[Desktop Entry]\nType=Application\nName=NyawitMusic\nExec=NyawitMusic %u\n'
             'Icon=NyawitMusic\nStartupWMClass=NyawitMusic\nTerminal=false\n'
+            'MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;\n'
         )
         self.data = self.root / 'user data'
         self.log = self.root / 'launched'
