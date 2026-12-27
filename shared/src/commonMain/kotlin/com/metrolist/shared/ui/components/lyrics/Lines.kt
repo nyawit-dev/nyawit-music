@@ -762,7 +762,7 @@ internal class LineLookState(
     val visibility: Float
         get() = segment.run { mix(from.visibility, to.visibility, LINE_VISIBILITY_MS) }
     val scale: Float
-        get() = segment.let { mix(it.from.scale, it.to.scale, fraction(it.clock.value, it.scaleMs)) }
+        get() = segment.run { mix(from.scale, to.scale, fraction(clock.value, scaleMs)) }
     val cardHighlight: Float
         get() =
             segment.let {
