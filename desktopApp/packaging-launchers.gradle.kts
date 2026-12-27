@@ -7,9 +7,9 @@ import java.time.ZoneOffset
 
 val appVersion = providers.gradleProperty("appVersion").get()
 val linuxAppId = extra["linuxAppId"] as String
-val linuxAppName = if (linuxAppId.endsWith(".nightly")) "Metrolist (nightly)" else "Metrolist"
+val linuxAppName = if (linuxAppId.endsWith(".nightly")) "Nyawit Music (nightly)" else "NyawitMusic"
 
-// Metrolist Manager installs a portable ZIP only when this matches its own architecture.
+// NyawitMusic Manager installs a portable ZIP only when this matches its own architecture.
 val windowsManifestArchitecture =
     providers.gradleProperty("metrolist.desktop.arch").orElse(System.getProperty("os.arch")).get().lowercase().let {
         if (it.contains("aarch64") || it.contains("arm64")) "aarch64" else "x86_64"
@@ -26,6 +26,7 @@ tasks.register("createAppImageLocal") {
     val packageAppDir = file("${layout.buildDirectory.get()}/compose/binaries/main-release/app/NyawitMusic")
     val appDir = file("${layout.buildDirectory.get()}/appimage/NyawitMusic.AppDir")
     val outFile = rootProject.file("dist/NyawitMusic.AppImage")
+    val updateInformation = providers.environmentVariable("METROLIST_APPIMAGE_UPDATE_INFORMATION").orNull
 
     doFirst {
         toolsDir.mkdirs()
@@ -49,16 +50,17 @@ tasks.register("createAppImageLocal") {
             .forEach { source -> File(appDir, source.relativeTo(packageAppDir).path).setExecutable(true, false) }
 
         // Compose desktop files can omit the AudioVideo category.
-        val desktopFile = file("${appDir.absolutePath}/NyawitMusic.desktop")
+        // AppStream validation requires the desktop file and metainfo to be named after the component ID.
+        val desktopFile = file("${appDir.absolutePath}/usr/share/applications/$linuxAppId.desktop")
         desktopFile.parentFile.mkdirs()
         desktopFile.writeText(
             """
 [Desktop Entry]
 Type=Application
-Name=Nyawit Music
+Name=$linuxAppName
 Exec=NyawitMusic %u
 Icon=NyawitMusic
-StartupWMClass=NyawitMusic
+StartupWMClass=$linuxAppId
 Comment=Nyawit Music client
 Categories=AudioVideo;Player;
 Terminal=false
@@ -76,7 +78,7 @@ MimeType=x-scheme-handler/metrolist;x-scheme-handler/metrolist-auth;
                 .file("flatpak/com.metrolist.desktop.metainfo.xml")
                 .readText()
                 .replace("com.metrolist.desktop", linuxAppId)
-                .replace("<name>Metrolist</name>", "<name>$linuxAppName</name>")
+                .replace("<name>NyawitMusic</name>", "<name>$linuxAppName</name>")
                 .replace("@VERSION@", appVersion)
                 .replace("@DATE@", LocalDate.now(ZoneOffset.UTC).toString()),
         )
@@ -323,6 +325,66 @@ export METROLIST_JVM_ERROR_FILE
 
 # ── Launch ───────────────────────────────────────────────────────────────────
 DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+export METROLIST_DESKTOP_LAUNCHER="$DIR/NyawitMusic"
+# Supervise Wayland so Java exceptions and native process failures can retry once through XWayland.
+if [ "$has_wayland" = "1" ] && [ "${METROLIST_USE_WAYLAND:-}" != "0" ] &&
+    [ "${METROLIST_USE_WAKEFIELD:-}" != "0" ] &&
+    { [ -n "${DISPLAY:-}" ] || [ -f "${XDG_RUNTIME_DIR:-}/x11-display" ]; }; then
+    attempt_file="$(mktemp "${TMPDIR:-/tmp}/metrolist-wayland.XXXXXX")" || exec "$DIR/NyawitMusic.bin" "$@"
+    export METROLIST_WAYLAND_SUPERVISOR_PID="$$"
+    export METROLIST_WAYLAND_ATTEMPT_FILE="$attempt_file"
+    trap 'rm -f -- "$attempt_file"' EXIT
+    (
+        # Reset SIGINT for the background process and its restarts. Ubuntu ships GNU env as gnuenv.
+        for env_cmd in env gnuenv; do
+            if "$env_cmd" --default-signal=INT true 2>/dev/null; then
+                exec "$env_cmd" --default-signal=INT sh -c 'exec "$@"' metrolist-launch "$DIR/NyawitMusic.bin" "$@"
+            fi
+        done
+        trap - INT
+        exec "$DIR/NyawitMusic.bin" "$@"
+    ) &
+    child=$!
+    trap 'kill -TERM "$child" 2>/dev/null; wait "$child"; exit 143' TERM
+    trap 'kill -TERM "$child" 2>/dev/null; wait "$child"; exit 130' INT
+    trap 'kill -HUP "$child" 2>/dev/null; wait "$child"; exit 129' HUP
+    wait "$child"
+    status=$?
+    case "$status" in 129|130|137|143) exit "$status" ;; esac
+    if [ "$status" -ne 0 ] && [ -s "$attempt_file" ]; then
+        printf '%s\n' 'Nyawit Music Wayland failed, retrying with XWayland' >&2
+        export METROLIST_WAYLAND_FALLBACK="${METROLIST_USE_WAYLAND-}"
+        export METROLIST_USE_WAYLAND=0 GDK_BACKEND=x11
+        export GDK_GL="${GDK_GL:-disable}"
+        unset METROLIST_WAYLAND_SUPERVISOR_PID METROLIST_WAYLAND_ATTEMPT_FILE
+        rm -f -- "$attempt_file"
+        trap - EXIT TERM INT HUP
+        exec "$DIR/NyawitMusic.bin" "$@"
+    fi
+    exit "$status"
+fi
+# Without X11 nothing can replace Wayland, so a helper shows a message if the app dies while opening its window.
+# The app keeps this process ID, because Flatpak permissions name its tray item by PID.
+if [ "$has_wayland" = "1" ] && [ "${METROLIST_USE_WAYLAND:-}" != "0" ] && [ "${METROLIST_USE_WAKEFIELD:-}" != "0" ]; then
+    status_pipe="$(mktemp -u "${TMPDIR:-/tmp}/metrolist-window.XXXXXX")"
+    if mkfifo -m 600 "$status_pipe" 2>/dev/null; then
+        export METROLIST_WAYLAND_STATUS_PIPE="$status_pipe"
+        exec 9<>"$status_pipe"
+        (
+            exec 8<"$status_pipe" 9>&-
+            state=
+            while IFS= read -r line <&8; do
+                state="$line"
+                [ "$state" = opening ] || break
+            done
+            rm -f -- "$status_pipe"
+            [ "$state" = opening ] || exit 0
+            unset METROLIST_WAYLAND_STATUS_PIPE
+            export GDK_BACKEND=wayland
+            exec "$DIR/NyawitMusic.bin" --wayland-failed </dev/null 8<&-
+        ) &
+    fi
+fi
 exec "$DIR/NyawitMusic.bin" "$@"
                 """.trimIndent(),
         )
@@ -359,7 +421,7 @@ fun registerWindowsPortableArchive(
                         "appId" to "com.metrolist.desktop",
                         "version" to manifestVersion,
                         "platform" to "windows",
-                        "architecture" to "x86_64",
+                        "architecture" to manifestArchitecture,
                         "launcher" to "NyawitMusic.exe",
                     )
                 output.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(manifest)) + "\n")
