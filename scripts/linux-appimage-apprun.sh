@@ -21,11 +21,13 @@ install_desktop_entry() {
         /*) data_home="$XDG_DATA_HOME" ;;
         *) data_home="$HOME/.local/share" ;;
     esac
-    # Prefer the stable desktop file; fall back to the first entry in the AppDir.
-    source=""
-    for candidate in "$APPDIR/com.metrolist.desktop.desktop" "$APPDIR"/*.desktop; do
-        if [ -f "$candidate" ]; then source="$candidate"; break; fi
-    done
+    # Prefer the stable desktop file, then the nightly one, then any other entry.
+    source="$APPDIR/com.metrolist.desktop.desktop"
+    if [ ! -f "$source" ]; then
+        for candidate in "$APPDIR"/com.metrolist.desktop.*.desktop "$APPDIR"/*.desktop; do
+            if [ -f "$candidate" ]; then source="$candidate"; break; fi
+        done
+    fi
     app_id="$(basename "$source" .desktop)"
     target="$data_home/applications/NyawitMusic.desktop"
     # AppImages up to 14.2.0 named the entry Metrolist.desktop in both channels, and packages still may.
