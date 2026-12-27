@@ -54,7 +54,7 @@ install_desktop_entry() {
     mkdir -p "$data_home/applications" "$(dirname "$icon")" || return 1
     cp "$APPDIR/NyawitMusic.png" "$icon" || return 1
     # Desktop entries unescape strings before parsing quoted Exec arguments.
-    launcher="$(printf '%s' "$APPIMAGE" | sed -e 's/\\/\\\\/g' -e 's/["`$]/\\&/g' -e 's/%/%%/g')"
+    launcher="$(printf '%s' "$APPIMAGE" | sed -e 's/\\/\\\\/g' -e 's/%/%%/g' -e 's/["`$]/\\&/g')"
     icon="$(printf '%s' "$icon" | sed 's/\\/\\\\/g')"
     marker='X-Metrolist-AppImage=true'
     [ "$app_id" = com.metrolist.desktop ] || marker='X-NyawitMusic-AppImage=true'
