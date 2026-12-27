@@ -53,8 +53,9 @@ class NightlyWorkflowTest(unittest.TestCase):
                         'NyawitMusic-Desktop-windows.zip': b'windows',
                     }, {p.name: p.read_bytes() for p in (root / 'nightly-assets').iterdir()})
 
-    def git(self, directory, *args):
-        return subprocess.check_output(['git', *args], cwd=directory, text=True).strip()
+    def git(self, directory, *args, date='2026-06-02T00:00:00Z'):
+        env = {**os.environ, 'GIT_AUTHOR_DATE': date, 'GIT_COMMITTER_DATE': date}
+        return subprocess.check_output(['git', *args], cwd=directory, env=env, text=True).strip()
 
     def fake_gh(self, root, previous, release):
         bin_dir = root / 'bin'
