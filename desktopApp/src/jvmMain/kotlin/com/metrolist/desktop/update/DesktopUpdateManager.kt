@@ -151,9 +151,10 @@ object DesktopUpdateManager {
             mutableDownloadProgress.value = null
             runCatching {
                 val root = checkNotNull(installationRoot()) { "Nyawit Music installation was not found" }.root
-                val release = getRelease("$API_BASE/releases/tags/v$version")
+                val version = tag.removePrefix("v")
+                val release = getRelease("$API_BASE/releases/tags/$tag")
                 val errorMsg = getString(Res.string.update_not_published_stable)
-                check(release.tagName == "v$version" && release.canInstall(registeredInstallation = true)) { errorMsg }
+                check(release.tagName == tag && release.canInstall(registeredInstallation = true)) { errorMsg }
                 val installerName = "NyawitMusic-$version-windows-x64.msi"
                 val asset =
                     checkNotNull(release.assets.firstOrNull { it.name == installerName }) {

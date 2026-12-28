@@ -200,7 +200,7 @@ jobs:
             extra_args+=(-x ":androidApp:lintVital$build_type")
           else
             tasks=(
-              ":androidApp:lintDebug"
+              ":androidApp:lintStandardDebug"
               ":androidApp:testDebugUnitTest"
               ":shared:testAndroidHostTest"
               ":androidApp:ktlintCheck"
