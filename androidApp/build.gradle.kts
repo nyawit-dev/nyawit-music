@@ -670,7 +670,6 @@ tasks.withType<Test>().configureEach {
     jvmArgs("--enable-native-access=ALL-UNNAMED", "--sun-misc-unsafe-memory-access=allow")
 }
 
-
 // Nyawit Music branding: branded APK file names (additive, no upstream behaviour removed).
 androidComponents {
     onVariants { variant ->
