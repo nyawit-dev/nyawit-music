@@ -8,6 +8,8 @@ import java.io.File
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
+internal class WebView2UnavailableException : IllegalStateException("WebView2 is unavailable")
+
 private object WindowsLoginHelperAnchor
 
 internal fun resolveWindowsLoginHelper(): File {

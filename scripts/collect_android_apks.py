@@ -9,6 +9,13 @@ import zipfile
 from pathlib import Path
 
 APK_NAMES = {"debug": "nyawitmusic-android-{version}-debug.apk", "release": "NyawitMusic.apk", "izzy": "NyawitMusic-izzy.apk"}
+# Variant name -> (Gradle variant, output file name). "foss" is a separate build type with its own flavor.
+VARIANTS = {
+    "debug": ("standardDebug", APK_NAMES["debug"]),
+    "release": ("standardRelease", APK_NAMES["release"]),
+    "izzy": ("izzy", APK_NAMES["izzy"]),
+    "foss": ("fossRelease", "NyawitMusic-foss.apk"),
+}
 
 # F-Droid rejects self-updating, tracking and proprietary code, so none of it may reach the FOSS APK.
 FOSS_FORBIDDEN_CLASSES = (
