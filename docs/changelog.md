@@ -1,3 +1,14 @@
+---v14.2.0
+# Upstream sync and build fixes
+Nyawit Music 14.2.0 folds in upstream changes through #7077 (playback, desktop, library and lyrics fixes) and keeps Nyawit branding, streaming dependencies and the in-app updater intact. It also fixes APK collection across build variants, the Windows login helper build, and missing default strings.
+
+## Changes
+- Merged upstream main through #7077 while keeping Nyawit branding and streaming dependencies
+- Fixed APK collection for standard, foss and izzy variants by locating the per-variant output metadata
+- Fixed the Windows login helper build and restored missing default strings
+
+Full changelog: https://github.com/nyawit-dev/nyawit-music/commits/v14.2.0
+
 ---v14.1.3
 # Windows installer shortcuts
 Nyawit Music 14.1.3 registers the Windows app in Start Menu and on the desktop so it appears in the installed apps list.
