@@ -6350,4 +6350,6 @@
 <string name="desktop_wayland_unavailable_flatpak">Nyawit Music could not open its window on Wayland, and this Flatpak cannot use X11 as a fallback. To allow X11, run this command in a terminal and start Nyawit Music again:\n\n%1$s</string>
 <string name="discord_error_activity_rejected">Discord could not read this activity. Change your Rich Presence settings, then refresh.</string>
 <string name="discord_example_playlist_name">Road trip</string>
+
+<string name="account_windows_restore_pending">Nyawit Music is retrying your saved logins. If Windows still cannot decrypt them when you sign in again, Nyawit Music will back them up and start a new file.</string>
 </resources>
