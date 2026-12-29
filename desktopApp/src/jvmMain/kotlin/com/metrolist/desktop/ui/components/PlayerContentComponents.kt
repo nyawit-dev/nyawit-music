@@ -46,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.luminance
@@ -519,32 +520,35 @@ fun PlayerTransportControls(
     if (Settings.shared.playerType == PlayerType.CLASSIC) {
         ClassicPlayerTransportControls(isPlaying, buttonHeight, modifier.playerControlAlpha())
     } else if (Settings.shared.playerType == PlayerType.VINTAGE) {
-        VintagePlayerControls(
-            text =
-                VintagePlayerControlsText(
-                    previous = stringResource(Res.string.previous),
-                    play = stringResource(Res.string.play),
-                    pause = stringResource(Res.string.pause),
-                    next = stringResource(Res.string.next),
-                ),
-            isPlaying = isPlaying,
-            isLoading = PlayerState.isPlaybackLoading,
-            onSkipPrevious =
-                if (PlayerState.canSkipPrevious) {
-                    { PlayerState.skipPrevious() }
-                } else {
-                    null
-                },
-            onTogglePlay = { PlayerState.togglePlay() },
-            onSkipNext = { PlayerState.skipNext() },
-            sideButtonColor = MaterialTheme.colorScheme.primary,
-            buttonSize = 80.dp,
-            playButtonSize = 88.dp,
-            iconSize = 64.dp,
-            playIconSize = 72.dp,
-            spacing = 28.dp,
-            modifier = modifier.playerControlAlpha(),
-        )
+        BoxWithConstraints(modifier.playerControlAlpha()) {
+            // The row measures its buttons in order, so a narrow width would squeeze the next button until it disappears.
+            val fit = ((maxWidth - 16.dp) / (80.dp * 2 + 88.dp + 28.dp * 2)).coerceIn(0f, 1f)
+            VintagePlayerControls(
+                text =
+                    VintagePlayerControlsText(
+                        previous = stringResource(Res.string.previous),
+                        play = stringResource(Res.string.play),
+                        pause = stringResource(Res.string.pause),
+                        next = stringResource(Res.string.next),
+                    ),
+                isPlaying = isPlaying,
+                isLoading = PlayerState.isPlaybackLoading,
+                onSkipPrevious =
+                    if (PlayerState.canSkipPrevious) {
+                        { PlayerState.skipPrevious() }
+                    } else {
+                        null
+                    },
+                onTogglePlay = { PlayerState.togglePlay() },
+                onSkipNext = { PlayerState.skipNext() },
+                sideButtonColor = MaterialTheme.colorScheme.primary,
+                buttonSize = 80.dp * fit,
+                playButtonSize = 88.dp * fit,
+                iconSize = 64.dp * fit,
+                playIconSize = 72.dp * fit,
+                spacing = 28.dp * fit,
+            )
+        }
     } else {
         PlayerPrimaryControls(
             isPlaying = isPlaying,
@@ -681,7 +685,7 @@ private fun PlayerSecondaryButtons(
     val isListenTogetherGuest = ListenTogetherState.isListenTogetherGuest()
     val isClassic = Settings.shared.playerType == PlayerType.CLASSIC
     DesktopPlayerConnectedButtonGroup(
-        modifier = modifier,
+        modifier = modifier.focusProperties { canFocus = !UiState.videoFullscreenObscuresPlayer },
         sectioned = !isClassic,
         touchTarget = buttonHeight,
         onShuffleClick =
@@ -710,6 +714,7 @@ private fun PlayerSecondaryButtons(
                 null
             },
         isVideoActive = false,
+        showVideoShortcut = !PlayerState.isVideoActive && !UiState.showVideoViewer,
         onSubtitleClick =
             if (PlayerState.isVideoActive && SecondaryAction.SUBTITLES !in overflow) {
                 {
@@ -853,7 +858,7 @@ fun PlayerCoreContent(
                     if (!isListenTogetherGuest) {
                         Spacer(Modifier.height(if (wideControls) 24.dp * wideScale else 14.dp * scale))
 
-                        val fillWidth = isClassic || wideControls
+                        val fillWidth = Settings.shared.playerType != PlayerType.MODERN || wideControls
                         val transportHeight =
                             if (wideControls) (112.dp * wideScale).coerceIn(56.dp, 136.dp) else (65.dp * scale).coerceAtLeast(52.dp)
                         val labelStyle = MaterialTheme.typography.titleLarge
