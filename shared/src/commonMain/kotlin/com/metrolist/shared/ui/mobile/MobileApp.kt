@@ -305,6 +305,7 @@ import com.metrolist.shared.ui.settings.SharedMiniPlayerPreview
 import com.metrolist.shared.ui.settings.SharedSettingsHost
 import com.metrolist.shared.ui.settings.SharedSettingsScreen
 import com.metrolist.shared.ui.settings.applyIosAppLanguage
+import com.metrolist.shared.ui.settings.iosWidgetPreviews
 import com.metrolist.shared.ui.settings.rememberIosAppIconActions
 import com.metrolist.shared.ui.settings.rememberIosFontActions
 import com.metrolist.shared.ui.settings.rememberIosLogExportAction
@@ -389,6 +390,7 @@ fun MobileApp(
     storageTotalBytes: Long?,
     storageFreeBytes: Long?,
     onRemoveDownloads: suspend (List<String>) -> Int,
+    onUploadSongs: (String) -> Unit,
     onDownloadSongs: suspend (List<SongItem>) -> Int,
     onDownloadPlaylist: suspend (String) -> Int,
     onRemovePlaylistDownloads: suspend (String, List<String>) -> Int,
@@ -1602,6 +1604,7 @@ fun MobileApp(
                                                 durationMs = { playbackState.durationMs },
                                             )
                                         },
+                                        widgetPreviews = iosWidgetPreviews(),
                                         initialPage = route.initialPage,
                                         isAudioProcessingAvailable = playerState.isAudioProcessingAvailable,
                                         onClose = ::back,
@@ -1891,6 +1894,7 @@ fun MobileApp(
 
                             is MobileRoute.SongCollection -> {
                                 MobileSongCollectionScreen(
+                                    onUploadSongs = onUploadSongs,
                                     bottomContentPadding = playerContentPadding,
                                     onDownload = downloadSongs,
                                     onRemoveDownloads = removeDownloads,
@@ -1978,6 +1982,7 @@ fun MobileApp(
                                     )
                                 } else if (route.id.isLikedMusicPlaylistId()) {
                                     MobileSongCollectionScreen(
+                                        onUploadSongs = onUploadSongs,
                                         bottomContentPadding = playerContentPadding,
                                         onDownload = downloadSongs,
                                         onRemoveDownloads = removeDownloads,
