@@ -56,10 +56,10 @@ import com.metrolist.shared.db.loadCachedAlbum
 import com.metrolist.shared.db.loadOfflineAlbum
 import com.metrolist.shared.db.loadOfflineArtist
 import com.metrolist.shared.db.loadOfflinePlaylist
+import com.metrolist.shared.db.refreshYouTubeHistory
 import com.metrolist.shared.db.removeUnavailableRemotePlaylist
 import com.metrolist.shared.db.searchOfflineMedia
 import com.metrolist.shared.db.storeAlbumPage
-import com.metrolist.shared.db.syncYouTubeHistory
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.albums
 import com.metrolist.shared.generated.resources.artists
@@ -164,6 +164,8 @@ internal class YouTubeSessionExpiredException : Exception()
 class PlaylistRemovalFailedException : Exception()
 
 class PlaylistSongAlreadyPresentException : Exception()
+
+private class MissingPlaylistContentsException : IllegalStateException("Missing playlist contents")
 
 internal val repositoryJson =
     Json {
@@ -333,7 +335,10 @@ class YouTubeRepository(
 
     class PlaybackTrackingSession internal constructor(
         internal val snapshot: InnerTube.SessionSnapshot,
-    )
+    ) {
+        internal fun canReportTo(current: InnerTube.SessionSnapshot): Boolean =
+            current == snapshot || current.isVisitorPublicationOf(snapshot)
+    }
 
     private val playlistMembership = YouTubePlaylistMembership(nowMs)
     private val playlistEdits =
@@ -699,8 +704,10 @@ class YouTubeRepository(
             val continuationRevision = SongLikeState.voteObservationRevision()
             requireCurrentSession(requestSession)
             val nextResponse =
-                readAccountBrowse(requestSession, browseId, continuation = true, voteRevision = continuationRevision) {
-                    innerTube.browse(YouTubeClient.WEB_REMIX, continuation = continuation, setLogin = true)
+                readBrowseContinuation {
+                    readAccountBrowse(requestSession, browseId, continuation = true, voteRevision = continuationRevision) {
+                        innerTube.browse(YouTubeClient.WEB_REMIX, continuation = continuation, setLogin = true)
+                    }
                 }
             val next = parseBrowseResponse(nextResponse, includeRecommendations = includeRecommendations)
             requireCurrentSession(requestSession)
@@ -819,7 +826,7 @@ class YouTubeRepository(
             val seen = mutableSetOf<String>()
             while (continuation != null && (limit == null || songs.size < limit)) {
                 check(seen.add(continuation)) { "Upload continuation cycle" }
-                val continuationResponse = browseUploads(continuation)
+                val continuationResponse = readBrowseContinuation { browseUploads(continuation) }
                 val continuationShelves = continuationResponse.uploadShelfObjects()
                 check(continuationShelves.isNotEmpty()) { "Missing upload continuation shelf" }
                 continuationShelves.forEach { shelf ->
@@ -1006,6 +1013,10 @@ class YouTubeRepository(
                     onAuthenticationRejected = { recheckRejectedAuthentication(it) },
                 )
             val parsed = parseBrowseResponse(response, classifyPlaylistSuggestions = true)
+            val hasHeader = YouTubePlaylistParser.hasPlaylistHeader(response)
+            if (!hasHeader && parsed.sections.isEmpty() && parsed.continuationBranches.isEmpty()) {
+                throw MissingPlaylistContentsException()
+            }
             val sections = YouTubePlaylistParser.parsePlaylistSections(response, parsed, playlistId)
 
             requireCurrentSession(requestSession)
@@ -1016,7 +1027,7 @@ class YouTubeRepository(
                 requestSession,
                 continuation = PlaylistContinuation(response.responseContext?.get("visitorData").primitiveText()),
                 membershipSnapshot = membershipSnapshot,
-                hasPlaylistHeader = YouTubePlaylistParser.hasPlaylistHeader(response),
+                hasPlaylistHeader = hasHeader,
             )
         } catch (e: CancellationException) {
             if (canRetrySessionRead(requestSession)) {
@@ -1025,6 +1036,8 @@ class YouTubeRepository(
             throw e
         } catch (e: Exception) {
             requireCurrentSession(requestSession)
+            // An album may still have the full track list in its browse shelf.
+            if (e is MissingPlaylistContentsException) throw e
             if (innerTube.hasSapCookieAuth(requestSession) && playlistId.isEditablePlaylistId() &&
                 (e is PlaylistNotFoundException || (e is InnerTubeHttpException && e.status.value == 404))
             ) {
@@ -1217,8 +1230,10 @@ class YouTubeRepository(
         }
     }
 
-    private suspend fun loadUnfilteredPlaylistPage(page: PlaylistPage): PlaylistPage {
-        val branch = page.pending.firstOrNull() ?: return page
+    private suspend fun requestPlaylistContinuation(
+        page: PlaylistPage,
+        branch: ContinuationBranch,
+    ): BrowseResponse {
         val voteRevision = SongLikeState.voteObservationRevision()
         requireCurrentSession(page.session)
         val response =
@@ -1238,16 +1253,18 @@ class YouTubeRepository(
         requireCurrentSession(page.session)
         if (!response.status.isSuccess()) Logger.w(TAG, "Playlist continuation failed HTTP ${response.status.value}")
         check(response.status.isSuccess()) { "Playlist continuation failed with HTTP ${response.status.value}" }
-        val parsed =
-            parseBrowseResponse(
-                response.browseResponseWithVotes(
-                    innerTube,
-                    page.session,
-                    voteRevision,
-                    onAuthenticationRejected = { recheckRejectedAuthentication(it) },
-                ),
-                classifyPlaylistSuggestions = true,
-            )
+        return response.browseResponseWithVotes(
+            innerTube,
+            page.session,
+            voteRevision,
+            onAuthenticationRejected = { recheckRejectedAuthentication(it) },
+        )
+    }
+
+    private suspend fun loadUnfilteredPlaylistPage(page: PlaylistPage): PlaylistPage {
+        val branch = page.pending.firstOrNull() ?: return page
+        val response = readBrowseContinuation { requestPlaylistContinuation(page, branch) }
+        val parsed = parseBrowseResponse(response, classifyPlaylistSuggestions = true)
         val sections = linkedMapOf<String, MutableList<YTItem>>()
         parsed.sections.forEach { (title, items) ->
             val inheritedTitle = if (title == "Continuation") branch.sectionTitle ?: title else title
@@ -1775,7 +1792,12 @@ class YouTubeRepository(
                         continuation = PlaylistContinuation(response.responseContext?.get("visitorData").primitiveText()),
                     )
                 } else {
-                    getPlaylistPlaybackPage(albumItem.playlistId ?: return loadLocal()).copy(album = albumItem)
+                    try {
+                        getPlaylistPlaybackPage(albumItem.playlistId ?: return loadLocal()).copy(album = albumItem)
+                    } catch (error: MissingPlaylistContentsException) {
+                        val songs = secondaryContents.albumShelfSongs().ifEmpty { throw error }
+                        PlaylistPage(mapOf("songs" to songs), emptyList(), emptySet(), requestSession, albumItem)
+                    }
                 }
             // A failed playlist request falls back to downloaded tracks; storing them would replace the full album.
             if (playlistTracks.isOffline) return loadLocal()
@@ -2329,7 +2351,7 @@ class YouTubeRepository(
             },
             {
                 val database = databaseProvider()
-                if (database != null) database.syncYouTubeHistory(this) else getHistoryResult()
+                if (database != null) database.refreshYouTubeHistory(this, force = true) else getHistoryResult()
             },
         )
 

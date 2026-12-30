@@ -5,6 +5,7 @@
 
 package com.metrolist.desktop.update
 
+import com.metrolist.desktop.utils.startDesktopRestartHelper
 import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.update_not_published_stable
@@ -31,9 +32,13 @@ import okhttp3.Request
 import org.jetbrains.compose.resources.getString
 import java.io.InputStream
 import java.io.OutputStream
+import java.nio.channels.FileChannel
 import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
+import java.nio.file.StandardOpenOption
+import java.nio.file.attribute.BasicFileAttributes
 import java.security.MessageDigest
 
 object DesktopUpdateManager {
@@ -50,7 +55,7 @@ object DesktopUpdateManager {
 
     data class RecoveryRelease(
         val tag: String,
-        val installerDigest: String?,
+        val assetDigest: String?,
         val version: String,
         val url: String,
         val inApp: Boolean,
@@ -65,10 +70,10 @@ object DesktopUpdateManager {
                     ?.let {
                         RecoveryRelease(
                             it.tagName,
-                            it.installer?.digest,
+                            it.installAsset?.digest,
                             it.version,
                             it.url,
-                            it.canInstall(installationRoot() != null),
+                            it.canInstall(installation()),
                         )
                     }
             }
@@ -131,20 +136,19 @@ object DesktopUpdateManager {
         parseReleases(releasesJson)
             .firstOrNull { (includePrereleases || !it.prerelease) && isNewerDesktopVersion(it.version, currentVersion) }
 
-    suspend fun canInstall(release: GitHubDesktopRelease): Boolean =
-        withContext(Dispatchers.IO) { release.canInstall(installationRoot() != null) }
+    suspend fun canInstall(release: GitHubDesktopRelease): Boolean = withContext(Dispatchers.IO) { release.canInstall(installation()) }
 
     fun cancelDownload() {
         activeDownload?.cancel()
     }
 
     /**
-     * Installs the release under [tag]. The nightly tag is rebuilt in place, so a nightly needs [installerDigest] to
-     * bind the download to the installer that was offered.
+     * Installs the release under [tag]. The nightly tag is rebuilt in place, so a nightly needs [assetDigest] to bind
+     * the download to the package that was offered.
      */
     suspend fun downloadAndLaunch(
         tag: String,
-        installerDigest: String?,
+        assetDigest: String?,
         onLaunched: suspend () -> Unit = {},
     ): Result<Unit> =
         withContext(Dispatchers.IO) {
@@ -197,9 +201,96 @@ object DesktopUpdateManager {
                 .also { activeDownload = null }
         }
 
-    private fun getRelease(url: String): GitHubDesktopRelease = json.decodeFromString(getReleaseJson(url))
+    private suspend fun installWindowsUpdate(
+        root: Path,
+        asset: GitHubDesktopAsset,
+        expectedDigest: ByteArray,
+        onLaunched: suspend () -> Unit,
+    ) {
+        check(asset.size in 1..MAX_MANAGER_BYTES) { "The update manager has an invalid size" }
+        val managerDirectory = root.resolve("manager")
+        Files.createDirectories(managerDirectory)
+        val partial = managerDirectory.resolve("MetrolistManager.new.exe")
+        val destination = managerDirectory.resolve("MetrolistManager.exe")
+        Files.deleteIfExists(partial)
+        try {
+            downloadVerified(asset, partial, expectedDigest)
+            Files.move(
+                partial,
+                destination,
+                StandardCopyOption.ATOMIC_MOVE,
+                StandardCopyOption.REPLACE_EXISTING,
+            )
+        } finally {
+            Files.deleteIfExists(partial)
+        }
 
-    private fun getReleaseJson(url: String): String {
+        currentCoroutineContext().ensureActive()
+        withContext(NonCancellable) {
+            ProcessBuilder(
+                destination.toString(),
+                "update",
+                "--pid",
+                ProcessHandle.current().pid().toString(),
+            ).directory(managerDirectory.toFile()).start()
+            onLaunched()
+        }
+    }
+
+    private suspend fun installAppImageUpdate(
+        installation: DesktopInstallation.AppImage,
+        asset: GitHubDesktopAsset,
+        expectedDigest: ByteArray,
+        onLaunched: suspend () -> Unit,
+    ) {
+        check(asset.size in 1..MAX_APPIMAGE_BYTES) { "The AppImage has an invalid size" }
+        val target = installation.path
+        val parent = checkNotNull(target.parent)
+        val partial = Files.createTempFile(parent, ".metrolist-", ".download")
+        try {
+            // Closing the crash window exits the process without unwinding this coroutine.
+            partial.toFile().deleteOnExit()
+            downloadVerified(asset, partial, expectedDigest)
+            currentCoroutineContext().ensureActive()
+            Files.setPosixFilePermissions(partial, Files.getPosixFilePermissions(target, LinkOption.NOFOLLOW_LINKS))
+            check(Files.isExecutable(partial)) { "The updated AppImage cannot be executed" }
+            FileChannel.open(partial, StandardOpenOption.WRITE).use { it.force(true) }
+            val command =
+                buildList {
+                    add(target.toString())
+                    // The AppImage runtime consumes this flag before launching Metrolist.
+                    if (installation.extracted) add("--appimage-extract-and-run")
+                }
+            currentCoroutineContext().ensureActive()
+            // Start the waiting helper before replacement so a launch failure leaves the old image intact.
+            withContext(NonCancellable) {
+                val helper = startDesktopRestartHelper(command)
+                try {
+                    check(RunningAppImage.current() == installation) { "The AppImage changed during the update" }
+                    Files.move(partial, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+                } catch (error: Exception) {
+                    helper.destroyForcibly()
+                    throw error
+                }
+                syncDirectory(parent)
+                onLaunched()
+            }
+        } finally {
+            val _ = runCatching { Files.deleteIfExists(partial) }
+        }
+    }
+
+    private fun syncDirectory(path: Path) {
+        val _ =
+            runCatching {
+                FileChannel.open(path, StandardOpenOption.READ).use { it.force(true) }
+            }
+    }
+
+    private suspend fun getReleaseJson(
+        url: String,
+        installing: Boolean = false,
+    ): String {
         val request =
             Request
                 .Builder()
@@ -208,13 +299,16 @@ object DesktopUpdateManager {
                 .header("X-GitHub-Api-Version", "2026-03-10")
                 .header("User-Agent", "NyawitMusic-Desktop/${BuildConfig.APP_VERSION}")
                 .build()
-        return client.newCall(request).execute().use { response ->
+        val call = client.newCall(request)
+        if (installing) activeDownload = call
+        currentCoroutineContext().ensureActive()
+        return call.execute().use { response ->
             check(response.isSuccessful) { "GitHub returned ${response.code}" }
             checkNotNull(response.body).string()
         }
     }
 
-    private suspend fun download(
+    private suspend fun downloadVerified(
         asset: GitHubDesktopAsset,
         destination: Path,
         expectedDigest: ByteArray,
@@ -234,9 +328,16 @@ object DesktopUpdateManager {
                 val body = checkNotNull(response.body)
                 check(body.contentLength() < 0 || body.contentLength() == asset.size) { "Installer download size mismatch" }
                 body.byteStream().buffered().use { input ->
-                    Files.newOutputStream(destination).buffered().use { output ->
-                        copyVerifiedUpdate(input, output, asset.size, expectedDigest) { mutableDownloadProgress.value = it }
-                    }
+                    Files
+                        .newOutputStream(
+                            destination,
+                            StandardOpenOption.CREATE,
+                            StandardOpenOption.TRUNCATE_EXISTING,
+                            LinkOption.NOFOLLOW_LINKS,
+                        ).buffered()
+                        .use { output ->
+                            copyVerifiedUpdate(input, output, asset.size, expectedDigest) { mutableDownloadProgress.value = it }
+                        }
                 }
             }
         } finally {
@@ -244,7 +345,14 @@ object DesktopUpdateManager {
         }
     }
 
-    private fun installationRoot(): DesktopInstallation? =
+    private fun installation(): DesktopInstallation? =
+        when {
+            OsUtil.isWindows -> windowsInstallation()
+            OsUtil.isLinux -> RunningAppImage.current()
+            else -> null
+        }
+
+    private fun windowsInstallation(): DesktopInstallation.Windows? =
         runCatching {
             if (!OsUtil.isWindows) return null
             val command =
@@ -298,14 +406,21 @@ data class GitHubDesktopRelease(
         nightlyAsset?.takeIf { isNightly }?.downloadUrl
             ?: "https://github.com/nyawit-dev/nyawit-music/releases/tag/$tagName"
 
-    internal fun canInstall(registeredInstallation: Boolean): Boolean =
-        registeredInstallation &&
-            !draft &&
-            if (isNightly) {
-                prerelease && installer?.digest != null
-            } else {
-                !prerelease && ReleaseVersion.parse(version)?.prerelease?.isEmpty() == true
+    internal fun canInstall(installation: DesktopInstallation?): Boolean {
+        if (draft || installation == null) return false
+        val stable = !prerelease && ReleaseVersion.parse(version)?.prerelease?.isEmpty() == true
+        return when (installation) {
+            is DesktopInstallation.Windows -> {
+                if (isNightly) prerelease && installer?.digest != null else stable
             }
+
+            is DesktopInstallation.AppImage -> {
+                val asset = appImage ?: return false
+                val digestValid = runCatching { parseGitHubSHA256(asset.digest) }.isSuccess
+                if (isNightly) prerelease && digestValid else stable && digestValid
+            }
+        }
+    }
 }
 
 @Serializable
@@ -334,10 +449,19 @@ internal fun isNewerDesktopVersion(
     return candidateVersion > currentVersion
 }
 
-private data class DesktopInstallation(
-    val root: Path,
-    val version: String,
-)
+internal sealed interface DesktopInstallation {
+    data class Windows(
+        val root: Path,
+    ) : DesktopInstallation
+
+    data class AppImage(
+        val path: Path,
+        val fileKey: Any,
+        val modified: Long,
+        val size: Long,
+        val extracted: Boolean,
+    ) : DesktopInstallation
+}
 
 internal suspend fun copyVerifiedUpdate(
     input: InputStream,
