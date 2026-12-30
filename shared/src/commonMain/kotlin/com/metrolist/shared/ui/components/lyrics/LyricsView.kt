@@ -136,6 +136,7 @@ import com.metrolist.shared.ui.components.lyrics.words.LyricsAnimationStyle
 import com.metrolist.shared.ui.components.lyrics.words.withLyricsMotion
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import com.metrolist.shared.ui.navigation.NavigationBackHandler
+import com.metrolist.shared.ui.theme.dimmed
 import com.metrolist.shared.ui.utils.DragScrollableColumn
 import com.metrolist.shared.ui.utils.artworkVerticalProgressiveBlur
 import com.metrolist.shared.ui.utils.fadingEdge
@@ -304,7 +305,7 @@ fun LyricsView(
     isCasting: Boolean = false,
     isBuffering: Boolean = false,
     isVisible: Boolean = true,
-    isLiquidBackground: Boolean = Settings.shared.playerBackgroundStyle == PlayerBackgroundStyle.LIQUID,
+    isLiquidBackground: Boolean = Settings.shared.displayedPlayerBackgroundStyle == PlayerBackgroundStyle.LIQUID,
 ) {
     val compactLines = LocalCompactPlayerLyrics.current
     val textColor = resolveLyricsTextColor(textColor)
@@ -335,7 +336,7 @@ fun LyricsView(
         }
     }
     val shouldFollowPlayback = isAutoScrollEnabled && isLrcSynced && !isSelectionMode
-    val secondaryTextColor = remember(textColor) { textColor.copy(alpha = 0.7f) }
+    val secondaryTextColor = textColor.dimmed(0.7f)
     val textMeasurer = rememberTextMeasurer(cacheSize = LYRICS_TEXT_MEASURER_CACHE_SIZE)
 
     val positionFlow =
@@ -415,10 +416,7 @@ fun LyricsView(
             out
         }
 
-    val animStyle =
-        remember(Settings.shared.lyricsAnimationStyle) {
-            LyricsAnimationStyle.fromString(Settings.shared.lyricsAnimationStyle)
-        }
+    val animStyle = LyricsAnimationStyle.current()
     val isWordByWord =
         remember(lyrics, isLrcSynced, animStyle, Settings.shared.isLyricsRomanizationActive) {
             isWordByWordLyrics(lyrics, isLrcSynced, animStyle, Settings.shared.isLyricsRomanizationActive)
@@ -730,6 +728,7 @@ fun LyricsView(
             (bottomBlurStartPx / viewportHeightPx.coerceAtLeast(1f)).coerceIn(0.5f, 1f)
         val progressiveBlurEnabled =
             supportsNativeBlur() &&
+                !Settings.shared.removesBlur &&
                 isVisible &&
                 lyrics.isNotEmpty() &&
                 Settings.shared.lyricsProgressiveBlur &&
