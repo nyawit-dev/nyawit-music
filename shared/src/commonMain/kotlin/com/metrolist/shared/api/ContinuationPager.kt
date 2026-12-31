@@ -34,9 +34,12 @@ internal data class BranchingParsedPage<T>(
 internal data class ContinuationBranch(
     val token: String,
     val sectionTitle: String? = null,
+    val fromSectionList: Boolean = false,
 )
 
 internal fun String?.normalizedContinuation(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
+
+internal class MissingBrowseContinuationException : IllegalStateException("Missing YouTube browse continuation")
 
 // YouTube sometimes returns only metadata for a valid cursor. An explicit empty shelf is a real last page.
 internal suspend fun readBrowseContinuation(load: suspend () -> BrowseResponse): BrowseResponse {
@@ -55,7 +58,7 @@ internal suspend fun readBrowseContinuation(load: suspend () -> BrowseResponse):
             return page
         }
     }
-    error("Missing YouTube browse continuation")
+    throw MissingBrowseContinuationException()
 }
 
 internal suspend fun <T> collectPages(
