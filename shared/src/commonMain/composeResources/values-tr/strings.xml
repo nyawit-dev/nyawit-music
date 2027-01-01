@@ -2336,7 +2336,6 @@
     <string name="mini_player_shape_motion">Oynatılırken kurabiye şeklini döndür</string>
     <string name="mini_player_progress_overlay">Kapak görseli ilerleme halkası</string>
     <string name="mini_player_artwork_playback">Oynatmak veya duraklatmak için kapak görseline dokunun</string>
-    <string name="mini_player_play_pause_button">Oynat/Duraklat düğmesi</string>
     <string name="statistics_continuous_mode">Sürekli</string>
     <string name="statistics_calendar_mode">Takvim</string>
     <string name="lyrics_provider_user">Kullanıcı</string>
@@ -2352,8 +2351,6 @@
     <string name="lyrics_editor_revert">Sağlayıcı şarkı sözlerine geri dön</string>
     <string name="lyrics_editor_revert_message">Bu şarkı için şarkı sözleriniz ve taslağınız silinsin mi? Sağlayıcı şarkı sözleri geri gelecektir.</string>
     <string name="lyrics_editor_export">MLX JSON olarak dışa aktar/kopyala</string>
-    <string name="lyrics_editor_import">JSON veya LRC aktar/yapıştır</string>
-    <string name="lyrics_editor_import_error">Bu şarkı sözleri aktarılamadı. MLX v2 JSON veya LRC kullanın.</string>
     <string name="lyrics_editor_invalid_timestamp">%1$d. satırda geçersiz zaman damgası. [dk:sn.ss] biçimini kullanın. Siz düzeltene kadar taslağınız saklanır.</string>
     <string name="lyrics_editor_save_error">Şarkı sözleriniz kaydedilemedi. Düzenleyiciden ayrılmadan önce tekrar deneyin.</string>
     <string name="lyrics_editor_limit_error">Bu şarkı sözleri desteklenen boyutu aşıyor. Taslağınız saklanır. Dışa aktarmadan veya senkronize etmeden önce kısaltın.</string>    <string name="devtools_render_backend">İşleme altyapısı</string>
