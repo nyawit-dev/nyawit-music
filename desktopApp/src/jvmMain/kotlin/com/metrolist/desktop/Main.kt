@@ -1161,7 +1161,7 @@ private fun runDesktopApp(args: Array<String>) {
         settings.desktopOnboardingInitialized = true
     }
     // Onboarding needs the window, so a first launch ignores the flag.
-    if (MINIMIZED_ARGUMENT in args && settings.desktopOnboardingComplete) {
+    if (MINIMIZED_ARGUMENT in args && settings.desktopOnboardingComplete && ComposeTrayManager.canHideToTray) {
         ComposeTrayManager.startHidden()
         // The hidden window draws no frame, so the stages that wait for one complete here and after the backend starts.
         startup.windowShown.complete(Unit)
@@ -1670,10 +1670,13 @@ private fun runDesktopApp(args: Array<String>) {
         }
 
         fun minimizeToTrayOrClose() {
-            if (Settings.shared.minimizeToTrayOnClose) {
+            if (!Settings.shared.minimizeToTrayOnClose) {
+                AppLogger.info("Main", "Application shutting down")
+                shutdownApp { exitProcess(0) }
+            } else if (ComposeTrayManager.canHideToTray) {
                 ComposeTrayManager.hideWindow()
             } else {
-                shutdownApp { exitProcess(0) }
+                windowState.isMinimized = true
             }
         }
 
@@ -1949,15 +1952,6 @@ private fun runDesktopApp(args: Array<String>) {
                 }
             }
 
-            fun onClose() {
-                if (Settings.shared.minimizeToTrayOnClose) {
-                    ComposeTrayManager.hideWindow()
-                } else {
-                    AppLogger.info("Main", "Application shutting down")
-                    shutdownApp { exitProcess(0) }
-                }
-            }
-
             val areWeInDarkMode = remember { mutableStateOf(false) }
 
             DesktopDensityProvider {
@@ -1977,7 +1971,7 @@ private fun runDesktopApp(args: Array<String>) {
                             }
                         }
                         WindowFrame(
-                            onCloseRequest = { onClose() },
+                            onCloseRequest = { minimizeToTrayOrClose() },
                             lastNormalPlacement = lastNormalPlacement.value,
                             darkTheme = areWeInDarkMode.value,
                             state = windowState,
